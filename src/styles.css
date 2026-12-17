@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+
+@font-face {
+  font-family: 'NanumBarunGothicYetHangul';
+  src:
+    url('/fonts/NanumBarunGothic-YetHangul.woff2') format('woff2'),
+    url('/fonts/NanumBarunGothic-YetHangul.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NanumMyeongjoYetHangul';
+  src:
+    url('/fonts/NanumMyeongjo-YetHangul.woff2') format('woff2'),
+    url('/fonts/NanumMyeongjo-YetHangul.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-roboto: 'Roboto', sans-serif;
+  --font-yethangul: 'NanumBarunGothicYetHangul', 'Apple SD Gothic Neo', sans-serif;
+  --font-yethangul-serif: 'NanumMyeongjoYetHangul', serif;
+
+  --background-image-aperture: url('/assets/images/aperture-vintage.webp');
+}
+
+/* 배경 이미지 공통 스타일 */
+[style*='background-image'] {
+  image-rendering: auto;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    /* transform: translateY(-5px); */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* 제자리로 도착 */
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

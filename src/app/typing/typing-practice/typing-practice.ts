@@ -1,0 +1,80 @@
+import { Component, computed, HostListener, signal } from '@angular/core';
+import { codeKey, Key, LEFT, LESSONS, readKey, ROWS } from '../p2-layout';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  imports: [RouterLink],
+  selector: 'app-typing-practice',
+  styleUrl: './typing-practice.scss',
+  templateUrl: './typing-practice.html',
+})
+export class TypingPractice {
+  readonly lessons = LESSONS;
+  readonly rows = ROWS;
+  lesson = signal(0);
+  index = signal(0);
+  pos = signal(0);
+  miss = signal(false);
+  private hits = signal(0);
+  private misses = signal(0);
+  private started = 0;
+  speed = signal(0);
+
+  total = computed(() => LESSONS[this.lesson()].items.length);
+  item = computed(() => LESSONS[this.lesson()].items[this.index()]);
+  private next = computed(() => this.item().keys[this.pos()]);
+  nextKey = computed(() => {
+    const c = this.next();
+    const digit = ')!@#$%^&*('.indexOf(c);
+    if (digit >= 0) return String(digit);
+    return codeKey(c) ?? c.toLowerCase();
+  });
+  // 윗글쇠는 치는 손의 반대쪽
+  shiftSide = computed(() => {
+    const c = this.next(), k = this.nextKey();
+    if (c === k) return '';
+    return LEFT.includes(k) || '12345'.includes(k) ? 'r' : 'l';
+  });
+  accuracy = computed(() => {
+    const all = this.hits() + this.misses();
+    return all ? Math.round((this.hits() / all) * 100) : 100;
+  });
+
+  readonly plus: Record<string, string> = { i: 'ㅡ', o: 'ㅜ', p: 'ㆍ', '/': 'ㅗ' };
+  // 옛글 단계에서는 Y, U 윗글 자리가 방점이 된다
+  top = (k: Key) => {
+    if (LESSONS[this.lesson()].name === '옛글') {
+      if (k.k === 'y') return '\u00b7\u00b7';
+      if (k.k === 'u') return '\u00b7';
+    }
+    if (k.k === ',') return '<';
+    if (k.k === '.') return '>';
+    return this.left(k) ? k.vowel : k.shift || (k.k === '/' ? '?' : '');
+  };
+
+  left = (k: Key) => LEFT.includes(k.k);
+  blur = (e: Event) => (e.target as HTMLElement).blur();
+
+  pick(i: number) {
+    this.lesson.set(i); this.index.set(0); this.pos.set(0); this.miss.set(false);
+    this.hits.set(0); this.misses.set(0); this.speed.set(0); this.started = 0;
+  }
+
+  // e.code를 쓰므로 운영체제 입력기 설정과 상관없이 동작한다
+  @HostListener('window:keydown', ['$event'])
+  onKey(e: KeyboardEvent) {
+    const c = readKey(e);
+    if (!c) return;
+    e.preventDefault();
+    this.started ||= Date.now();
+    const ok = c === this.next();
+    this.miss.set(!ok);
+    if (!ok) { this.misses.update(n => n + 1); return; }
+    this.hits.update(n => n + 1);
+    const min = (Date.now() - this.started) / 60000;
+    if (min > 0.03) this.speed.set(Math.round(this.hits() / min));
+    if (this.pos() + 1 < this.item().keys.length) { this.pos.update(n => n + 1); return; }
+    this.pos.set(0);
+    this.index.update(n => (n + 1) % this.total());
+  }
+}

@@ -1,0 +1,42 @@
+<nav>
+  @for (l of lessons; track l.name) {
+  <button [class.on]="$index === lesson()" (click)="pick($index); blur($event)">{{ l.name }}</button>
+  }
+  <a routerLink="/taja/rain">글비 놀이</a>
+</nav>
+
+<section class="paper">
+
+  <p class="font-yethangul-serif text-6xl p-4">{{ item().show }}</p>
+
+  <p class="hint font-yethangul">{{ item().hint || ' ' }}</p>
+  <p class="seq" [class.miss]="miss()">
+    @for (c of item().keys.split(''); track $index) {
+    <kbd [class.done]="$index < pos()" [class.now]="$index === pos()">{{ c === ' ' ? '␣' : c }}</kbd>
+    }
+  </p>
+</section>
+<p class="stats">분당 {{ speed() }}타, 정확도 {{ accuracy() }}%, {{ index() + 1 }}/{{ total() }}</p>
+
+<div class="board">
+  @for (row of rows; track $index) {
+  <div class="row" [style.--indent]="$index">
+    @for (k of row; track k.k) {
+    <div class="key" [class.left]="left(k)" [class.punct]="k.k === ',' || k.k === '.'"
+         [class.start]="'io/'.includes(k.k)" [class.next]="k.k === nextKey()" [class.gap]="'yhn'.includes(k.k)">
+      <small>{{ k.k.toUpperCase() }}</small>
+      <span class="top">{{ top(k) }}</span>
+      <span class="bottom">{{ k.base || k.k }}@if (plus[k.k]; as p) {<sub>+{{ p }}</sub>}</span>
+    </div>
+    }
+  </div>
+  }
+  <div class="shifts">
+    <span [class.next]="shiftSide() === 'l'">윗글쇠</span>
+    <span class="space" [class.next]="nextKey() === ' '">사이띄개</span>
+    <span [class.next]="shiftSide() === 'r'">윗글쇠</span>
+  </div>
+</div>
+<p class="legend"><span class="v">홀소리 (윗글)</span> <span class="j">받침 (왼손)</span>
+  <span class="c">첫소리 (오른손)</span> <span class="y">기호 (윗글)</span> <span class="o">겹모음 시작</span>
+</p>

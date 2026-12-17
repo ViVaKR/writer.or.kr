@@ -1,0 +1,20 @@
+<header>
+  <a routerLink="/taja">자리 연습으로</a>
+  <span>점수 {{ score() }}</span><span>단계 {{ level() }}</span><span>목숨 {{ '●'.repeat(lives()) }}</span>
+</header>
+<div class="sky">
+  @for (d of drops(); track d.id) {
+  <span class="drop" [class.lock]="d.id === target()" [style.left.%]="d.x" [style.top.%]="d.y">
+    {{ d.word }}
+    @if (d.id === target()) { <small>{{ typed() }}/{{ d.keys.length }}</small> }
+  </span>
+  }
+  @if (!playing()) {
+  <div class="panel">
+    <p>{{ lives() ? '내려오는 낱말을 쳐서 없애세요' : '끝! ' + score() + '점' }}</p>
+    <button (click)="start($event)">{{ lives() ? '시작' : '다시 하기' }}</button>
+    <p><small>Esc: 잡은 낱말 놓기</small></p>
+  </div>
+  }
+  <div class="ground"></div>
+</div>
