@@ -39,11 +39,4 @@ export const environment: AppEnvironment = {
     defaultAvatar: 'logo.svg',
   },
 
-  integrations: {
-    kakao: {
-      sdkVersion: '2.8.0',
-      sdkIntegrity: 'sha384-Lvrr4dmJLLhBimcAC4GfpNV3oEGKgfd26Mp7KkvDz8PxGrhUhUT3zoax7EirW8fu',
-      sdkUrl: 'https://t1.kakaocdn.net/kakao_js_sdk',
-    },
-  },
 } as const;

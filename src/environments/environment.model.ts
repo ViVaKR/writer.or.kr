@@ -39,12 +39,4 @@ export interface AppEnvironment {
   assets: {
     defaultAvatar: string;
   };
-
-  integrations: {
-    kakao: {
-      sdkVersion: string;
-      sdkIntegrity: string;
-      sdkUrl: string;
-    };
-  };
 }
