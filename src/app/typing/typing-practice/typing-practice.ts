@@ -22,6 +22,14 @@ export class TypingPractice {
 
   total = computed(() => LESSONS[this.lesson()].items.length);
   item = computed(() => LESSONS[this.lesson()].items[this.index()]);
+  hint = computed(() => {
+    if (this.item().hint) return this.item().hint;
+    if (LESSONS[this.lesson()].name === '받침' && this.item().show.length === 1) {
+      return '받침';
+    }
+    return '';
+  });
+
   private next = computed(() => this.item().keys[this.pos()]);
   nextKey = computed(() => {
     const c = this.next();

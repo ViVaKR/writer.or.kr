@@ -8,13 +8,13 @@
 <section class="paper">
 
   <p class="show font-yethangul-serif text-6xl">{{ item().show }}</p>
-
-  <p class="hint font-yethangul">{{ item().hint || ' ' }}</p>
+  <p class="hint font-yethangul">{{ hint() || ' ' }}</p>
   <p class="seq" [class.miss]="miss()">
     @for (c of item().keys.split(''); track $index) {
     <kbd [class.done]="$index < pos()" [class.now]="$index === pos()">{{ c === ' ' ? '␣' : c }}</kbd>
     }
   </p>
+
 </section>
 <p class="stats">분당 {{ speed() }}타, 정확도 {{ accuracy() }}%, {{ index() + 1 }}/{{ total() }}</p>
 
