@@ -1,6 +1,7 @@
 import { Component, computed, HostListener, signal } from '@angular/core';
 import { codeKey, Key, LEFT, LESSONS, readKey, ROWS } from '../p2-layout';
 import { RouterLink } from '@angular/router';
+import { UNICODE_REFS } from '@data/refs';
 
 @Component({
   imports: [RouterLink],
@@ -11,6 +12,8 @@ import { RouterLink } from '@angular/router';
 export class TypingPractice {
   readonly lessons = LESSONS;
   readonly rows = ROWS;
+  readonly unicodeRefs = UNICODE_REFS;
+
   lesson = signal(0);
   index = signal(0);
   pos = signal(0);

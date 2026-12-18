@@ -40,3 +40,12 @@
 <p class="legend"><span class="v">홀소리 (윗글)</span> <span class="j">받침 (왼손)</span>
   <span class="c">첫소리 (오른손)</span> <span class="y">기호 (윗글)</span> <span class="o">겹모음 시작</span>
 </p>
+
+<footer class="refs">
+  <span class="refs-label">유니코드 참조</span>
+  @for (ref of unicodeRefs; track ref.href) {
+  <a [href]="ref.href" target="_blank" rel="noopener">
+    {{ ref.name }} <small>{{ ref.range }}</small>
+  </a>
+  }
+</footer>
