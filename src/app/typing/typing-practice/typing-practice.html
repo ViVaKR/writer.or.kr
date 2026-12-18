@@ -1,51 +1,57 @@
-<nav>
-  @for (l of lessons; track l.name) {
-  <button [class.on]="$index === lesson()" (click)="pick($index); blur($event)">{{ l.name }}</button>
-  }
-  <a routerLink="/taja/rain">글비 놀이</a>
-</nav>
-
-<section class="paper">
-
-  <p class="show font-yethangul-serif text-6xl">{{ item().show }}</p>
-  <p class="hint font-yethangul">{{ hint() || ' ' }}</p>
-  <p class="seq" [class.miss]="miss()">
-    @for (c of item().keys.split(''); track $index) {
-    <kbd [class.done]="$index < pos()" [class.now]="$index === pos()">{{ c === ' ' ? '␣' : c }}</kbd>
+<div class="flex flex-col w-full min-h-0">
+  <nav>
+    @for (l of lessons; track l.name) {
+    <button [class.on]="$index === lesson()" (click)="pick($index); blur($event)">{{ l.name }}</button>
     }
-  </p>
+    <a routerLink="/taja/rain">글비 놀이</a>
+  </nav>
 
-</section>
-<p class="stats">분당 {{ speed() }}타, 정확도 {{ accuracy() }}%, {{ index() + 1 }}/{{ total() }}</p>
+  <section class="paper">
 
-<div class="board">
-  @for (row of rows; track $index) {
-  <div class="row" [style.--indent]="$index">
-    @for (k of row; track k.k) {
-    <div class="key" [class.left]="left(k)" [class.punct]="k.k === ',' || k.k === '.'"
-         [class.start]="'io/'.includes(k.k)" [class.next]="k.k === nextKey()" [class.gap]="'yhn'.includes(k.k)">
-      <small>{{ k.k.toUpperCase() }}</small>
-      <span class="top">{{ top(k) }}</span>
-      <span class="bottom">{{ k.base || k.k }}@if (plus[k.k]; as p) {<sub>+{{ p }}</sub>}</span>
+    <p class="show font-yethangul-serif text-6xl">{{ item().show }}</p>
+    <p class="hint font-yethangul">{{ hint() || ' ' }}</p>
+    <p class="seq" [class.miss]="miss()">
+      @for (c of item().keys.split(''); track $index) {
+      <kbd [class.done]="$index < pos()" [class.now]="$index === pos()">{{ c === ' ' ? '␣' : c }}</kbd>
+      }
+    </p>
+
+  </section>
+  <p class="stats">분당 {{ speed() }}타, 정확도 {{ accuracy() }}%, {{ index() + 1 }}/{{ total() }}</p>
+
+  <div class="board">
+    @for (row of rows; track $index) {
+    <div class="row" [style.--indent]="$index">
+      @for (k of row; track k.k) {
+      <div class="key" [class.left]="left(k)" [class.punct]="k.k === ',' || k.k === '.'"
+           [class.start]="'io/'.includes(k.k)" [class.next]="k.k === nextKey()" [class.gap]="'yhn'.includes(k.k)">
+        <small>{{ k.k.toUpperCase() }}</small>
+        <span class="top">{{ top(k) }}</span>
+        <span class="bottom">{{ k.base || k.k }}@if (plus[k.k]; as p) {<sub>+{{ p }}</sub>}</span>
+      </div>
+      }
     </div>
     }
+    <div class="shifts">
+      <span [class.next]="shiftSide() === 'l'">윗글쇠</span>
+      <span class="space" [class.next]="nextKey() === ' '">사이띄개</span>
+      <span [class.next]="shiftSide() === 'r'">윗글쇠</span>
+    </div>
   </div>
-  }
-  <div class="shifts">
-    <span [class.next]="shiftSide() === 'l'">윗글쇠</span>
-    <span class="space" [class.next]="nextKey() === ' '">사이띄개</span>
-    <span [class.next]="shiftSide() === 'r'">윗글쇠</span>
-  </div>
-</div>
-<p class="legend"><span class="v">홀소리 (윗글)</span> <span class="j">받침 (왼손)</span>
-  <span class="c">첫소리 (오른손)</span> <span class="y">기호 (윗글)</span> <span class="o">겹모음 시작</span>
-</p>
+  <p class="legend"><span class="v">홀소리 (윗글)</span> <span class="j">받침 (왼손)</span>
+    <span class="c">첫소리 (오른손)</span> <span class="y">기호 (윗글)</span> <span class="o">겹모음 시작</span>
+  </p>
 
-<footer class="refs">
-  <span class="refs-label">유니코드 참조</span>
-  @for (ref of unicodeRefs; track ref.href) {
-  <a [href]="ref.href" target="_blank" rel="noopener">
-    {{ ref.name }} <small>{{ ref.range }}</small>
-  </a>
-  }
-</footer>
+  <footer class="refs">
+    <span class="refs-label">유니코드 참조</span>
+    @for (ref of unicodeRefs; track ref.href) {
+    <a [routerLink]="[ref.href]"
+       target="_blank"
+
+       rel="noopener">
+      {{ ref.name }}
+      <!-- <small>{{ ref.range }}</small> -->
+    </a>
+    }
+  </footer>
+</div>
