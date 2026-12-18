@@ -1,3 +1,5 @@
+import { dhammaPada, OLD_CHO, OLD_JONG, words } from "@data/taja-data";
+
 // 신세벌식 P2. 타건열은 QWERTY 글자로 적는다 (대문자 = 윗글쇠)
 export interface Key { k: string; base?: string; vowel?: string; shift?: string; }
 const key = (s: string): Key => {
@@ -31,32 +33,67 @@ export interface Item { show: string; keys: string; hint?: string; }
 const auto = (list: string[]): Item[] => list.map(show => ({ show, keys: toKeys(show) }));
 const raw = (list: [string, string, string?][]): Item[] => list.map(([show, keys, hint]) => ({ show, keys, hint }));
 
-// 팥알 입력기(patim) 옛한글 패치의 낱자 조합
-const OLD_CHO: [number, string][] = [
-  [0x1140, 'kn'], [0x114c, 'kj'], [0x1159, 'km'], [0x1158, 'kmm'],
-  [0x113c, 'ln'], [0x113d, 'lnn'], [0x113e, 'lm'], [0x113f, 'lmm'],
-  [0x114e, 'lk'], [0x114f, 'lkk'], [0x1154, 'ok'],
-  [0x1150, 'kl'], [0x1151, 'kll'], [0x1155, 'il'],
-  [0x112b, ';j'], [0x1157, 'pj'],
-];
-const OLD_JONG: [number, string][] = [[0x11eb, 'qf'], [0x11f0, 'af'], [0x11f9, 'df']];
+;
+
 
 export const LESSONS: { name: string; items: Item[] }[] = [
-  { name: '자리', items: raw([
-    ['ㅇ', 'j', '첫소리'], ['ㄱ', 'k', '첫소리'], ['ㄴ', 'h', '첫소리'], ['ㅈ', 'l', '첫소리'],
-    ['ㅏ', 'F', '홀소리만: 윗글쇠'], ['ㅣ', 'D', '홀소리만: 윗글쇠'], ['ㅇ', 'a', '받침'], ['ㄴ', 's', '받침'],
-    ['아', 'jf'], ['기', 'kd'], ['는', 'hgs'], ['한', 'mfs'],
-  ]) },
-  { name: '겹모음', items: auto(['와', '왜', '외', '과', '워', '웨', '위', '귀', '의', '관', '권', '원', '회의', '과일', '왼쪽']) },
-  { name: '낱말', items: auto(['나무', '하늘', '바람', '우리말', '의자', '과일', '원두', '값어치', '괜찮다', '글쓰기']) },
-  { name: '글월', items: auto(['오늘도 좋은 하루.', '바람이 불고 꽃이 핀다.', '천천히, 그리고 바르게 치자.', '말은 마음의 소리이다.']) },
-  { name: '옛글', items: raw([
-    ...OLD_CHO.map(([code, keys]): [string, string, string] => [String.fromCharCode(code, 0x1161), keys + 'f', '옛 첫소리']),
-    ...OLD_JONG.map(([code, keys]): [string, string, string] => [String.fromCharCode(0x110b, 0x1161, code), 'jf' + keys, '옛 받침']),
-    ['ᄒᆞᆫ', 'mzs', '아래아는 z'], ['ᄆᆞᆯ', 'izw'],
-    ['아\u302E', 'jfU', '한 점(거성): 글자 먼저, 윗글 U'], ['아\u302F', 'jfY', '두 점(상성): 글자 먼저, 윗글 Y'],
-  ]) },
-  { name: '기호', items: auto(["'가'", '"나"', '다·라', '○ × □', '마―바', '그리고…', '참?', '낮:밤;', '1/2 (3)!']) },
+  {
+    name: '자리', items: raw([
+      ['ㅇ', 'j', '첫소리'],
+      ['ㄱ', 'k', '첫소리'],
+      ['ㄴ', 'h', '첫소리'],
+      ['ㅈ', 'l', '첫소리'],
+      ['ㅏ', 'F', '홀소리만: 윗글쇠'],
+      ['ㅣ', 'D', '홀소리만: 윗글쇠'],
+      ['ㅇ', 'a', '받침'],
+      ['ㄴ', 's', '받침'],
+      ['아', 'jf'],
+      ['기', 'kd'],
+      ['는', 'hgs'],
+      ['한', 'mfs'],
+    ])
+  },
+  {
+    name: '겹모음', items: auto([
+      '와',
+      '왜', '외', '과',
+      '워', '웨', '위',
+      '귀', '의',
+      '관', '권', '원',
+      '회의', '과일',
+      '왼쪽'])
+  },
+  {
+    name: '낱말', items: auto(words)
+  },
+  {
+    name: '글월', items: auto(dhammaPada)
+  },
+  {
+    name: '옛글', items: raw([
+      ...OLD_CHO.map((
+        [code, keys]): [string, string, string] => [String.fromCharCode(code, 0x1161),
+        keys + 'f', '옛 첫소리']),
+
+      ...OLD_JONG.map((
+        [code, keys]): [string, string, string] => [String.fromCharCode(0x110b, 0x1161, code),
+        'jf' + keys, '옛 받침']),
+
+      ['ᄒᆞᆫ', 'mzs', '아래아는 z'],
+      ['ᄆᆞᆯ', 'izw'],
+      ['ᄡᆞᆯ', ';nzw', '쌀'],
+      ['ᄠᅳᆺ', ';ugq', '뜻'],
+      ['나랏말ᄊᆞ미', 'hfyfqifwnnzid', '훈민정음 첫머리'],
+      ['아\u302E', 'jfU', '한 점(거성): 글자 먼저, 윗글 U'],
+      ['아\u302F', 'jfY', '두 점(상성): 글자 먼저, 윗글 Y'],
+    ])
+  },
+  {
+    name: '기호', items: auto([
+      "'가'", '"나"', '다·라', '○ × □',
+      '마―바', '그리고…', '참?', '낮:밤;',
+      '1/2 (3)!'])
+  },
 ];
 
 const CODES: Record<string, string> = {
