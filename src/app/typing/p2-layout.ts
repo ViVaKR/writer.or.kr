@@ -1,4 +1,4 @@
-import { dhammaPada, OLD_CHO, OLD_JONG, words } from "@data/taja-data";
+import { batchim, dhammaPada, marks, OLD_CHO, OLD_JONG, vowels, words } from "@data/taja-data";
 
 // 신세벌식 P2. 타건열은 QWERTY 글자로 적는다 (대문자 = 윗글쇠)
 export interface Key { k: string; base?: string; vowel?: string; shift?: string; }
@@ -25,13 +25,6 @@ const SYMBOL: Record<string, string> = {
   '―': 'N', '…': 'M', ';': 'P', '?': '?', '!': '!', '(': '(', ')': ')',
 };
 
-// export function toKeys(text: string): string {
-//   return [...text].map(ch => {
-//     const n = ch.charCodeAt(0) - 0xac00;
-//     if (n < 0 || n > 11171) return SYMBOL[ch] ?? ch;
-//     return CHO[Math.floor(n / 588)] + JUNG[Math.floor((n % 588) / 28)] + JONG[n % 28];
-//   }).join('');
-// }
 export function toKeys(text: string): string {
   return [...text].map(ch => {
     const j = JONG_CHAR.indexOf(ch);
@@ -41,12 +34,12 @@ export function toKeys(text: string): string {
     return CHO[Math.floor(n / 588)] + JUNG[Math.floor((n % 588) / 28)] + JONG[n % 28];
   }).join('');
 }
+
 export interface Item { show: string; keys: string; hint?: string; }
+
 const auto = (list: string[]): Item[] => list.map(show => ({ show, keys: toKeys(show) }));
+
 const raw = (list: [string, string, string?][]): Item[] => list.map(([show, keys, hint]) => ({ show, keys, hint }));
-
-;
-
 
 export const LESSONS: { name: string; items: Item[] }[] = [
   {
@@ -65,59 +58,10 @@ export const LESSONS: { name: string; items: Item[] }[] = [
       ['한', 'mfs'],
     ])
   },
-  {
-    name: '겹모음',
-    items: auto([
-      '와',
-      '왜', '외', '과',
-      '워', '웨', '위',
-      '귀', '의',
-      '관', '권', '원',
-      '회의', '과일',
-      '왼쪽'
-    ])
-  },
-  {
-    name: '받침',
-    items: auto([
-      'ㄱ',
-      '책', '학교', '국화',
-      'ㄲ',
-      '밖', '묶음', '겪다',
-      'ㄳ',
-      '몫', '넋', '삯',
-      'ㄴ', '산', '눈물', '안녕',
-      'ㄵ', '앉다', '얹다', '앉음새',
-      'ㄶ', '많다', '괜찮다', '끊다',
-      'ㄷ', '듣다', '걷다', '믿음',
-      'ㄹ', '물', '글쓰기', '하늘',
-      'ㄺ', '닭', '흙', '읽다',
-      'ㄻ', '삶', '젊다', '옮기다',
-      'ㄼ', '여덟', '넓다', '밟다',
-      'ㄽ', '곬', '외곬',
-      'ㄾ', '핥다', '훑다', '훑어보기',
-      'ㄿ', '읊다', '읊조리다', '읊조림',
-      'ㅀ', '앓다', '옳다', '싫다',
-      'ㅁ', '밤', '사람', '마음',
-      'ㅂ', '밥', '집', '입술',
-      'ㅄ', '값', '없다', '값어치',
-      'ㅅ', '옷', '빗', '웃음',
-      'ㅆ', '있다', '했다', '왔노라',
-      'ㅇ', '강', '공부', '빵',
-      'ㅈ', '낮', '늦다', '잦다',
-      'ㅊ', '꽃', '닻', '빛',
-      'ㅋ', '부엌', '동녘', '새벽녘',
-      'ㅌ', '밭', '겉멋', '같이',
-      'ㅍ', '앞', '깊다', '높이',
-      'ㅎ', '좋다', '낳다', '놓다',
-    ])
-  },
-  {
-    name: '낱말', items: auto(words)
-  },
-  {
-    name: '글월', items: auto(dhammaPada)
-  },
+  { name: '겹모음', items: auto(vowels) },
+  { name: '받침', items: auto(batchim) },
+  { name: '낱말', items: auto(words) },
+  { name: '글월', items: auto(dhammaPada) },
   {
     name: '옛글', items: raw([
       ...OLD_CHO.map((
@@ -137,12 +81,7 @@ export const LESSONS: { name: string; items: Item[] }[] = [
       ['아\u302F', 'jfY', '두 점(상성): 글자 먼저, 윗글 Y'],
     ])
   },
-  {
-    name: '기호', items: auto([
-      "'가'", '"나"', '다·라', '○ × □',
-      '마―바', '그리고…', '참?', '낮:밤;',
-      '1/2 (3)!'])
-  },
+  { name: '기호', items: auto(marks) },
 ];
 
 const CODES: Record<string, string> = {
@@ -159,6 +98,4 @@ export function readKey(e: KeyboardEvent): string | undefined {
   return CODES[e.code]?.[s];
 }
 
-export function codeKey(c: string): string | undefined {
-  return Object.values(CODES).find(v => v[1] === c)?.[0];
-}
+export function codeKey(c: string): string | undefined { return Object.values(CODES).find(v => v[1] === c)?.[0]; }

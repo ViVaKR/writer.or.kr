@@ -22,9 +22,9 @@ export class TypingPractice {
   private misses = signal(0);
   private started = 0;
   speed = signal(0);
-
   total = computed(() => LESSONS[this.lesson()].items.length);
   item = computed(() => LESSONS[this.lesson()].items[this.index()]);
+
   hint = computed(() => {
     if (this.item().hint) return this.item().hint;
     if (LESSONS[this.lesson()].name === '받침' && this.item().show.length === 1) {
@@ -34,6 +34,7 @@ export class TypingPractice {
   });
 
   private next = computed(() => this.item().keys[this.pos()]);
+
   nextKey = computed(() => {
     const c = this.next();
     const digit = ')!@#$%^&*('.indexOf(c);
@@ -66,20 +67,31 @@ export class TypingPractice {
   left = (k: Key) => LEFT.includes(k.k);
   blur = (e: Event) => (e.target as HTMLElement).blur();
 
+  lastKey = signal('');
+  lastOk = signal<boolean | null>(null);
+
   pick(i: number) {
     this.lesson.set(i); this.index.set(0); this.pos.set(0); this.miss.set(false);
     this.hits.set(0); this.misses.set(0); this.speed.set(0); this.started = 0;
+
+    this.lastKey.set('');
+    this.lastOk.set(null);
   }
 
   // e.code를 쓰므로 운영체제 입력기 설정과 상관없이 동작한다
   @HostListener('window:keydown', ['$event'])
   onKey(e: KeyboardEvent) {
+
     const c = readKey(e);
     if (!c) return;
     e.preventDefault();
+
     this.started ||= Date.now();
     const ok = c === this.next();
     this.miss.set(!ok);
+    this.lastKey.set(c === ' ' ? '␣' : c);
+    this.lastOk.set(ok);
+
     if (!ok) { this.misses.update(n => n + 1); return; }
     this.hits.update(n => n + 1);
     const min = (Date.now() - this.started) / 60000;

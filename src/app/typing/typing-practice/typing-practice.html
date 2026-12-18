@@ -7,17 +7,25 @@
   </nav>
 
   <section class="paper">
-
     <p class="show font-yethangul-serif text-6xl">{{ item().show }}</p>
-    <p class="hint font-yethangul">{{ hint() || ' ' }}</p>
-    <p class="seq" [class.miss]="miss()">
+    <p class="seq my-2 border-none" [class.miss]="miss()">
       @for (c of item().keys.split(''); track $index) {
       <kbd [class.done]="$index < pos()" [class.now]="$index === pos()">{{ c === ' ' ? '␣' : c }}</kbd>
       }
     </p>
+    <p class="judge"
+       [class.ok]="lastOk() === true"
+       [class.bad]="lastOk() === false">
+      @if (lastOk() === null) {
+      <span class="opacity-50">키를 눌러 시작하세요</span>
+      } @else if (lastOk()) {
+      <span>맞았음</span>
+      } @else {
+      <span>틀림 (기대: {{ item().keys[pos()] === ' ' ? '␣' : item().keys[pos()] }})</span>
+      }
+    </p>
 
   </section>
-  <p class="stats">분당 {{ speed() }}타, 정확도 {{ accuracy() }}%, {{ index() + 1 }}/{{ total() }}</p>
 
   <div class="board">
     @for (row of rows; track $index) {
@@ -38,20 +46,31 @@
       <span [class.next]="shiftSide() === 'r'">윗글쇠</span>
     </div>
   </div>
+
   <p class="legend"><span class="v">홀소리 (윗글)</span> <span class="j">받침 (왼손)</span>
     <span class="c">첫소리 (오른손)</span> <span class="y">기호 (윗글)</span> <span class="o">겹모음 시작</span>
   </p>
 
+
+  <p class="text-red-300/75 text-xs text-center mt-2">
+    분당 {{ speed() }}타,
+    정확도 {{ accuracy() }}%,
+    {{ index() + 1 }}/{{ total()
+    }}
+  </p>
+
+  <!--
+  <p class="font-yethangul text-xs text-amber-300"> {{ hint() || ' ' }}</p>
+ -->
   <footer class="refs">
     <span class="refs-label">유니코드 참조</span>
     @for (ref of unicodeRefs; track ref.href) {
     <a [routerLink]="[ref.href]"
        target="_blank"
-
        rel="noopener">
       {{ ref.name }}
-      <!-- <small>{{ ref.range }}</small> -->
     </a>
     }
   </footer>
+
 </div>
