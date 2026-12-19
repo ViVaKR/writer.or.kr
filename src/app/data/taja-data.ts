@@ -1,14 +1,18 @@
-// 겹모음 (Compound vowels)
-export const vowels: string[] = [
-  '와',
-  '왜', '외', '과',
-  '워', '웨', '위',
-  '귀', '의',
-  '관', '권', '원',
-  '회의', '과일',
-  '왼쪽'
-] as const;
-// 기호
+// 초성 19개 인덱스 (0~18)
+// ㄱ ㄲ ㄴ ㄷ ㄸ ㄹ ㅁ ㅂ ㅃ ㅅ ㅆ ㅇ ㅈ ㅉ ㅊ ㅋ ㅌ ㅍ ㅎ
+const CHO_COUNT = 19;
+
+// 중성 인덱스: ㅘ(9), ㅙ(10), ㅚ(11), ㅝ(14), ㅞ(15), ㅟ(16), ㅢ(19)
+const COMPOUND_JUNG = [9, 10, 11, 14, 15, 16, 19] as const;
+
+export const vowels: string[] = Array.from(
+  { length: CHO_COUNT },
+  (_, cho) =>
+    COMPOUND_JUNG.map((jung) =>
+      String.fromCharCode(0xac00 + (cho * 21 + jung) * 28)
+    )
+).flat();
+
 export const marks: string[] = [
   "'가'", '"나"', '다·라', '○ × □',
   '마―바', '그리고…', '참?', '낮:밤;',

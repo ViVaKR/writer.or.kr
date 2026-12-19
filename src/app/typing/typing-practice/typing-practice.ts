@@ -82,16 +82,17 @@ export class TypingPractice {
   @HostListener('window:keydown', ['$event'])
   onKey(e: KeyboardEvent) {
 
-    const c = readKey(e);
+    const c = readKey(e)
     if (!c) return;
-    e.preventDefault();
+
+    const target = e.target as HTMLElement;
+    if (!target?.closest('textarea, input, [contenteditable="true"]')) e.preventDefault();
 
     this.started ||= Date.now();
     const ok = c === this.next();
     this.miss.set(!ok);
     this.lastKey.set(c === ' ' ? '␣' : c);
     this.lastOk.set(ok);
-
     if (!ok) { this.misses.update(n => n + 1); return; }
     this.hits.update(n => n + 1);
     const min = (Date.now() - this.started) / 60000;
@@ -99,5 +100,6 @@ export class TypingPractice {
     if (this.pos() + 1 < this.item().keys.length) { this.pos.update(n => n + 1); return; }
     this.pos.set(0);
     this.index.update(n => (n + 1) % this.total());
+
   }
 }
