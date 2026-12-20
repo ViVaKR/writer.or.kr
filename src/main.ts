@@ -4,3 +4,7 @@ import { App } from './app/app';
 
 bootstrapApplication(App, appConfig)
   .catch((err) => console.error(err));
+
+
+// 팥알에서 입력.. (원본)
+// 한글.

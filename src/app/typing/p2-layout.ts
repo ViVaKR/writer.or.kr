@@ -8,18 +8,22 @@ const key = (s: string): Key => {
 };
 
 export const ROWS: Key[][] = [
-  ['q ㅅ ㅒ', 'w ㄹ ㅑ', 'e ㅂ ㅐ', 'r ㅌ ㅓ', 't ㅋ ㅕ', 'y ㄹ - ×', 'u ㄷ - ○', 'i ㅁ ㅡ', 'o ㅊ ㅜ', 'p ㅍ ㆍ ;'],
-  ['a ㅇ ㅠ', 's ㄴ ㅖ', 'd ㅎ ㅣ', 'f ㅍ ㅏ', 'g ㄷ ㅡ', 'h ㄴ - □', "j ㅇ - '", 'k ㄱ - "', 'l ㅈ - ·', '; ㅂ - :', "' ㅌ - /"],
-  ['z ㅁ ㆍ', 'x ㅆ ㅛ', 'c ㄱ ㅔ', 'v ㅈ ㅗ', 'b ㅊ ㅜ', 'n ㅅ - ―', 'm ㅎ - …', ', ,', '. .', '/ ㅋ ㅗ ?'],
+  ['q ㅅ ㅒ', 'w ㄹ ㅑ', 'e ㅂ ㅐ', 'r ㅌ ㅓ', 't ㅋ ㅕ', 'y ㄹ - ×',
+    'u ㄷ - ○', 'i ㅁ ㅡ', 'o ㅊ ㅜ', 'p ㅍ ㆍ ;'],
+  ['a ㅇ ㅠ', 's ㄴ ㅖ', 'd ㅎ ㅣ', 'f ㅍ ㅏ', 'g ㄷ ㅡ',
+    'h ㄴ - □', "j ㅇ - '", 'k ㄱ - "', 'l ㅈ - ·', '; ㅂ - :', "' ㅌ - /"],
+  ['z ㅁ ㆍ', 'x ㅆ ㅛ', 'c ㄱ ㅔ', 'v ㅈ ㅗ',
+    'b ㅊ ㅜ', 'n ㅅ - ―', 'm ㅎ - …', ', ,', '. .', '/ ㅋ ㅗ ?'],
 ].map(r => r.map(key));
+
 export const LEFT = 'qwertasdfgzxcvb';
 
 const CHO = "k kk h u uu y i ; ;; n nn j l ll o / ' p m".split(' ');
 const JUNG = 'f e w Q r c t s v /f /e /d x b or oc od a g id d'.split(' ');
 
-// const JONG = ['', ...'c cc cq s sv sd g w wc wz we wq wr wf wd z e eq q x a v b t r f d'.split(' ')];
 const JONG = ['', ...'c cc cq s sv sd g w wc wz we wq wr wf wd z e eq q x a v b t r f d'.split(' ')];
 const JONG_CHAR = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+
 const SYMBOL: Record<string, string> = {
   '×': 'Y', '○': 'U', '□': 'H', "'": 'J', '"': 'K', '·': 'L', ':': ':', '/': '"',
   '―': 'N', '…': 'M', ';': 'P', '?': '?', '!': '!', '(': '(', ')': ')',
@@ -156,4 +160,6 @@ export function readKey(e: KeyboardEvent): string | undefined {
   return CODES[e.code]?.[s];
 }
 
-export function codeKey(c: string): string | undefined { return Object.values(CODES).find(v => v[1] === c)?.[0]; }
+export function codeKey(c: string): string | undefined {
+  return Object.values(CODES).find(v => v[1] === c)?.[0];
+}

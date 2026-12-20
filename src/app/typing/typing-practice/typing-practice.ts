@@ -13,7 +13,7 @@ export class TypingPractice {
   readonly lessons = LESSONS;
   readonly rows = ROWS;
   readonly unicodeRefs = UNICODE_REFS;
-
+  // 간다간다
   lesson = signal(0);
   index = signal(0);
   pos = signal(0);

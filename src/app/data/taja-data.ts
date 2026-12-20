@@ -13,14 +13,17 @@ export const vowels: string[] = Array.from(
     )
 ).flat();
 
+//
 export const marks: string[] = [
   "'가'", '"나"', '다·라', '○ × □',
   '마―바', '그리고…', '참?', '낮:밤;',
   '1/2 (3)!'
 ] as const;
 
-// Compound consonants
+// Test
 
+// Compound consonants
+//
 export const words: string[] = [
 
   '기역받침',
@@ -193,7 +196,6 @@ export const batchim: string[] = [
   'ㅍ', '앞', '깊다', '높이',
   'ㅎ', '좋다', '낳다', '놓다',
 ] as const;
-
 
 export const dhammaPada: string[] = [
   // 숫타니파타
