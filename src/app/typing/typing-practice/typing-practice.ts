@@ -3,11 +3,13 @@ import { codeKey, Key, LEFT, LESSONS, readKey, ROWS } from '../p2-layout';
 import { RouterLink } from '@angular/router';
 import { UNICODE_REFS } from '@data/refs';
 import { MATERIAL_COMMON } from '../../modules/angular-material-modules';
+import { TabIndent } from '@core/directives/tab-indent.directive';
 
 @Component({
   imports: [
     RouterLink,
-    ...MATERIAL_COMMON
+    ...MATERIAL_COMMON,
+    TabIndent
   ],
   selector: 'app-typing-practice',
   styleUrl: './typing-practice.scss',
@@ -15,6 +17,7 @@ import { MATERIAL_COMMON } from '../../modules/angular-material-modules';
 })
 export class TypingPractice {
   readonly lessons = LESSONS;
+  readonly half = Math.ceil(LESSONS.length / 2); // 윗줄에 둘 탭 수
   readonly rows = ROWS;
   readonly unicodeRefs = UNICODE_REFS;
   // 간다간다
@@ -77,7 +80,6 @@ export class TypingPractice {
   pick(i: number) {
     this.lesson.set(i); this.index.set(0); this.pos.set(0); this.miss.set(false);
     this.hits.set(0); this.misses.set(0); this.speed.set(0); this.started = 0;
-
     this.lastKey.set('');
     this.lastOk.set(null);
   }
