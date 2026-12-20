@@ -58,7 +58,7 @@
     {{ index() + 1 }}/{{ total()
     }}
   </p>
-
+  <p class="text-xs text-amber-300 h-4 text-center">{{ hint() || ' ' }}</p>
   <!--
   <p class="font-yethangul text-xs text-amber-300"> {{ hint() || ' ' }}</p>
  -->
@@ -75,10 +75,9 @@
 
 
   <section class="w-full max-w-[min(1200px,96vw)] mt-3 px-1">
-
-    <textarea
-              rows="3"
-              placeholder="제시문자 타이핑"
-              class="w-full rounded-2xl border border-slate-300 bg-white/90 p-3 text-sm text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-400"></textarea>
+    <mat-form-field class="w-full">
+      <mat-label>제시문자 타이핑</mat-label>
+      <textarea matInput></textarea>
+    </mat-form-field>
   </section>
 </div>

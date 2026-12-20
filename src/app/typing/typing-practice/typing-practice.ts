@@ -2,9 +2,13 @@ import { Component, computed, HostListener, signal } from '@angular/core';
 import { codeKey, Key, LEFT, LESSONS, readKey, ROWS } from '../p2-layout';
 import { RouterLink } from '@angular/router';
 import { UNICODE_REFS } from '@data/refs';
+import { MATERIAL_COMMON } from '../../modules/angular-material-modules';
 
 @Component({
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    ...MATERIAL_COMMON
+  ],
   selector: 'app-typing-practice',
   styleUrl: './typing-practice.scss',
   templateUrl: './typing-practice.html',
