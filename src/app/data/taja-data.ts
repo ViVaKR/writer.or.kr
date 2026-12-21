@@ -20,10 +20,7 @@ export const marks: string[] = [
   '1/2 (3)!'
 ] as const;
 
-// Test
-
 // Compound consonants
-//
 export const words: string[] = [
 
   '기역받침',
@@ -197,6 +194,7 @@ export const batchim: string[] = [
   'ㅎ', '좋다', '낳다', '놓다',
 ] as const;
 
+// 글월
 export const dhammaPada: string[] = [
   // 숫타니파타
   '소리에 놀라지 않는 사자처럼',
@@ -231,7 +229,6 @@ export const dhammaPada: string[] = [
 
   // 일반
   '짧은 삶을 받은 것이 아니다. 긴 삶을 짧게 만들었을 뿐이다.',
-  '',
   '혼자인 시간이 당신을 만든다.',
   '옆자리의 불만이 당신의 불만이 된다.',
   '당신이 그것을 가진 것인가, 그것이 디신을 가진 것인가?',
