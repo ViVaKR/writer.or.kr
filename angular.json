@@ -38,7 +38,7 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "viv",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -81,7 +81,8 @@
         "serve": {
           "options": {
             "host": "localhost",
-            "port": 4200
+            "port": 4201,
+            "allowedHosts": [ "api.writer.or.kr" ]
 
           },
           "builder": "@angular/build:dev-server",

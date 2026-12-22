@@ -1,0 +1,26 @@
+{
+  "name": "일필(一筆) · 한붓 | 세상의 모든 글쟁이들의 글터",
+  "short_name": "일필 · 한붓",
+  "description": "한 번의 붓놀림으로 마음을 잇는 곳. 세상의 모든 글쟁이들이 자유롭게 쓰고, 나누고, 기록하는 글터입니다.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e293b",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "/assets/logos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

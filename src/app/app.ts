@@ -8,7 +8,7 @@ import FooterBar from './pages/footer-bar/footer-bar/footer-bar';
   imports: [
     RouterOutlet,
     MenuBar,
-    FooterBar
+    FooterBar,
   ],
   styleUrl: './app.scss',
   templateUrl: './app.html',
