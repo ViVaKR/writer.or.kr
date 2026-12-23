@@ -6,7 +6,13 @@ import { readKey, toKeys } from '../p2-layout';
 const WORDS = ['하늘', '바람', '구름', '나무', '우리', '노래', '마음', '바다', '의자', '과일',
   '원두', '회의', '글쓰기', '무지개', '소나기', '도서관', '값어치', '괜찮다', '왼쪽', '풀꽃'];
 
-interface Drop { id: number; word: string; keys: string; x: number; y: number; }
+// parts 의 end 는 그 글자까지 다 쳤을 때의 타수
+interface Drop { id: number; keys: string; parts: { ch: string; end: number }[]; x: number; y: number; }
+
+function split(word: string) {
+  let end = 0;
+  return [...word].map(ch => ({ ch, end: end += toKeys(ch).length }));
+}
 
 @Component({
   imports: [RouterLink],
@@ -18,6 +24,7 @@ export class Rain {
   drops = signal<Drop[]>([]);
   target = signal(0);
   typed = signal(0);
+  miss = signal(false);
   score = signal(0);
   level = signal(1);
   lives = signal(5);
@@ -34,7 +41,7 @@ export class Rain {
   start(e: Event) {
     (e.target as HTMLElement).blur();
     clearInterval(this.timer);
-    this.drops.set([]); this.target.set(0); this.score.set(0); this.level.set(1); this.lives.set(5);
+    this.drops.set([]); this.target.set(0); this.miss.set(false); this.score.set(0); this.level.set(1); this.lives.set(5);
     this.wait = this.cleared = 0;
     this.playing.set(true);
     this.timer = setInterval(() => this.tick(), 50);
@@ -45,12 +52,12 @@ export class Rain {
     let list = this.drops().map(d => ({ ...d, y: d.y + speed }));
     const fallen = list.filter(d => d.y >= 92);
     list = list.filter(d => d.y < 92);
-    if (fallen.some(d => d.id === this.target())) this.target.set(0);
+    if (fallen.some(d => d.id === this.target())) { this.target.set(0); this.miss.set(false); }
     if (fallen.length) this.lives.update(n => Math.max(0, n - fallen.length));
 
     if (--this.wait <= 0) {
       const word = WORDS[Math.floor(Math.random() * WORDS.length)];
-      list.push({ id: ++this.id, word, keys: toKeys(word), x: 3 + Math.random() * 80, y: 0 });
+      list.push({ id: ++this.id, keys: toKeys(word), parts: split(word), x: 3 + Math.random() * 80, y: 0 });
       this.wait = Math.max(20, 56 - this.level() * 4);
     }
     this.drops.set(list);
@@ -60,7 +67,7 @@ export class Rain {
   @HostListener('window:keydown', ['$event'])
   onKey(e: KeyboardEvent) {
     if (!this.playing()) return;
-    if (e.code === 'Escape') { this.target.set(0); return; }
+    if (e.code === 'Escape') { this.target.set(0); this.miss.set(false); return; }
     const c = readKey(e);
     if (!c) return;
     e.preventDefault();
@@ -73,7 +80,15 @@ export class Rain {
       this.target.set(hit.id);
       this.typed.set(0);
     }
-    if (hit.keys[this.typed()] !== c) return;
+    if (hit.keys[this.typed()] !== c) {
+      // 여기까지의 타건이 같은 다른 낱말이 있으면 그쪽으로 옮겨 잡는다
+      const prefix = hit.keys.slice(0, this.typed()) + c;
+      const other = this.drops().filter(d => d.keys.startsWith(prefix)).sort((a, b) => b.y - a.y)[0];
+      if (!other) { this.miss.set(true); return; }
+      hit = other;
+      this.target.set(hit.id);
+    }
+    this.miss.set(false);
     this.typed.update(n => n + 1);
     if (this.typed() < hit.keys.length) return;
 

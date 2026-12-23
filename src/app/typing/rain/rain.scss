@@ -35,7 +35,15 @@ a {
 }
 
 .drop.lock {
-  color: #f2c46b;
+  color: #f2c46b; // 잡은 낱말
+}
+
+.drop .done {
+  color: #8fcb9b; // 다 친 글자
+}
+
+.drop.lock.miss {
+  color: #ff8a6b; // 틀린 글쇠
 }
 
 .ground {

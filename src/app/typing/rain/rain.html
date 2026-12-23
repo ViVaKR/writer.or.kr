@@ -4,8 +4,9 @@
 </header>
 <div class="sky">
   @for (d of drops(); track d.id) {
-  <span class="drop" [class.lock]="d.id === target()" [style.left.%]="d.x" [style.top.%]="d.y">
-    {{ d.word }}
+  <span class="drop" [class.lock]="d.id === target()" [class.miss]="d.id === target() && miss()"
+        [style.left.%]="d.x" [style.top.%]="d.y">
+    @for (p of d.parts; track $index) {<span [class.done]="d.id === target() && typed() >= p.end">{{ p.ch }}</span>}
     @if (d.id === target()) { <small>{{ typed() }}/{{ d.keys.length }}</small> }
   </span>
   }
