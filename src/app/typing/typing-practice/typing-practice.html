@@ -70,6 +70,16 @@
   </p>
   <p class="text-xs text-amber-300 h-4 text-center">{{ hint() || ' ' }}</p>
 
+  @if (canSpeak) {
+  <div class="flex justify-center items-center gap-2 text-xs">
+    <button type="button" (click)="toggleSound(); blur($event)">소리 {{ soundOn() ? '켬' : '끔' }}</button>
+    @if (sound(); as s) {
+    <button type="button" (click)="play(); blur($event)">듣기</button>
+    <span class="text-emerald-300">{{ s.label }}</span>
+    }
+  </div>
+  }
+
   <section class="w-full max-w-[min(1200px,96vw)] mt-3 px-1">
     <mat-form-field class="w-full">
       <mat-label>제시문자 타이핑</mat-label>

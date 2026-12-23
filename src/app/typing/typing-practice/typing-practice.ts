@@ -1,6 +1,7 @@
 import { Component, computed, HostListener, signal } from '@angular/core';
 import { codeKey, Key, LEFT, LESSONS, readKey, ROWS } from '../p2-layout';
 import { RouterLink } from '@angular/router';
+import { canSpeak, loadSound, saveSound, soundOf, speak } from '../speech';
 import { UNICODE_REFS } from '@data/refs';
 import { MATERIAL_COMMON } from '../../modules/angular-material-modules';
 import { TabIndent } from '@core/directives/tab-indent.directive';
@@ -22,6 +23,8 @@ export class TypingPractice {
   readonly unicodeRefs = UNICODE_REFS;
   // 간다간다
   lesson = signal(0);
+  readonly canSpeak = canSpeak();
+  soundOn = signal(loadSound());
   index = signal(0);
   pos = signal(0);
   miss = signal(false);
@@ -42,6 +45,14 @@ export class TypingPractice {
     }
     return '';
   });
+
+  sound = computed(() => soundOf(this.item().show, LESSONS[this.lesson()].name));
+  play = () => speak(this.sound());
+  toggleSound() {
+    this.soundOn.update(on => !on);
+    saveSound(this.soundOn());
+    if (!this.soundOn() && this.canSpeak) speechSynthesis.cancel();
+  }
 
   private next = computed(() => this.item().keys[this.pos()]);
 
@@ -109,6 +120,7 @@ export class TypingPractice {
     if (min > 0.03) this.speed.set(Math.round(this.hits() / min));
     if (this.pos() + 1 < this.item().keys.length) { this.pos.update(n => n + 1); return; }
     this.pos.set(0);
+    if (this.soundOn()) this.play(); // 다 맞게 쳤을 때
     // 겹받침 단계는 한 번도 틀리지 않고 칠 때까지 같은 낱말에 머문다
     const repeat = !!LESSONS[this.lesson()].repeatMissed && this.slipped;
     this.slipped = false;
