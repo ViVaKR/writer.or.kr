@@ -6,6 +6,19 @@ export const environment: AppEnvironment = {
   app: {
     name: 'writer-web',
     origin: 'https://writer.or.kr',
+    storageLeftKey: 'ui_show_left',
+    defaultSidebarSize: 275,
+    breakpoints: {
+      mobile: '(max-width: 767px)',
+      tablet: '(min-width: 768px) and (max-width: 1279px)',
+      desktop: '(min-width: 1280px)',
+      mobileAndTablet: '(max-width: 1279px)',
+      tabletAndDesktop: '(min-width: 768px)',
+      mobileMax: 767,
+      tableMax: 1279,
+      tabletMin: 768,
+      desktopMin: 1280,
+    }
   },
 
   api: {

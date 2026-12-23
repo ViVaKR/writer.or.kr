@@ -7,6 +7,20 @@ export interface AppEnvironment {
   app: {
     name: string;
     origin: string;
+    storageLeftKey: string;
+    defaultSidebarSize: number;
+    breakpoints: {
+      mobile: string,
+      tablet: string,
+      desktop: string,
+
+      mobileAndTablet: string,
+      tabletAndDesktop: string,
+      mobileMax: number,
+      tableMax: number,
+      tabletMin: number,
+      desktopMin: number,
+    }
   };
 
   api: {

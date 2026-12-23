@@ -1,5 +1,3 @@
-import { NavKeyType } from "../../data/menu-data";
-
 export type AccessType = {
 
   // ─────────────────────────────────────────
@@ -18,27 +16,4 @@ export type AccessType = {
     emailConfirmed?: boolean;
     roles?: string[]; // ✅ hideWhen.roles도 처리됨
   };
-}
-
-export interface IMenuItem {
-  id?: number | string;
-  title: string;
-  ko?: string;
-  hj?: string;
-  en?: string;
-  url?: string;
-  icon?: string;
-  color?: string;
-  exact?: boolean;
-  isDivider?: boolean;
-  navKey?: NavKeyType;
-  param?: string | null;
-  tooltip?: string;
-  disabled?: boolean;
-  disabledOverride?: {};
-  badge?: { show: () => boolean; text: () => string; };
-  expanded?: boolean;
-  access?: AccessType;
-  action?: (param?: any) => void;
-  children?: () => IMenuItem[];
 }

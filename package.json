@@ -21,6 +21,7 @@
     "@angular/router": "22.3.4",
     "@tailwindcss/postcss": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
+    "angular-split": "^20.0.0",
     "postcss": "8.5.35",
     "rxjs": "7.8.2",
     "tailwindcss": "4.3.5",
