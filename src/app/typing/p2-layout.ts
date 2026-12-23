@@ -1,4 +1,4 @@
-import { batchim, dhammaPada, marks, OLD_CHO, OLD_JONG, vowels, words } from "@data/taja-data";
+import { batchim, dhammaPada, gyeopBatchim, marks, OLD_CHO, OLD_JONG, vowels, words } from "@data/taja-data";
 
 // 신세벌식 P2. 타건열은 QWERTY 글자로 적는다 (대문자 = 윗글쇠)
 export interface Key { k: string; base?: string; vowel?: string; shift?: string; }
@@ -46,7 +46,7 @@ const auto = (list: string[]): Item[] => list.map(show => ({ show, keys: toKeys(
 
 const raw = (list: [string, string, string?][]): Item[] => list.map(([show, keys, hint]) => ({ show, keys, hint }));
 
-export const LESSONS: { name: string; items: Item[] }[] = [
+export const LESSONS: { name: string; items: Item[]; repeatMissed?: boolean }[] = [
   {
     name: '자리', items: raw([
       // 첫소리 (가운뎃줄)
@@ -123,6 +123,10 @@ export const LESSONS: { name: string; items: Item[] }[] = [
   },
   { name: '겹모음', items: auto(vowels) },
   { name: '받침', items: auto(batchim) },
+  {
+    name: '겹받침', repeatMissed: true,
+    items: raw(gyeopBatchim.map(([show, hint]): [string, string, string] => [show, toKeys(show), hint])),
+  },
   { name: '낱말', items: auto(words) },
   { name: '글월', items: auto(dhammaPada) },
   {

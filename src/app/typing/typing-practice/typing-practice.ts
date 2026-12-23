@@ -28,11 +28,14 @@ export class TypingPractice {
   private hits = signal(0);
   private misses = signal(0);
   private started = 0;
+  private slipped = false; // 지금 낱말에서 틀린 적이 있는가
+  again = signal(false); // 같은 낱말을 되풀이하는 중
   speed = signal(0);
   total = computed(() => LESSONS[this.lesson()].items.length);
   item = computed(() => LESSONS[this.lesson()].items[this.index()]);
 
   hint = computed(() => {
+    if (this.again()) return `한 번 더: ${this.item().hint}`;
     if (this.item().hint) return this.item().hint;
     if (LESSONS[this.lesson()].name === '받침' && this.item().show.length === 1) {
       return '받침';
@@ -80,6 +83,7 @@ export class TypingPractice {
   pick(i: number) {
     this.lesson.set(i); this.index.set(0); this.pos.set(0); this.miss.set(false);
     this.hits.set(0); this.misses.set(0); this.speed.set(0); this.started = 0;
+    this.slipped = false; this.again.set(false);
     this.lastKey.set('');
     this.lastOk.set(null);
   }
@@ -99,13 +103,17 @@ export class TypingPractice {
     this.miss.set(!ok);
     this.lastKey.set(c === ' ' ? '␣' : c);
     this.lastOk.set(ok);
-    if (!ok) { this.misses.update(n => n + 1); return; }
+    if (!ok) { this.slipped = true; this.misses.update(n => n + 1); return; }
     this.hits.update(n => n + 1);
     const min = (Date.now() - this.started) / 60000;
     if (min > 0.03) this.speed.set(Math.round(this.hits() / min));
     if (this.pos() + 1 < this.item().keys.length) { this.pos.update(n => n + 1); return; }
     this.pos.set(0);
-    this.index.update(n => (n + 1) % this.total());
+    // 겹받침 단계는 한 번도 틀리지 않고 칠 때까지 같은 낱말에 머문다
+    const repeat = !!LESSONS[this.lesson()].repeatMissed && this.slipped;
+    this.slipped = false;
+    this.again.set(repeat);
+    if (!repeat) this.index.update(n => (n + 1) % this.total());
 
   }
 }
