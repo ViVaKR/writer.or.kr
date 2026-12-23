@@ -33,4 +33,16 @@ export const Paths = {
     en: 'Typing Practice',
     tooltip: '가판(신 세벌식) 타자 연습',
   },
+    CheonJiIn: {
+        url: 'CheonJiIn',
+        title: 'CheonJiIn',
+        ko: '',
+        hj: '',
+        en: 'CheonJiIn',
+        sa: '',
+        pi: '',
+        navKey: '' as NavKeyType,
+        icon: Icons.NaturePeople,
+        tooltip: '',
+    },
 } as const satisfies Record<string, IMenuItem>;

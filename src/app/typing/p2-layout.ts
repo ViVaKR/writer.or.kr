@@ -121,8 +121,8 @@ export const LESSONS: { name: string; items: Item[]; repeatMissed?: boolean }[] 
       ['빛', ';db'],
     ])
   },
-  { name: '겹모음', items: auto(vowels) },
-  { name: '받침', items: auto(batchim) },
+  { name: '겹모음', repeatMissed: true, items: auto(vowels) },
+  { name: '받침', repeatMissed: true, items: auto(batchim) },
   {
     name: '겹받침', repeatMissed: true,
     items: raw(gyeopBatchim.map(([show, hint]): [string, string, string] => [show, toKeys(show), hint])),
