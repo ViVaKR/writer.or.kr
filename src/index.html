@@ -48,14 +48,14 @@
 
     <link rel="manifest" href="manifest.webmanifest" />
 
-    <script>
+    <!-- <script>
       const t = localStorage.getItem('writer-theme');
       const d = t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.classList.toggle('theme-sepia', t === 'sepia');
       document.documentElement.classList.toggle('dark', d);
       document.documentElement.style.colorScheme = d ? 'dark' : 'light';
-    </script>
-
+    </script> -->
+    <script src="theme-init.js"></script>
   </head>
 
   <body class="bg-page text-ink">
