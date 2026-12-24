@@ -54,4 +54,16 @@ export const Paths = {
     en: 'Help',
     tooltip: '사이트 이용 안내',
   },
+    Yeomin: {
+        url: 'Yeomin',
+        title: 'Yeomin',
+        ko: '',
+        hj: '',
+        en: 'Yeomin',
+        sa: '',
+        pi: '',
+        navKey: '' as NavKeyType,
+        icon: Icons.NaturePeople,
+        tooltip: '',
+    },
 } as const satisfies Record<string, IMenuItem>;
