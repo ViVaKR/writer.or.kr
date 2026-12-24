@@ -2,12 +2,14 @@ import { inject, Service } from '@angular/core';
 import { IOutletData } from '@core/interfaces/i-outlet-data';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
+import { ThemeService } from '@core/services/ui/theme.service';
 @Service()
 export class OutletEventService {
 
   private title = inject(Title);
   private meta = inject(Meta);
   private router = inject(Router);
+  private theme = inject(ThemeService);
 
   /**
    * 컴포넌트 활성화 시
@@ -21,6 +23,7 @@ export class OutletEventService {
     // 1.현재 활성화된 라우트의 데이터를 찾아 오기
     const data = this.getRouteData();
     const outletData = data?.['outletData'] as IOutletData | undefined;
+    this.theme.setRouteTheme(outletData?.theme);
 
     // 2. 타이틀 변경
     // 컴포넌트에 pageTitle 속성 있으면 그걸로, 없으면 라우트 설정의 title

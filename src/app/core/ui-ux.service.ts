@@ -32,7 +32,7 @@ export class UiUxService {
   readonly userClosedLeft = this._userClosedLeft.asReadonly();
 
   setShowbar(state: boolean) { this._showbar.set(state); }
-  setFooter(state: boolean) { this._showbar.set(state); }
+  setFooter(state: boolean) { this._showfooter.set(state); }
 
   // 단순히 상태와 가로폭만 매칭
   setLeft(state: boolean) {

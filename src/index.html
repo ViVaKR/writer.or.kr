@@ -33,11 +33,11 @@
     <meta name="twitter:description" content="단숨에 써 내려가는 생각의 자취. 세상의 모든 글쟁이들을 위한 열린 글터에서 당신의 이야기를 펼쳐보세요." />
     <meta name="twitter:image" content="https://writer.or.kr/og-image.webp" />
 
-    <!-- Favicons (public/assets/logos 경로 기준) -->
-    <link rel="icon" href="assets/logos/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/logos/apple-touch-icon.png" />
+    <!-- Favicons (public/logo) -->
+    <link rel="icon" href="logo/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="logo/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="logo/apple-touch-icon.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,9 +48,17 @@
 
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <script>
+      const t = localStorage.getItem('writer-theme');
+      const d = t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('theme-sepia', t === 'sepia');
+      document.documentElement.classList.toggle('dark', d);
+      document.documentElement.style.colorScheme = d ? 'dark' : 'light';
+    </script>
+
   </head>
 
-  <body class="bg-slate-200/20">
+  <body class="bg-page text-ink">
     <app-root></app-root>
     <noscript>일필(一筆) · 한붓 서비스를 이용하려면 브라우저에서 JavaScript를 활성화해 주세요.</noscript>
   </body>

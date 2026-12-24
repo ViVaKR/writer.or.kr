@@ -5,16 +5,17 @@
 
           class="min-h-dvh bg-transparent">
 
-  <as-split-area
-                 size="200"
-                 minSize="0"
-                 maxSize="400">
-
-    left
+  <as-split-area size="200" minSize="0" maxSize="400">
+    <aside class="w-full md:w-72 shrink-0">
+      <!-- 아코디언 목록 -->
+      <p>왼쪽메뉴</p>
+    </aside>
   </as-split-area>
 
   <as-split-area>
-    Lorem ipsum dolor sit amet consectetur adipisicing elit. Vero delectus id quasi. Quis distinctio excepturi provident
-    laudantium rerum omnis illo repudiandae iure neque dignissimos, itaque velit beatae, voluptate perspiciatis in?
+    <section class="flex-1 min-w-0">
+      <!-- 본문 -->
+      <p>본문</p>
+    </section>
   </as-split-area>
 </as-split>

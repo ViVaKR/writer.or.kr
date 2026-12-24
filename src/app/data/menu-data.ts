@@ -24,15 +24,17 @@ export const Paths = {
     tooltip: '',
   },
 
-  // 가판 타자 연습장
+  // 가판 신세벌식 P@
   Taja: {
-    url: 'taja',
+    url: 'Taja',
     title: 'Taja',
     ko: '가판',
     hj: '打字練習',
-    en: 'Gapan Typing Practice',
+    en: 'Gapan',
     tooltip: '가판(신 세벌식) 타자 연습장',
   },
+
+  // 가판 구궁
   CheonJiIn: {
     url: 'CheonJiIn',
     title: 'CheonJiIn',
@@ -42,5 +44,14 @@ export const Paths = {
     navKey: '' as NavKeyType,
     icon: Icons.NaturePeople,
     tooltip: '가판 천지인 타자 연습장 ',
+  },
+
+  Help: {
+    url: 'Help',
+    title: 'Help',
+    ko: '도움말',
+    hj: '',
+    en: 'Help',
+    tooltip: '사이트 이용 안내',
   },
 } as const satisfies Record<string, IMenuItem>;

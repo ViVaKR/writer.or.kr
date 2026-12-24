@@ -1,5 +1,24 @@
-@import 'tailwindcss';
+/* theme : 어느 페이지든 bg-page text-ink  */
+@import 'tailwindcss' important;
 @plugin "@tailwindcss/typography";
+
+:root {
+  --page: #f8fafc;
+  --ink: #1e293b;
+}
+
+.dark {
+  --page: #0f172a;
+  --ink: #f1f5f9;
+}
+
+.theme-sepia {
+  --page: #f5ecd9;
+  --ink: #433422;
+}
+
+@custom-variant sepia-theme (&:where(.theme-sepia, .theme-sepia *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: 'NanumBarunGothicYetHangul';
@@ -21,11 +40,25 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'PyeojinGothic';
+  src:
+    url('/fonts/PyeojinGothic-Semibold.woff2') format('woff2'),
+    url('/fonts/PyeojinGothic-Semibold.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+}
+
 @theme {
   --font-yethangul: 'NanumBarunGothicYetHangul', 'Apple SD Gothic Neo', sans-serif;
   --font-yethangul-serif: 'NanumMyeongjoYetHangul', serif;
+  --font-pyeojin: 'PyeojinGothic', sans-serif;
   --font-roboto: 'Roboto', sans-serif;
-
   --background-image-aperture: url('/assets/images/aperture-vintage.webp');
 }
 
@@ -35,6 +68,27 @@
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.menu-bar-nav {
+  @apply flex justify-between items-center w-full p-2 h-20 border-b-4 border-red-400 bg-sky-600
+  text-white;
+}
+
+.menu-bar-logo {
+  @apply h-full w-auto flex items-center
+     gap-4 px-2
+     justify-center cursor-pointer;
+}
+.menu-bar-title {
+  @apply text-2xl tracking-widest font-pyeojin
+  font-semibold hover:text-white text-sky-200/90 whitespace-nowrap;
+}
+
+.app-nav-showbar {
+  @apply w-full h-6 shrink-0 text-xs text-slate-500
+  flex flex-row justify-between items-center px-4 gap-4
+  bg-linear-to-r from-sky-200 via-sky-950/70 to-sky-200;
 }
 
 @keyframes slide-down {

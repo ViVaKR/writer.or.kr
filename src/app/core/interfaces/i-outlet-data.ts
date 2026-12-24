@@ -32,7 +32,7 @@ export interface IOutletData {
   fab?: {
     show: boolean;
     icon?: string;
-    actin?: 'scroll-top' | 'create' | 'share'
+    action?: 'scroll-top' | 'create' | 'share'
   }
 
   /** 하단 탭바 표시 여부 (모바일) */

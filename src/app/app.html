@@ -1,20 +1,33 @@
 <!-- app.html -->
-<div class="flex flex-col items-center w-full min-h-screen">
+<div class="flex w-full flex-col">
 
-  <header class="w-full h-18 flex items-center">
+  <header [hidden]="outletData().showHeader === false"
+          class="w-full shrink-0 min-h-0 bg-slate-400 flex items-center">
     <menu-bar class="w-full h-full" />
   </header>
 
   <div id="bodyTopAnchor"></div>
+  <div class="app-nav-showbar shrink-0">
 
-  <main class="w-full min-h-screen bg-slate-400/75">
-    <router-outlet />
+    <!-- <a type="button" class="cursor-pointer flex items-center" (click)="toggleMenu()">
+      <mat-icon [fontIcon]="showleft() ? 'menu_open' : 'menu'"></mat-icon>
+    </a> -->
+
+    <!-- <menu-breadcrumb /> -->
+
+    <div class="size-4 flex items-center bg-sky-400/20"></div>
+
+  </div>
+  <main class="flex-1 w-full min-h-0 text-ink">
+    <router-outlet (activate)="outletEvent.onActivate($event)"
+                   (deactivate)="outletEvent.onDeactivate($event)"
+                   [routerOutletData]="outletData()" />
   </main>
 
   <div id="bodyBottomAnchor"></div>
 
-  <footer class="shrink-0 min-h-96 w-full bg-slate-300">
-    <footer-bar />
+  <footer class="shrink-0 min-h-96 w-full text-ink bg-ink/10">
+    <menu-footer />
   </footer>
 
 </div>

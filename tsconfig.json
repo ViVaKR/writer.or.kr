@@ -24,6 +24,7 @@
       "@layout/*": [ "./src/app/layout/*" ],
       "@environment/*": [ "./src/environments/*" ],
       "@pipes/*": [ "./src/app/pipes/*" ],
+      "@modules/*": [ "./src/app/modules/*" ],
       "@directives/*": [ "./src/app/core/directives/*" ]
     }
   },
