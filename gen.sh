@@ -27,7 +27,7 @@ fi
 HOME_NAME="home"           # Home     — 우주의 중심, 전체를 조망하는 대시보드
 LIST_NAME="list"           # List     — 윤회, 반복되는 흐름과 목록
 CREATE_NAME="create"       # Create   — 행위(業), 생성·수정하는 행위
-READ_NAME="read"           # Detail   — 위빠사나, 깊이 들여다보는 통찰
+READ_NAME="read"           # Read   — 위빠사나, 깊이 들여다보는 통찰
 
 echo "🪷 — '$DOMAIN' 도메인 생성을 시작합니다."
 
