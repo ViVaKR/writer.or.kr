@@ -2,14 +2,14 @@ import { Service } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { IYeominPayload, IYeominView } from '../interfaces/i-yeomin';
-import { IResponse } from '@interfaces/api/i-response';
 import { BaseService } from '@services/base/base.service';
+import { IResponse } from '@core/interfaces/i-response';
 
 @Service()
 export class YeominService extends BaseService {
 
   // ── READ ─────────────────────────────────
-  list = httpResource<IYeominView[]>( () => `${this.apiUrl}`);
+  list = httpResource<IYeominView[]>(() => `${this.apiUrl}`);
 
   // ── CREATE / UPDATE ──────────────────────
   async upsert(payload: IYeominPayload, id?: number): Promise<IResponse> {

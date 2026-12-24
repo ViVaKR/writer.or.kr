@@ -3,7 +3,7 @@ import { httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { ICheonJiInPayload, ICheonJiInView } from '../interfaces/i-cheon-ji-in';
 import { BaseService } from '@services/base/base.service';
-import { IResponse } from '../../../api/i-response';
+import { IResponse } from '../../../core/interfaces/i-response';
 
 @Service()
 export class CheonJiInService extends BaseService {

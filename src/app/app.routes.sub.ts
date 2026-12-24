@@ -7,4 +7,8 @@ export const subRoutes: Routes = [
         path: Paths.Yeomin.url,
         loadChildren: () => import('@pages/yeomin/yeomin.routes')
     },
+    {
+        path: Paths.Text.url,
+        loadChildren: () => import('@pages/text/text.routes')
+    },
 ] as Routes;

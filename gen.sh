@@ -112,7 +112,7 @@ EOF
 MENU_DATA="src/app/data/menu-data.ts"
 
 # Paths 객체 마지막에 자동 삽입
-sed -i '' "s|} as const satisfies|    ${DOMAIN_PASCAL}: {\n        url: '${DOMAIN_PASCAL}',\n        title: '${DOMAIN_PASCAL}',\n        ko: '',\n        hj: '',\n        en: '${DOMAIN_PASCAL}',\n        sa: '',\n        pi: '',\n        navKey: '' as NavKeyType,\n        icon: Icons.NaturePeople,\n        tooltip: '',\n    },\n} as const satisfies|" $MENU_DATA
+sed -i '' "s|} as const satisfies|    ${DOMAIN_PASCAL}: {\n        url: '${DOMAIN_PASCAL}',\n        title: '${DOMAIN_PASCAL}',\n        ko: '',\n        en: '${DOMAIN_PASCAL}',\n        navKey: '' as NavKeyType,\n        icon: Icons.NaturePeople,\n        tooltip: '',\n    },\n} as const satisfies|" $MENU_DATA
 
 echo "✅ menu-data.ts Paths 자동 등록 완료!"
 
@@ -139,7 +139,7 @@ import { Service } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { I${DOMAIN_PASCAL}Payload, I${DOMAIN_PASCAL}View } from '../interfaces/i-${DOMAIN}';
-import { IResponse } from '@interfaces/api/i-response';
+import { IResponse } from '@core/interfaces/i-response';
 import { BaseService } from '@services/base/base.service';
 
 @Service()

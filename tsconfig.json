@@ -25,6 +25,7 @@
       "@environment/*": [ "./src/environments/*" ],
       "@pipes/*": [ "./src/app/pipes/*" ],
       "@modules/*": [ "./src/app/modules/*" ],
+      "@api/*": [ "./src/app/api/*" ],
       "@directives/*": [ "./src/app/core/directives/*" ]
     }
   },
