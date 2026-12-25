@@ -11,9 +11,7 @@ export class MenuDataService {
   private readonly rootGroup: IMenuItem[] = [
     Paths.Grove,
     Paths.Taja,
-    Paths.Yeomin,
-    Paths.Help,
-    Paths.Demo
+    Paths.Yeomin
   ];
 
   // 메인메뉴

@@ -13,6 +13,7 @@ export const titles: ReadonlyMap<string, string> = new Map([
 ]);
 
 export const Paths = {
+
   Home: {
     url: 'Home',
     title: 'Home',
@@ -37,28 +38,17 @@ export const Paths = {
   },
 
   // 가판 구궁
-  CheonJiIn: {
-    url: 'CheonJiIn',
-    title: 'CheonJiIn',
-    ko: '천지인',
-    en: 'CheonJiIn Typing Practice',
+  Grove: {
+    url: 'Grove',
+    title: 'Grove',
+    ko: '글숲',
+    en: 'Grove',
     navKey: 'dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
-    color: 'text-mauve-500',
-    tooltip: '가판 천지인 타자 연습장 ',
+    color: 'text-lime-600',
+    tooltip: '붓 끝에서 자라는 숲',
   },
 
-  Help: {
-    url: 'Help',
-    title: 'Help',
-    ko: '도움말',
-    en: 'Help',
-    navKey: 'dashboard' as NavKeyType,
-    icon: Icons.NaturePeople,
-    color: 'text-mauve-500',
-    tooltip: '사이트 이용 안내',
-
-  },
   Yeomin: {
     url: 'Yeomin',
     title: 'Yeomin',
@@ -70,34 +60,4 @@ export const Paths = {
     tooltip: '가판 여민',
   },
 
-  Demo: {
-    url: 'Demo',
-    title: 'Demo',
-    ko: '데모',
-    en: 'Demo',
-    navKey: 'dashboard' as NavKeyType,
-    icon: Icons.NaturePeople,
-    color: 'text-teal-600',
-    tooltip: '',
-  },
-  Grove: {
-    url: 'Grove',
-    title: 'Grove',
-    ko: '글숲',
-    en: 'Grove',
-    navKey: 'dashboard' as NavKeyType,
-    icon: Icons.NaturePeople,
-    color: 'text-lime-600',
-    tooltip: '붓 끝에서 자라는 숲',
-  },
-    Yeomin: {
-        url: 'Yeomin',
-        title: 'Yeomin',
-        ko: '',
-        en: 'Yeomin',
-        navKey: '' as NavKeyType,
-        icon: Icons.NaturePeople,
-        color: 'text-lime-600',
-        tooltip: '',
-    },
 } as const satisfies Record<string, IMenuItem>;

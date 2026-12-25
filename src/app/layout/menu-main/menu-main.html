@@ -14,14 +14,14 @@
      [routerLinkActive]="['bg-teal-400/50', 'border-yellow-400', 'text-yellow-300']">
 
     <div class="flex gap-1 justify-center items-center">
-      <span class="font-noto text-base">{{ group.ko }}</span>
+      <span class="font-pyeojin text-base">{{ group.ko }}</span>
 
     </div>
 
     @if (!isMobile()) {
     <div class="flex justify-center items-center">
       <span [class.active]="rla.isActive"
-            class="text-xs tracking-tighter font-inter"> {{ group.en }}
+            class="text-xs tracking-tighter font-roboto"> {{ group.en }}
       </span>
     </div>
     }
