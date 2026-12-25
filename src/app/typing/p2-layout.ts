@@ -26,7 +26,7 @@ const JONG = ['', ...'c cc cq s sv sd g w wc wz we wq wr wf wd z e eq q x a v b 
 const JONG_CHAR = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
 
 const SYMBOL: Record<string, string> = {
-  '×': 'Y', '○': 'U', '□': 'H', "'": 'J', '"': 'K', '·': 'L', ':': ':', '/': '"',
+  '×': 'jkv', '÷': 'jkb', '○': 'U', '□': 'H', "'": 'J', '"': 'K', '·': 'L', ':': ':', '/': '"',
   '―': 'N', '…': 'M', ';': 'P', '?': '?', '!': '!', '(': '(', ')': ')',
 };
 
