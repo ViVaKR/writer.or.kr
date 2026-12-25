@@ -1,15 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { BaseDirective } from '@core/directives/base.directive';
-import MainLayout from '@layout/main-layout/main-layout';
+import { Component } from '@angular/core';
 
 @Component({
-  imports: [
-    MainLayout
-  ],
+  imports: [],
   selector: 'yeomin',
   styleUrl: './yeomin.scss',
   templateUrl: './yeomin.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  hostDirectives: [BaseDirective]
 })
-export default class Yeomin { }
+export default class Yeomin {}

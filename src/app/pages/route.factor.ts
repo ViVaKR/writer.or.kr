@@ -86,7 +86,7 @@ export const buildStandardRoutes = (
       children: [
         { path: '', redirectTo: defaultPath, pathMatch: 'full' },
 
-        // Home
+        // Dashboard
         {
           path: NavKey.Dashboard,
           loadComponent: Lc(`${primary}-${NavKey.Dashboard}`),

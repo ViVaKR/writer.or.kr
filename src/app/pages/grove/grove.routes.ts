@@ -1,3 +1,3 @@
-import { getTitle } from "@data/menu-data";
+import { getTitle, Paths } from "@data/menu-data";
 import { buildStandardRoutes } from "@pages/route.factor";
-export default buildStandardRoutes(['Grove'], getTitle);
+export default buildStandardRoutes([Paths.Grove.url], getTitle);
