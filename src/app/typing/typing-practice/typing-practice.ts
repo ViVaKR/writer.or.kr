@@ -18,10 +18,10 @@ import { TabIndent } from '@core/directives/tab-indent.directive';
 })
 export class TypingPractice {
   readonly lessons = LESSONS;
-  readonly half = Math.ceil(LESSONS.length / 2); // 윗줄에 둘 탭 수
+  readonly half = 8; // Math.ceil(LESSONS.length / 2); // 윗줄에 둘 탭 수
   readonly rows = ROWS;
   readonly unicodeRefs = UNICODE_REFS;
-  // 간다간다
+
   lesson = signal(0);
   readonly canSpeak = canSpeak();
   soundOn = signal(loadSound());

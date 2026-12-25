@@ -60,4 +60,14 @@ export const Paths = {
     tooltip: '가판 여민',
   },
 
+    Gapan: {
+        url: 'Gapan',
+        title: 'Gapan',
+        ko: '',
+        en: 'Gapan',
+        navKey: '' as NavKeyType,
+        icon: Icons.NaturePeople,
+        color: 'text-lime-600',
+        tooltip: '',
+    },
 } as const satisfies Record<string, IMenuItem>;

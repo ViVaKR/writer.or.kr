@@ -1,8 +1,13 @@
-<div class="flex flex-col w-full min-h-0">
+<div
+     class="block w-full max-w-[min(1200px,96vw)]
+            mx-auto mt-4 p-[1.2rem] rounded-3xl
+            bg-[#1f1826] text-[#f6eedc]
+            font-yethangul">
+
   <h1 class="text-xl text-slate-400 text-center">세벌식 훈련소</h1>
 
   <hr class="my-4">
-  <nav>
+  <nav class="flex flex-col items-center justify-center">
     <div class="tabs">
       @for (l of lessons.slice(0, half); track l.name) {
       <button [class.on]="$index === lesson()" (click)="pick($index); blur($event)">{{ l.name }}</button>
