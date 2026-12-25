@@ -49,7 +49,8 @@ export class MenuCreateService {
       { id: 0, title: getTitle(NavKey.Dashboard), path: NavKey.Dashboard, exact: false, key: NavKey.Dashboard },
       { id: 1, title: getTitle(NavKey.List), path: NavKey.List, exact: true, key: NavKey.List },
       { id: 2, title: getTitle(NavKey.Create), path: NavKey.Create, exact: true, key: NavKey.Create },
-      { id: 3, title: getTitle(NavKey.Read), path: NavKey.Read, exact: true, key: NavKey.Read },
+      { id: 3, title: getTitle(NavKey.Update), path: NavKey.Update, exact: true, key: NavKey.Update },
+      { id: 4, title: getTitle(NavKey.Read), path: NavKey.Read, exact: true, key: NavKey.Read },
     ];
 
     return defs.map(d => {

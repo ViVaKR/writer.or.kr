@@ -5,11 +5,11 @@ import { Icons } from "@shared/icon.constants";
 export const getTitle = (key: NavKeyType): string => titles.get(key) ?? 'Text';
 
 export const titles: ReadonlyMap<string, string> = new Map([
-  [NavKey.Dashboard, `홈 · ${NavKey.Dashboard.toUpperCase()}`],
+  [NavKey.Dashboard, `요약 · ${NavKey.Dashboard.toUpperCase()}`],
   [NavKey.List, `목록 · ${NavKey.List.toUpperCase()}`],
   [NavKey.Create, `작성 · ${NavKey.Create.toUpperCase()}`],
   [NavKey.Update, `편집 · ${NavKey.Update.toUpperCase()}`],
-  [NavKey.Read, `상세 · ${NavKey.Read.toUpperCase()}`],
+  [NavKey.Read, `읽기 · ${NavKey.Read.toUpperCase()}`],
 ]);
 
 export const Paths = {
@@ -79,13 +79,14 @@ export const Paths = {
     icon: Icons.NaturePeople,
     tooltip: '',
   },
-    Text: {
-        url: 'Text',
-        title: 'Text',
-        ko: '',
-        en: 'Text',
-        navKey: '' as NavKeyType,
-        icon: Icons.NaturePeople,
-        tooltip: '',
-    },
+  Text: {
+    url: 'Text',
+    title: 'Text',
+    ko: '글판',
+    en: 'Text',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-sky-600',
+    tooltip: '한붓 글쟁이 글마당',
+  },
 } as const satisfies Record<string, IMenuItem>;

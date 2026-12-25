@@ -29,7 +29,7 @@ export default class MainLayout implements OnInit {
 
   public readonly base = inject(BaseDirective);
   title = input<string>('');
-  home = input<string>('home');
+  home = input<string>('dashboard');
   private readonly route = inject(ActivatedRoute);
   readonly menuServer = inject(MenuDataService);
 
