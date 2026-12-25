@@ -1,12 +1,12 @@
-export interface ITextBase {
+export interface IGroveBase {
   // TODO: 필드를 채워넣으십시오! 🙏
 }
 
-export interface ITextView extends ITextBase {
+export interface IGroveView extends IGroveBase {
   id: number;
   // TODO: 필드를 채워넣으십시오! 🙏
 }
-export interface ITextPayload extends ITextBase {
+export interface IGrovePayload extends IGroveBase {
   id?: number;
   // TODO: 필드를 채워넣으십시오! 🙏
 }

@@ -77,6 +77,7 @@ export const Paths = {
     en: 'Demo',
     navKey: 'dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
+    color: 'text-teal-600',
     tooltip: '',
   },
   Text: {
@@ -89,4 +90,13 @@ export const Paths = {
     color: 'text-sky-600',
     tooltip: '한붓 글쟁이 글마당',
   },
+    Grove: {
+        url: 'Grove',
+        title: 'Grove',
+        ko: '',
+        en: 'Grove',
+        navKey: '' as NavKeyType,
+        icon: Icons.NaturePeople,
+        tooltip: '',
+    },
 } as const satisfies Record<string, IMenuItem>;

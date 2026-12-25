@@ -9,7 +9,6 @@ export class MenuDataService {
 
   private creae = inject(MenuCreateService);
   private readonly rootGroup: IMenuItem[] = [
-    Paths.Text,
     Paths.Taja,
     Paths.Yeomin,
     Paths.Help,

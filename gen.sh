@@ -18,7 +18,7 @@ if [ -d "$SRC_BASE" ]; then
   echo "   덮어쓰려면 'y', 취소는 다른 키를 입력하세요: "
   read -r confirm
   if [ "$confirm" != "y" ]; then
-    echo "🙏 취소되었습니다. 성불하십시오!"
+    echo "🙏 취소되었습니다!"
     exit 0
   fi
 fi
@@ -26,8 +26,8 @@ fi
 # 불교적 네이밍 — 단일어, 의미 중심
 HOME_NAME="dashboard"      # Dashboard  — 우주의 중심, 전체를 조망하는 대시보드
 LIST_NAME="list"           # List     — 윤회, 반복되는 흐름과 목록
-CREATE_NAME="create"       # Create   — 행위(業), 생성·수정하는 행위
-UPDATE_NAME="update"       # Update
+CREATE_NAME="create"       # Create   — 행위(業), 생성
+UPDATE_NAME="update"       # Update   - 수정
 READ_NAME="read"           # Read   — 위빠사나, 깊이 들여다보는 통찰
 
 echo "🪷 — '$DOMAIN' 도메인 생성을 시작합니다."
@@ -186,9 +186,9 @@ echo "   pages/$DOMAIN/"
 echo "   ├── $DOMAIN/                       ← 부모 레이아웃 (일반 export 유지 🔒)"
 echo "   ├── ${DOMAIN}-${HOME_NAME}/        ← 대시보드 (Mandala) (export default ✨)"
 echo "   ├── ${DOMAIN}-${LIST_NAME}/        ← 목록 (Samsara) (export default ✨)"
-echo "   ├── ${DOMAIN}-${CREATE_NAME}/        ← 생성 (Karma) (export default ✨)"
-echo "   ├── ${DOMAIN}-${UPDATE_NAME}/        ← 수정 공용 (Karma) (export default ✨)"
-echo "   ├── ${DOMAIN}-${READ_NAME}/      ← 상세 (Vipassana) (export default ✨)"
+echo "   ├── ${DOMAIN}-${CREATE_NAME}/      ← 생성 (Karma) (export default ✨)"
+echo "   ├── ${DOMAIN}-${UPDATE_NAME}/      ← 수정 공용 (Karma) (export default ✨)"
+echo "   ├── ${DOMAIN}-${READ_NAME}/        ← 읽기 (Vipassana) (export default ✨)"
 echo "   ├── services/"
 echo "   │   └── ${DOMAIN}.service.ts"
 echo "   │   └── ${DOMAIN}-${CREATE_NAME}.service.ts"

@@ -1,4 +1,4 @@
 import { Service } from '@angular/core';
 
 @Service()
-export class TextCreateService {}
+export class GroveConfig {}

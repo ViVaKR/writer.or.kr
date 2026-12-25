@@ -1,18 +1,18 @@
 import { Service } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { ITextPayload, ITextView } from '../interfaces/i-text';
+import { IGrovePayload, IGroveView } from '../interfaces/i-grove';
 import { IResponse } from '@core/interfaces/i-response';
 import { BaseService } from '@services/base/base.service';
 
 @Service()
-export class TextService extends BaseService {
+export class GroveService extends BaseService {
 
   // ── READ ─────────────────────────────────
-  list = httpResource<ITextView[]>( () => `${this.apiUrl}`);
+  list = httpResource<IGroveView[]>( () => `${this.apiUrl}`);
 
   // ── CREATE / UPDATE ──────────────────────
-  async upsert(payload: ITextPayload, id?: number): Promise<IResponse> {
+  async upsert(payload: IGrovePayload, id?: number): Promise<IResponse> {
     const res = id
       ? await firstValueFrom(this.http.put<IResponse>(`${this.apiUrl}/Update/${id}`, payload))
       : await firstValueFrom(this.http.post<IResponse>(`${this.apiUrl}/Create`, payload));
