@@ -1,5 +1,7 @@
 // 맞게 친 뒤 들려 줄 소리. 브라우저의 음성 합성(Web Speech API)을 쓴다.
 
+import { ENGLISH } from '@data/taja-data';
+
 export interface Part { lang: string; text: string; pitch?: number; }
 export interface Sound { label: string; parts: Part[]; }
 
@@ -28,7 +30,7 @@ const NG = like('en-US', '영어', 'sing', 'ŋ');
 const STOP = like('en-US', '영어', 'uh-oh', 'ʔ');
 
 const OLD: Record<number, Sound> = {
-  0x112b: BETA, 0x1157: F, 0x1140: Z, 0x11eb: Z, 0x114c: NG, 0x11f0: NG, 0x1159: STOP, 0x11f9: STOP,
+  0x1119: like('en-US', '영어', 'light', 'l'), 0x112b: BETA, 0x1157: F, 0x1140: Z, 0x11eb: Z, 0x114c: NG, 0x11f0: NG, 0x1159: STOP, 0x11f9: STOP,
   0x113c: like('zh-CN', '중국어', '四', 's'), 0x113e: like('zh-CN', '중국어', '是', 'ʂ'),
   0x114e: like('zh-CN', '중국어', '字', 'ts'), 0x1150: like('zh-CN', '중국어', '至', 'tʂ'),
   0x1154: like('zh-CN', '중국어', '次', 'tsʰ'), 0x1155: like('zh-CN', '중국어', '吃', 'tʂʰ'),
@@ -43,8 +45,13 @@ const OLD_WORDS: Record<string, Sound> = {
   '아\u302F': { label: '상성 흉내: 낮았다가 높게', parts: [ko('아', 0.6), ko('아', 1.5)] },
 };
 
+// 영어 소리 단계는 영국식 음성으로 예 낱말을 들려 준다
+const EN: Record<string, Sound> = Object.fromEntries(ENGLISH.map(([show, , ipa, word]) =>
+  [show, { label: `${word} [${ipa}]`, parts: [{ lang: 'en-GB', text: word }] }]));
+
 export function soundOf(show: string, lesson: string): Sound | null {
   if (lesson.startsWith('기호')) return null;
+  if (lesson === '영어 소리') return EN[show] ?? null;
   if (lesson === '옛글') {
     if (OLD_WORDS[show]) return OLD_WORDS[show];
     // 첫소리 낱자는 첫 코드, 받침 낱자는 셋째 코드

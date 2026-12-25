@@ -261,6 +261,57 @@ export const gyeopBatchim: [string, string][] = [
   ['값', 'ㅄ · 치르는 돈'],
 ];
 
+// 영어 소리 44개 (patim docs/english-sounds.md). [표기, 타건, IPA, 예]
+export const ENGLISH: [string, string, string, string][] = [
+  // 자음 (ㅏ 를 붙여 친다)
+  ['파', 'pf', 'p', 'pen'],
+  ['바', ';f', 'b', 'bad'],
+  ['타', "'f", 't', 'tea'],
+  ['다', 'uf', 'd', 'did'],
+  ['카', '/f', 'k', 'cat'],
+  ['가', 'kf', 'g', 'get'],
+  ['차', 'of', 'tʃ', 'chin'],
+  ['자', 'lf', 'dʒ', 'jam'],
+  ['\u1157\u1161', 'pjf', 'f', 'fall'],
+  ['\u112B\u1161', ';jf', 'v', 'van'],
+  ['\u113C\u1161', 'lnf', 'θ', 'thin'],
+  ['\u113D\u1161', 'lnnf', 'ð', 'this'],
+  ['사', 'nf', 's', 'see'],
+  ['\u1140\u1161', 'knf', 'z', 'zoo'],
+  ['\u113E\u1161', 'lmf', 'ʃ', 'she'],
+  ['\u113F\u1161', 'lmmf', 'ʒ', 'vision'],
+  ['하', 'mf', 'h', 'hat'],
+  ['마', 'if', 'm', 'man'],
+  ['나', 'hf', 'n', 'no'],
+  ['앙', 'jfa', 'ŋ', 'sing'],
+  ['\u1119\u1161', 'yyf', 'l', 'leg'],
+  ['\u111B\u1161', 'yjf', 'r', 'red'],
+  ['야', 'jw', 'j', 'yes'],
+  ['와', 'j/f', 'w', 'wet'],
+
+  // 모음
+  ['이\u302F', 'jdY', 'iː', 'see'],
+  ['이', 'jd', 'ɪ', 'sit'],
+  ['에', 'jc', 'e', 'bed'],
+  ['애', 'je', 'æ', 'cat'],
+  ['아', 'jf', 'ʌ', 'cup'],
+  ['아\u302F', 'jfY', 'ɑː', 'father'],
+  ['오', 'jv', 'ɒ', 'hot'],
+  ['오\u302F', 'jvY', 'ɔː', 'saw'],
+  ['우', 'jb', 'ʊ', 'put'],
+  ['우\u302F', 'jbY', 'uː', 'too'],
+  ['어\u302F', 'jrY', 'ɜː', 'bird'],
+  ['\u110B\u119E', 'jp', 'ə', 'about'],
+  ['에이', 'jcjd', 'eɪ', 'day'],
+  ['아이', 'jfjd', 'aɪ', 'my'],
+  ['오이', 'jvjd', 'ɔɪ', 'boy'],
+  ['\u110B\u119E우', 'jpjb', 'əʊ', 'go'],
+  ['아우', 'jfjb', 'aʊ', 'now'],
+  ['이\u110B\u119E', 'jdjp', 'ɪə', 'near'],
+  ['에\u110B\u119E', 'jcjp', 'eə', 'hair'],
+  ['우\u110B\u119E', 'jbjp', 'ʊə', 'tour'],
+];
+
 // 글월
 export const dhammaPada: string[] = [
   // 숫타니파타
@@ -322,6 +373,7 @@ export const OLD_CHO: [number, string][] = [
   [0x112c, ';;j'], [0x112d, 'nk'],
   [0x112f, 'nu'], [0x1132, 'n;'],
   [0x1147, 'jj'],
+  [0x1119, 'yy'],
 ] as const;
 
 export const OLD_JONG: [number, string][] = [

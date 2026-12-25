@@ -76,7 +76,7 @@ export class TypingPractice {
   readonly plus: Record<string, string> = { i: 'ㅡ', o: 'ㅜ', p: 'ㆍ', '/': 'ㅗ' };
   // 옛글 단계에서는 Y, U 윗글 자리가 방점이 된다
   top = (k: Key) => {
-    if (LESSONS[this.lesson()].name === '옛글') {
+    if (['옛글', '영어 소리'].includes(LESSONS[this.lesson()].name)) {
       if (k.k === 'y') return '\u00b7\u00b7';
       if (k.k === 'u') return '\u00b7';
     }

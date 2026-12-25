@@ -10,5 +10,6 @@ export const routes: Routes = [
   { path: Paths.Taja.url, loadComponent: () => import('./typing/typing-practice/typing-practice').then(m => m.TypingPractice) },
   { path: 'taja/rain', loadComponent: () => import('./typing/rain/rain').then(m => m.Rain) },
   ...subRoutes,
+  { path: 'taja', redirectTo: Paths.Taja.url, pathMatch: 'full' }, // 가판 메뉴와 옛 즐겨찾기
   { path: '**', redirectTo: Paths.Home.url }
 ];
