@@ -10,11 +10,11 @@ export class MenuDataService {
   private creae = inject(MenuCreateService);
   private readonly rootGroup: IMenuItem[] = [
     Paths.Grove,
+    Paths.Gapan,
     Paths.Taja,
     Paths.Yeomin
   ];
 
-  // 메인메뉴
   readonly mainGroup = computed<IMenuItem[]>(() => this.creae.createRootMenu(this.rootGroup));
 
   createGroupsByKeys(

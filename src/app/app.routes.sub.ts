@@ -14,4 +14,8 @@ export const subRoutes: Routes = [
         path: Paths.Gapan.url,
         loadChildren: () => import('@pages/gapan/gapan.routes')
     },
+    {
+        path: Paths.Gugung.url,
+        loadChildren: () => import('@pages/gugung/gugung.routes')
+    },
 ] as Routes;

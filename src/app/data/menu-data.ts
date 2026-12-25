@@ -48,7 +48,16 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '붓 끝에서 자라는 숲',
   },
-
+  Gapan: {
+    url: 'Gapan',
+    title: 'Gapan',
+    ko: '가판',
+    en: 'Gapan',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '가판 신세벌 P2',
+  },
   Yeomin: {
     url: 'Yeomin',
     title: 'Yeomin',
@@ -59,12 +68,22 @@ export const Paths = {
     color: 'text-amber-600',
     tooltip: '가판 여민',
   },
+  Gugung: {
+    url: 'Gugung',
+    title: 'Gugung',
+    ko: '구궁',
+    en: 'Gugung',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-red-600',
+    tooltip: '양손 3 * 3 자음 배열',
+  },
 
-    Gapan: {
-        url: 'Gapan',
-        title: 'Gapan',
+    Gugung: {
+        url: 'Gugung',
+        title: 'Gugung',
         ko: '',
-        en: 'Gapan',
+        en: 'Gugung',
         navKey: '' as NavKeyType,
         icon: Icons.NaturePeople,
         color: 'text-lime-600',
