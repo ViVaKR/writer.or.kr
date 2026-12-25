@@ -69,21 +69,21 @@ export const Paths = {
     color: 'text-amber-600',
     tooltip: '가판 여민',
   },
-  Text: {
-    url: 'Text',
-    title: 'Text',
-    ko: '글판',
-    en: 'Text',
+
+  Demo: {
+    url: 'Demo',
+    title: 'Demo',
+    ko: '데모',
+    en: 'Demo',
     navKey: 'dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
-    color: 'text-sky-600',
-    tooltip: '한붓 글쟁이 글마당',
+    tooltip: '',
   },
-    Demo: {
-        url: 'Demo',
-        title: 'Demo',
+    Text: {
+        url: 'Text',
+        title: 'Text',
         ko: '',
-        en: 'Demo',
+        en: 'Text',
         navKey: '' as NavKeyType,
         icon: Icons.NaturePeople,
         tooltip: '',

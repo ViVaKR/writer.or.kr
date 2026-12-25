@@ -12,7 +12,8 @@ export class MenuDataService {
     Paths.Text,
     Paths.Taja,
     Paths.Yeomin,
-    Paths.Help
+    Paths.Help,
+    Paths.Demo
   ];
 
   // 메인메뉴

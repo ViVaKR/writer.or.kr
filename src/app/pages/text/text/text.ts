@@ -1,15 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { BaseDirective } from '@core/directives/base.directive';
-import MainLayout from '@layout/main-layout/main-layout';
+import { Component } from '@angular/core';
 
 @Component({
-  imports: [
-    MainLayout
-  ],
+  imports: [],
   selector: 'text',
   styleUrl: './text.scss',
   templateUrl: './text.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  hostDirectives: [BaseDirective]
 })
-export default class Text { }
+export default class Text {}
