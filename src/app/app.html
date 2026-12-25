@@ -7,17 +7,16 @@
   </header>
 
   <div id="bodyTopAnchor"></div>
+
+  @if(showbar()) {
   <div class="app-nav-showbar shrink-0">
-
-    <!-- <a type="button" class="cursor-pointer flex items-center" (click)="toggleMenu()">
+    <a type="button" class="cursor-pointer flex items-center" (click)="toggleMenu()">
       <mat-icon [fontIcon]="showleft() ? 'menu_open' : 'menu'"></mat-icon>
-    </a> -->
-
-    <!-- <menu-breadcrumb /> -->
-
+    </a>
     <div class="size-4 flex items-center bg-sky-400/20"></div>
-
   </div>
+  }
+
   <main class="flex-1 w-full min-h-0 text-ink">
     <router-outlet (activate)="outletEvent.onActivate($event)"
                    (deactivate)="outletEvent.onDeactivate($event)"
@@ -31,3 +30,4 @@
   </footer>
 
 </div>
+@if(loading()) { <menu-loading [active]="(loading()) ?? false" /> }

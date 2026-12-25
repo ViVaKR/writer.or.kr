@@ -10,7 +10,7 @@ export class UiUxService {
   private breakpointObserver = inject(BreakpointObserver);
   private breakpoints = environment.app.breakpoints;
   private readonly STORAGE_LEFT_KEY = environment.app.storageLeftKey;
-  private defaultSidebarSize = environment.app.defaultSidebarSize; // 275
+  defaultSidebarSize = signal<number>(environment.app.defaultSidebarSize);
 
   isMobile = toSignal(this.breakpointObserver.observe(this.breakpoints.mobile).pipe(map(x => x.matches)));
   isTablet = toSignal(this.breakpointObserver.observe(this.breakpoints.tablet).pipe(map(x => x.matches)));
@@ -19,7 +19,7 @@ export class UiUxService {
   private readonly _showbar = signal<boolean>(true);
   private readonly _showleft = signal<boolean>(true);
   private readonly _showfooter = signal<boolean>(true);
-  private readonly _sidebarWidth = signal<number>(this.defaultSidebarSize);
+  private readonly _sidebarWidth = signal<number>(this.defaultSidebarSize());
   private readonly _userClosedLeft = signal<boolean>(this.getInitialClosedSate());
   private readonly _routeShowLeft = signal<boolean>(true);
 
@@ -37,7 +37,7 @@ export class UiUxService {
   // 단순히 상태와 가로폭만 매칭
   setLeft(state: boolean) {
     this._showleft.set(state);
-    this._sidebarWidth.set(state ? this.defaultSidebarSize : 0);
+    this._sidebarWidth.set(state ? this.defaultSidebarSize() : 0);
   }
 
   setRouteLeft(state: boolean) {

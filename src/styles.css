@@ -1,4 +1,3 @@
-/* theme : 어느 페이지든 bg-page text-ink  */
 @import 'tailwindcss' important;
 @plugin "@tailwindcss/typography";
 
@@ -62,12 +61,74 @@
   --background-image-aperture: url('/assets/images/aperture-vintage.webp');
 }
 
+/* Tailwind Utilities Layer */
+@layer utilities {
+  /* 페이지 컨테이너 */
+  .page-container {
+    @apply grid relative min-h-screen w-full transition-all duration-300;
+  }
+
+  /* 페이지 배경 */
+  .bg-body {
+    @apply absolute inset-0 w-full h-screen overflow-y-scroll md:bg-linear-to-b md:from-sky-950/80 md:via-teal-700/50 md:via-50% to-transparent;
+  }
+
+  /* 왼쪽메뉴 배경  */
+  .bg-sidebar {
+    @apply overflow-y-auto flex flex-col;
+  }
+
+  /* 왼쪽메뉴 a button */
+  .btn-default {
+    @apply flex items-center justify-start gap-2 h-12 w-full px-4 py-2 text-base font-pyeojin border-2 border-transparent rounded-full hover:bg-slate-200 hover:text-slate-600 active:bg-amber-200;
+  }
+
+  /* 아바타 공통 */
+  .avatar {
+    @apply rounded-full object-center object-contain border-2;
+  }
+
+  .avatar-sm {
+    @apply w-8 h-8;
+  } /* 32px — 댓글용 */
+  .avatar-md {
+    @apply w-12 h-12;
+  } /* 48px — 목록용 */
+  .avatar-lg {
+    @apply w-15 h-15;
+  } /* 60px — 폼용 ✅ */
+  .avatar-xl {
+    @apply w-24 h-24;
+  } /* 96px — 프로필 페이지용 */
+}
+
 /* 배경 이미지 공통 스타일 */
 [style*='background-image'] {
   image-rendering: auto;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+}
+/* 라우트별 배경색 */
+main:has(.route-text),
+main:has(.route-taja),
+main:has(.route-yeomin),
+main:has(.route-help),
+main:has(.route-about),
+main:has(.route-membership) {
+  background-color: rgba(240, 255, 255, 0.5);
+}
+
+main:has(.custom-card) {
+  @apply bg-red-400;
+}
+
+mat-label {
+  @apply text-slate-500 font-pyeojin;
+}
+
+mat-hint {
+  @apply text-slate-400 w-full text-xs flex justify-end;
 }
 
 .menu-bar-nav {
@@ -80,15 +141,87 @@
      gap-4 px-2
      justify-center cursor-pointer;
 }
+
 .menu-bar-title {
   @apply text-2xl tracking-widest font-pyeojin
   font-semibold hover:text-white text-sky-200/90 whitespace-nowrap;
+}
+.menu-bar-menus-btn {
+  @apply text-sm rounded-tr-md font-pyeojin text-slate-50 hover:bg-amber-400 px-6;
+}
+
+.menu-bar-menus {
+  @apply w-full flex flex-row gap-2 justify-center items-center max-md:hidden;
+}
+
+.menu-a-link {
+  @apply text-base font-pyeojin text-slate-50 rounded-tr-md
+        hover:bg-amber-400 px-6 mx-2;
 }
 
 .app-nav-showbar {
   @apply w-full h-6 shrink-0 text-xs text-slate-500
   flex flex-row justify-between items-center px-4 gap-4
   bg-linear-to-r from-sky-200 via-sky-950/70 to-sky-200;
+}
+
+.breadcrumb-nav {
+  @apply flex items-center  my-auto
+         p-1 gap-1 w-auto h-auto text-xs
+         text-slate-400/85 flex-wrap antialiased;
+}
+
+.breadcrumb-nav-a {
+  @apply flex items-center gap-1 hover:text-amber-100 transition-colors duration-200 cursor-pointer font-bold;
+}
+
+.login-form {
+  @apply w-full max-w-lg h-auto overflow-hidden border-amber-200/50 border backdrop-blur-md rounded-4xl shadow-md/20 bg-white/85 p-10 flex flex-col items-center relative;
+}
+
+.active-link {
+  font-weight: bold;
+  color: rgb(192, 131, 7);
+}
+
+.active {
+  color: oklch(93.246% 0.04356 100.116);
+}
+
+.dot {
+  color: #222222; /* 진한 색상 */
+  font-weight: bold; /* 더 진하게 */
+  font-size: 1.2rem; /* 살짝 크게 (기본보다 20% 업) */
+  margin: 0 8px; /* 좌우 간격 확보 */
+  vertical-align: middle; /* 중앙 정렬 유지 */
+}
+
+/* 페이지 전환 효과 */
+::view-transition-old(main-footer),
+::view-transition-new(main-footer),
+::view-transition-old(main-header),
+::view-transition-new(main-header) {
+  animation: none;
+  mix-blend-mode: normal; /* 가끔 색상 섞임 방지 */
+}
+
+::view-transition-old(root) {
+  animation: fade-out 0.4s ease-in-out forwards;
+}
+
+::view-transition-new(root) {
+  animation: slide-down 0.4s ease-out forwards;
+}
+
+@keyframes entering-fade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slide-down {

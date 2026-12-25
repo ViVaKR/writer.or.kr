@@ -20,7 +20,7 @@ export interface IRouteOptions {
   showBar?: boolean; // 전체 기본값
 
   showBarOverrides?: { // 라우트별 개별 오버라이
-    home?: boolean;
+    dashboard?: boolean;
     list?: boolean;
     create?: boolean;
     update?: boolean;
@@ -29,7 +29,7 @@ export interface IRouteOptions {
 
   // ── 역할 오버라이드 ──────────────────────
   roleOverrides?: {
-    home?: RoleList;
+    dashboard?: RoleList;
     list?: RoleList;
     create?: RoleList;
     update?: RoleList;
@@ -37,7 +37,7 @@ export interface IRouteOptions {
   };
 
   disabledOverrides?: {
-    home?: boolean;
+    dashboard?: boolean;
     list?: boolean;
     create?: boolean;
     update?: boolean;
@@ -46,7 +46,7 @@ export interface IRouteOptions {
 
   // 라우트별 개별 오버라이
   showFooterOverrides?: {
-    home?: boolean;
+    dashboard?: boolean;
     list?: boolean;
     create?: boolean;
     update?: boolean;

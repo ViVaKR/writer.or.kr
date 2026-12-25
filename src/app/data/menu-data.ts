@@ -2,10 +2,10 @@ import { IMenuItem } from "@core/interfaces/i-menu-item";
 import { NavKey, NavKeyType } from "@core/types/nav-key.type";
 import { Icons } from "@shared/icon.constants";
 
-export const getTitle = (key: NavKeyType): string => titles.get(key) ?? 'BM';
+export const getTitle = (key: NavKeyType): string => titles.get(key) ?? 'Text';
 
 export const titles: ReadonlyMap<string, string> = new Map([
-  [NavKey.Home, `홈 · ${NavKey.Home.toUpperCase()}`],
+  [NavKey.Dashboard, `홈 · ${NavKey.Dashboard.toUpperCase()}`],
   [NavKey.List, `목록 · ${NavKey.List.toUpperCase()}`],
   [NavKey.Create, `작성 · ${NavKey.Create.toUpperCase()}`],
   [NavKey.Update, `편집 · ${NavKey.Update.toUpperCase()}`],
@@ -20,6 +20,7 @@ export const Paths = {
     en: 'Home',
     navKey: '' as NavKeyType,
     icon: Icons.NaturePeople,
+    color: 'text-fuchsia-600',
     tooltip: '',
   },
 
@@ -29,6 +30,9 @@ export const Paths = {
     title: 'Taja',
     ko: '가판',
     en: 'Gapan',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-fuchsia-600',
     tooltip: '가판(신 세벌식) 타자 연습장',
   },
 
@@ -38,8 +42,9 @@ export const Paths = {
     title: 'CheonJiIn',
     ko: '천지인',
     en: 'CheonJiIn Typing Practice',
-    navKey: '' as NavKeyType,
+    navKey: 'dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
+    color: 'text-mauve-500',
     tooltip: '가판 천지인 타자 연습장 ',
   },
 
@@ -48,22 +53,37 @@ export const Paths = {
     title: 'Help',
     ko: '도움말',
     en: 'Help',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-mauve-500',
     tooltip: '사이트 이용 안내',
+
   },
   Yeomin: {
     url: 'Yeomin',
     title: 'Yeomin',
     ko: '여민',
     en: 'Yeomin',
-    navKey: '' as NavKeyType,
+    navKey: 'dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
+    color: 'text-amber-600',
     tooltip: '가판 여민',
   },
-    Text: {
-        url: 'Text',
-        title: 'Text',
+  Text: {
+    url: 'Text',
+    title: 'Text',
+    ko: '글판',
+    en: 'Text',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-sky-600',
+    tooltip: '한붓 글쟁이 글마당',
+  },
+    Demo: {
+        url: 'Demo',
+        title: 'Demo',
         ko: '',
-        en: 'Text',
+        en: 'Demo',
         navKey: '' as NavKeyType,
         icon: Icons.NaturePeople,
         tooltip: '',

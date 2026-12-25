@@ -1,7 +1,7 @@
 
 export type NavKeyType = (typeof NavKey)[keyof typeof NavKey];
 export const NavKey = {
-  Home: 'home',
+  Dashboard: 'dashboard',
   List: 'list',
   Create: 'create',
   Update: 'update',

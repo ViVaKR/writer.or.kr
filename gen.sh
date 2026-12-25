@@ -24,9 +24,10 @@ if [ -d "$SRC_BASE" ]; then
 fi
 
 # 불교적 네이밍 — 단일어, 의미 중심
-HOME_NAME="home"           # Home     — 우주의 중심, 전체를 조망하는 대시보드
+HOME_NAME="dashboard"      # Dashboard  — 우주의 중심, 전체를 조망하는 대시보드
 LIST_NAME="list"           # List     — 윤회, 반복되는 흐름과 목록
 CREATE_NAME="create"       # Create   — 행위(業), 생성·수정하는 행위
+UPDATE_NAME="update"       # Update
 READ_NAME="read"           # Read   — 위빠사나, 깊이 들여다보는 통찰
 
 echo "🪷 — '$DOMAIN' 도메인 생성을 시작합니다."
@@ -44,18 +45,22 @@ echo "\n📦 3. ${DOMAIN}-${LIST_NAME} (List)"
 ng g c $BASE/${DOMAIN}-${LIST_NAME} --selector ${DOMAIN}-${LIST_NAME}
 
 # ── 4. Create
-echo "\n📦 4. ${DOMAIN}-${CREATE_NAME} (Form)"
+echo "\n📦 4. ${DOMAIN}-${CREATE_NAME} (Create Form)"
 ng g c $BASE/${DOMAIN}-${CREATE_NAME} --selector ${DOMAIN}-${CREATE_NAME}
 
-# ── 5. Read
-echo "\n📦 5. ${DOMAIN}-${READ_NAME} (Detail)"
+# ── 5. Update
+echo "\n📦 5. ${DOMAIN}-${UPDATE_NAME} (Update Form)"
+ng g c $BASE/${DOMAIN}-${UPDATE_NAME} --selector ${DOMAIN}-${UPDATE_NAME}
+
+# ── 6. Read
+echo "\n📦 6. ${DOMAIN}-${READ_NAME} (Read)"
 ng g c $BASE/${DOMAIN}-${READ_NAME} --selector ${DOMAIN}-${READ_NAME}
 
 
 # ── 🔄 [🎯 수정 완료: 환경 맞춤형 핀포인트 변환 로직] ──────────────────────────────────────
 echo "\n⚙️  핵심 5대 컴포넌트 라우트 최적화를 위한 'export default' 자동 변환 중..."
 
-TYPES=("$HOME_NAME" "$LIST_NAME" "$CREATE_NAME" "$READ_NAME")
+TYPES=("$HOME_NAME" "$LIST_NAME" "$CREATE_NAME" "$UPDATE_NAME" "$READ_NAME")
 
 for type in "${TYPES[@]}"; do
 
@@ -68,6 +73,7 @@ for type in "${TYPES[@]}"; do
     echo "   ⚠️  파일을 찾을 수 없음: ${DOMAIN}-${type}.ts"
   fi
 done
+
 # 루트 기본 콤포넌트 'export default' 변환
 TARGET_COMP_FILE_ROOT="$SRC_BASE/${DOMAIN}/${DOMAIN}.ts"
   if [ -f "$TARGET_COMP_FILE_ROOT" ]; then
@@ -114,7 +120,7 @@ MENU_DATA="src/app/data/menu-data.ts"
 # Paths 객체 마지막에 자동 삽입
 sed -i '' "s|} as const satisfies|    ${DOMAIN_PASCAL}: {\n        url: '${DOMAIN_PASCAL}',\n        title: '${DOMAIN_PASCAL}',\n        ko: '',\n        en: '${DOMAIN_PASCAL}',\n        navKey: '' as NavKeyType,\n        icon: Icons.NaturePeople,\n        tooltip: '',\n    },\n} as const satisfies|" $MENU_DATA
 
-echo "✅ menu-data.ts Paths 자동 등록 완료!"
+echo "menu-data.ts Paths 자동 등록 완료!"
 
 DOMAIN_ROUTES="src/app/app.routes.sub.ts"
 
@@ -180,7 +186,8 @@ echo "   pages/$DOMAIN/"
 echo "   ├── $DOMAIN/                       ← 부모 레이아웃 (일반 export 유지 🔒)"
 echo "   ├── ${DOMAIN}-${HOME_NAME}/        ← 대시보드 (Mandala) (export default ✨)"
 echo "   ├── ${DOMAIN}-${LIST_NAME}/        ← 목록 (Samsara) (export default ✨)"
-echo "   ├── ${DOMAIN}-${CREATE_NAME}/        ← 생성/수정 공용 (Karma) (export default ✨)"
+echo "   ├── ${DOMAIN}-${CREATE_NAME}/        ← 생성 (Karma) (export default ✨)"
+echo "   ├── ${DOMAIN}-${UPDATE_NAME}/        ← 수정 공용 (Karma) (export default ✨)"
 echo "   ├── ${DOMAIN}-${READ_NAME}/      ← 상세 (Vipassana) (export default ✨)"
 echo "   ├── services/"
 echo "   │   └── ${DOMAIN}.service.ts"

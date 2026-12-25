@@ -11,4 +11,8 @@ export const subRoutes: Routes = [
         path: Paths.Text.url,
         loadChildren: () => import('@pages/text/text.routes')
     },
+    {
+        path: Paths.Demo.url,
+        loadChildren: () => import('@pages/demo/demo.routes')
+    },
 ] as Routes;

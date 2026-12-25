@@ -46,7 +46,7 @@ export class MenuCreateService {
   ) {
     const badge = this.buildBadge(items);
     const defs = [
-      { id: 0, title: getTitle(NavKey.Home), path: NavKey.Home, exact: false, key: NavKey.Home },
+      { id: 0, title: getTitle(NavKey.Dashboard), path: NavKey.Dashboard, exact: false, key: NavKey.Dashboard },
       { id: 1, title: getTitle(NavKey.List), path: NavKey.List, exact: true, key: NavKey.List },
       { id: 2, title: getTitle(NavKey.Create), path: NavKey.Create, exact: true, key: NavKey.Create },
       { id: 3, title: getTitle(NavKey.Read), path: NavKey.Read, exact: true, key: NavKey.Read },

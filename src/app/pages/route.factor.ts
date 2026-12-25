@@ -36,7 +36,7 @@ export const buildStandardRoutes = (
     showHeader = true,
     showFooter = true,
     showFooterOverrides = {},
-    defaultPath = NavKey.Home,
+    defaultPath = NavKey.Dashboard,
   } = options ?? {};
 
   const resolveShowBar = (routeName: RouteKey): boolean => showBarOverrides[routeName] ?? showBar;
@@ -88,9 +88,9 @@ export const buildStandardRoutes = (
 
         // Home
         {
-          path: NavKey.Home,
-          loadComponent: Lc(`${primary}-${NavKey.Home}`),
-          data: data(getTitle(NavKey.Home), resolveRoles(NavKey.Home), NavKey.Home),
+          path: NavKey.Dashboard,
+          loadComponent: Lc(`${primary}-${NavKey.Dashboard}`),
+          data: data(getTitle(NavKey.Dashboard), resolveRoles(NavKey.Dashboard), NavKey.Dashboard),
         },
 
         // List
