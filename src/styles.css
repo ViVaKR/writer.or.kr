@@ -58,7 +58,9 @@
   --font-yethangul-serif: 'NanumMyeongjoYetHangul', serif;
   --font-pyeojin: 'PyeojinGothic', sans-serif;
   --font-roboto: 'Roboto', sans-serif;
+
   --background-image-aperture: url('/assets/images/aperture-vintage.webp');
+  --background-image-gugung: url('/assets/keymap/keymap-gugung.png');
 }
 
 /* Tailwind Utilities Layer */

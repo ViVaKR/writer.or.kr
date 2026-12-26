@@ -1,0 +1,17 @@
+.keymap-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.keymap-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
