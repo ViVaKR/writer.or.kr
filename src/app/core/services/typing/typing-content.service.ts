@@ -39,9 +39,33 @@ export class TypingContentService {
         !filter.difficulty ||
         item.difficulty === filter.difficulty;
 
-      return categoryMatches && difficultyMatches;
+      const stageMatches =
+        !filter.stage ||
+        item.stage === filter.stage;
+
+      return (
+        categoryMatches &&
+        difficultyMatches &&
+        stageMatches
+      );
     });
   });
+
+  // readonly available = computed(() => {
+  //   const filter = this.filterState();
+
+  //   return this.catalogState().filter(item => {
+  //     const categoryMatches =
+  //       !filter.category ||
+  //       item.category === filter.category;
+
+  //     const difficultyMatches =
+  //       !filter.difficulty ||
+  //       item.difficulty === filter.difficulty;
+
+  //     return categoryMatches && difficultyMatches;
+  //   });
+  // });
 
   readonly current = computed(() => {
     const items = this.available();
