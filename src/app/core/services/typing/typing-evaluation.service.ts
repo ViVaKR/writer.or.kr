@@ -1,4 +1,4 @@
-import { computed, Injectable, Service, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { KeySequenceEvaluator, KeySequenceSnapshot, TextEvaluationSnapshot, TextTypingEvaluator, TypingMetrics } from '@core/interfaces/typing/typing-evaluatior';
 
 /**
