@@ -2,7 +2,7 @@ import { IMenuItem } from "@core/interfaces/i-menu-item";
 import { NavKey, NavKeyType } from "@core/types/nav-key.type";
 import { Icons } from "@shared/icon.constants";
 
-export const getTitle = (key: NavKeyType): string => titles.get(key) ?? 'Text';
+export const getTitle = (key: NavKeyType): string => titles.get(key) ?? '한붓';
 
 export const titles: ReadonlyMap<string, string> = new Map([
   [NavKey.Dashboard, `요약 · ${NavKey.Dashboard.toUpperCase()}`],
@@ -78,15 +78,4 @@ export const Paths = {
     color: 'text-red-600',
     tooltip: '양손 3 * 3 자음 배열',
   },
-
-    Gugung: {
-        url: 'Gugung',
-        title: 'Gugung',
-        ko: '',
-        en: 'Gugung',
-        navKey: '' as NavKeyType,
-        icon: Icons.NaturePeople,
-        color: 'text-lime-600',
-        tooltip: '',
-    },
 } as const satisfies Record<string, IMenuItem>;

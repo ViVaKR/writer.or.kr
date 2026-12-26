@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import {
   provideRouter,
+  TitleStrategy,
   withComponentInputBinding,
   withInMemoryScrolling,
   withViewTransitions
@@ -14,6 +15,7 @@ import { COMPOSITION_BUFFER_MODE } from '@angular/forms';
 import localeKo from '@angular/common/locales/ko';
 import { routes } from './app.routes';
 import { registerLocaleData } from '@angular/common';
+import { FixedSiteTitleStrategy } from '@core/di/fixed-site-title.strategy';
 
 registerLocaleData(localeKo);
 
@@ -23,6 +25,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(), // 변경감지
     provideRouter(
       routes,
+
       withViewTransitions({ skipInitialTransition: true }),
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
@@ -30,7 +33,7 @@ export const appConfig: ApplicationConfig = {
       }),
       withComponentInputBinding(),
     ),
-
+    { provide: TitleStrategy, useClass: FixedSiteTitleStrategy },
     { provide: COMPOSITION_BUFFER_MODE, useValue: false },
     { provide: LOCALE_ID, useValue: 'ko-KR' },
   ]

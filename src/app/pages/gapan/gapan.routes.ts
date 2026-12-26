@@ -11,10 +11,8 @@ export default buildStandardRoutes(
       title: '가판',
       icon: Icons.Prayer,
       children: () => [
-        {
-          id: 0,
-          ...Paths.Yeomin
-        }
+        { id: 0, ...Paths.Yeomin },
+        { id: 1, ...Paths.Gugung }
       ]
 
     }
@@ -22,6 +20,7 @@ export default buildStandardRoutes(
   [
     {
       path: Paths.Yeomin.url,
+
       loadComponent: () => import('@pages/yeomin/yeomin/yeomin'),
       data: {
         showBar: true,
@@ -34,7 +33,8 @@ export default buildStandardRoutes(
     },
     {
       path: Paths.Gugung.url,
-      loadComponent: () => import('@pages/gugung/gugung'),
+      title: Paths.Gugung.ko,
+      loadComponent: () => import('@pages/gugung/gugung/gugung'),
       data: {
         showBar: true,
         menuGroupKeys: [Paths.Gapan.url],
