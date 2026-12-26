@@ -1,4 +1,4 @@
-<section class="flex flex-col gap-4 w-full h-screen bg-amber-300 p-4">
+<section class="flex flex-col gap-4 w-full min-h-0 p-4">
 
   @if (content.current(); as item) {
   <header class="">
@@ -48,3 +48,30 @@
   }
 
 </section>
+<nav class="flex justify-center gap-2 flex-wrap">
+
+  <button
+          matButton="elevated"
+          type="button"
+          (click)="setStage('jamo')"
+          [disabled]="content.filter().stage === 'jamo'">
+    자모 과정
+  </button>
+
+  <button
+          matButton="elevated"
+          type="button"
+          (click)="setStage('syllable')"
+          [disabled]="content.filter().stage === 'syllable'">
+    음절 과정
+  </button>
+
+  <button
+          matButton="elevated"
+          type="button"
+          (click)="setStage('practice')"
+          [disabled]="content.filter().stage === 'practice'">
+    실전 과정
+  </button>
+
+</nav>

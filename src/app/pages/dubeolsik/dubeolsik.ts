@@ -13,6 +13,7 @@ import { TypingContentService } from
 import { DUBEOLSIK_CONTENT } from
   './data/dubeolsik-content';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
+import { TypingCurriculumStage } from '@core/interfaces/typing/typing-content';
 
 @Component({
   selector: 'viv-dubeolsik',
@@ -60,20 +61,11 @@ export default class Dubeolsik implements AfterViewInit {
     input.focus();
   }
 
-  // startCurrent(): void {
-  //   const item = this.content.current();
+  setStage(stage: TypingCurriculumStage): void {
+    this.content.setFilter({ stage });
 
-  //   if (!item) return;
-
-  //   this.typing.startTextSession(item.text);
-
-  //   const input = this.typingInput.nativeElement;
-
-  //   input.value = '';
-  //   input.focus();
-
-  //   this.typing.updateText('', false);
-  // }
+    this.startCurrent();
+  }
 
   next(): void {
     if (!this.content.next()) return;
