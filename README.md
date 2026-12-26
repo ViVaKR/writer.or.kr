@@ -1,6 +1,6 @@
 # writer.or.kr
 
-## Gaapna(proneunce "Ga-pan", 가판)
+## Gapna(proneunce "Ga-pan", 가판)
 
 - 한글의 직관적인 배열을 담은 세벌식 키보드 레이아웃
 - 기존의 신세벌식 P2 계승
