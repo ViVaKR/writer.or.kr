@@ -1,3 +1,23 @@
-<footer>
-  바닥글
-</footer>
+<div class="foot">
+  <svg class="stroke" viewBox="0 0 600 40" aria-hidden="true">
+    <defs>
+      <linearGradient id="foot-brush">
+        <stop offset="0" stop-color="#d6337a" stop-opacity="0" />
+        <stop offset="0.3" stop-color="#d6337a" />
+        <stop offset="1" stop-color="#e8b45a" stop-opacity="0.2" />
+      </linearGradient>
+    </defs>
+    <path fill="url(#foot-brush)" d="M0 24C110 4 200 34 320 22S500 8 600 18C490 16 420 34 310 32S120 18 0 24Z" />
+  </svg>
+
+  <p class="brand">일필 <span aria-hidden="true">·</span> 한붓</p>
+  <p class="motto">한 번의 붓놀림으로 마음을 잇는 곳</p>
+
+  <nav aria-label="바닥글 메뉴">
+    @for (item of menus; track item.url) {
+    <a [routerLink]="['/', item.url]">{{ item.label }}</a>
+    }
+  </nav>
+
+  <p class="copy">© {{ year }} 김범준 · writer.or.kr</p>
+</div>

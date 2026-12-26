@@ -4,16 +4,25 @@
 :root {
   --page: #f8fafc;
   --ink: #1e293b;
+  --panel: #ffffff;
+  --line: #e2e8f0;
+  --muted: #64748b;
 }
 
 .dark {
   --page: #0f172a;
   --ink: #f1f5f9;
+  --panel: #1e293b;
+  --line: #334155;
+  --muted: #94a3b8;
 }
 
 .theme-sepia {
   --page: #f5ecd9;
   --ink: #433422;
+  --panel: #fbf4e2;
+  --line: #ddcfae;
+  --muted: #7a6a52;
 }
 
 @custom-variant sepia-theme (&:where(.theme-sepia, .theme-sepia *));
@@ -51,6 +60,9 @@
 @theme inline {
   --color-page: var(--page);
   --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
 }
 
 @theme {
@@ -79,12 +91,13 @@
 
   /* 왼쪽메뉴 배경  */
   .bg-sidebar {
-    @apply overflow-y-auto flex flex-col;
+    @apply overflow-y-auto flex flex-col text-ink;
+    --mat-expansion-header-text-color: var(--ink);
   }
 
   /* 왼쪽메뉴 a button */
   .btn-default {
-    @apply flex items-center justify-start gap-2 h-12 w-full px-4 py-2 text-base font-pyeojin border-2 border-transparent rounded-full hover:bg-slate-200 hover:text-slate-600 active:bg-amber-200;
+    @apply flex items-center justify-start gap-2 h-12 w-full px-4 py-2 text-base font-pyeojin border-2 border-transparent rounded-full text-ink hover:bg-line active:bg-amber-500/30;
   }
 
   /* 아바타 공통 */
@@ -120,7 +133,7 @@ main:has(.route-yeomin),
 main:has(.route-help),
 main:has(.route-about),
 main:has(.route-membership) {
-  background-color: rgba(240, 255, 255, 0.5);
+  background-color: color-mix(in srgb, var(--panel) 50%, transparent);
 }
 
 main:has(.custom-card) {

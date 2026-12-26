@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+// 홈 그림의 물빛에서 이어지는 색
+.foot {
+  --text: #1e2f3f;
+  --soft: #44566a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-height: 24rem;
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  color: var(--text);
+  background: linear-gradient(#d6d4cb, #efe8d8);
+}
+
+:host-context(.dark) .foot {
+  --text: #f1e6c8;
+  --soft: #aeb3cc;
+  background: linear-gradient(#0f1130, #070918);
+}
+
+.stroke {
+  width: min(32rem, 90%);
+}
+
+.brand {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.motto,
+.copy {
+  color: var(--soft);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+  margin: 1.5rem 0;
+  font-size: 1.125rem;
+
+  a {
+    padding: 0.5rem 0.25rem;
+    border-bottom: 2px solid transparent;
+
+    &:hover,
+    &:focus-visible {
+      border-bottom-color: #d6337a;
+    }
+  }
+}
+
+.copy {
+  margin-top: auto;
+  font-size: 0.875rem;
+}

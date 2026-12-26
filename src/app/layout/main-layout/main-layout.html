@@ -1,7 +1,7 @@
 <as-split [direction]="isMobile() ? 'vertical' : 'horizontal'"
           [useTransition]="true" unit="pixel"
           [gutterSize]="8"
-          class="min-h-dvh bg-transparent">
+          class="min-h-dvh bg-page text-ink">
 
   <as-split-area
                  [size]="showLeft() ? (isMobile() ? dynamicMobileHeight() : sidebarWidth()) : 0"
@@ -11,10 +11,10 @@
     <div #menuContent class="min-h-0">
 
       <!-- ── 왼쪽 사이드바 ── -->
-      <div #sidebarContent class="relative bg-sidebar">
+      <div #sidebarContent class="relative min-h-dvh bg-sidebar">
 
         <a type="button"
-           class="w-full h-auto mt-3 flex justify-center items-center text-slate-400"
+           class="w-full h-auto mt-3 flex justify-center items-center text-muted"
            [routerLink]="[home()]"
            routerLinkActive="active-link"
            (click)="accordion().closeAll()"
@@ -32,7 +32,7 @@
                                [expanded]="openedPanels().has($index)"
                                (opened)="onOpened($index)"
                                (closed)="onClosed($index)"
-                               class="bg-slate-100">
+                               class="bg-panel border border-line">
             <!-- 패널 헤더 -->
             <mat-expansion-panel-header
                                         class="panel-header">
