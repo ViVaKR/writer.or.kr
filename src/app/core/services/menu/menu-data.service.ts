@@ -12,7 +12,8 @@ export class MenuDataService {
     Paths.Grove,
     Paths.Gapan,
     Paths.Taja,
-    Paths.Yeomin
+    Paths.Yeomin,
+    Paths.Baduk
   ];
 
   readonly mainGroup = computed<IMenuItem[]>(() => this.creae.createRootMenu(this.rootGroup));

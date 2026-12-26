@@ -25,7 +25,9 @@
 
   <div id="bodyBottomAnchor"></div>
 
-  <footer class="shrink-0 min-h-96 w-full text-ink bg-ink/10">
+  <footer
+          [hidden]="!showfooter()"
+          class="shrink-0 min-h-96 w-full text-ink bg-ink/10">
     <menu-footer />
   </footer>
 
