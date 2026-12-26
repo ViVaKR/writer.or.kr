@@ -27,7 +27,7 @@ export const buildStandardRoutes = (
 
   const {
     layout = 'default',
-    theme = 'light',
+    theme,
     animation = 'fade',
     icon = Icons.NaturePeople,
     showBar = true,
