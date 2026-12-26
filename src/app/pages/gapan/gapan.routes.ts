@@ -12,7 +12,8 @@ export default buildStandardRoutes(
       icon: Icons.Prayer,
       children: () => [
         { id: 0, ...Paths.Yeomin },
-        { id: 1, ...Paths.Gugung }
+        { id: 1, ...Paths.Gugung },
+        { id: 2, ...Paths.Dubeolsik }
       ]
 
     }
@@ -41,6 +42,19 @@ export default buildStandardRoutes(
         outletData: {
           layout: 'default',
           title: '구궁'
+        } satisfies IOutletData
+      }
+    },
+    {
+      path: Paths.Dubeolsik.url,
+      title: Paths.Dubeolsik.ko,
+      loadComponent: () => import('@pages/dubeolsik/dubeolsik'),
+      data: {
+        showBar: true,
+        menuGroupKeys: [Paths.Gapan.url],
+        outletData: {
+          layout: 'default',
+          title: '두벌식'
         } satisfies IOutletData
       }
     },

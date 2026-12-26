@@ -314,9 +314,10 @@ export class NativeImeAdapter {
     control.addEventListener('compositionend', this.handleCompositionEnd);
     control.addEventListener('input', this.handleInput);
     control.addEventListener('blur', this.handleBlur);
-
+    // Session initialization belongs to the caller.
+    // Do not publish before startTextSession().
     // Synchronize initial content (normally empty at the start of practice).
-    this.publish(false);
+    // this.publish(false);
   }
 
   /** Remove listeners and release the DOM reference. */

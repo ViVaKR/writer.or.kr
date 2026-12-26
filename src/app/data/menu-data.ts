@@ -85,6 +85,17 @@ export const Paths = {
     tooltip: '양손 3 * 3 자음 배열',
   },
 
+  // 두벌식
+  Dubeolsik: {
+    url: 'Dubeolsik',
+    title: 'Dubeolsik',
+    ko: '두벌식',
+    en: 'Dubeolsik',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-sky-600',
+    tooltip: '두벌식 자판 배열',
+  },
   // 인공지능 바둑
   Baduk: {
     url: 'Baduk',

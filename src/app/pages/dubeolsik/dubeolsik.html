@@ -1,17 +1,50 @@
-<textarea
-          nativeImeAdapter
-          aria-label="두벌식 타자 연습 입력"></textarea>
+<section class="flex flex-col gap-4 w-full h-screen bg-amber-300 p-4">
 
-@if (typing.snapshot(); as snapshot) {
-@if (snapshot.mode === 'text') {
-<p>입력: {{ snapshot.value }}</p>
-}
+  @if (content.current(); as item) {
+  <header class="">
+    <h2 class="text-2xl text-center">{{ item.title }}</h2>
+    <p class="text-center text-sm"> {{ content.currentNumber() }} / {{ content.total() }} </p>
+  </header>
 
-<p>진행률: {{ snapshot.progress }}%</p>
-<p>정확도: {{ snapshot.accuracy }}%</p>
-<p>분당 입력: {{ snapshot.cpm }}</p>
+  <div class="text-xl font-yethangul rounded-full p-4 bg-red-400/20"> {{ item.text }} </div>
 
-@if (snapshot.completed) {
-<p>완료!</p>
-}
-}
+  <mat-form-field class="w-full">
+    <mat-label>입력</mat-label>
+    <textarea
+              matInput
+              #typingInput
+              nativeImeAdapter
+              class="w-full"
+              aria-label="두벌식 타자 연습 입력"
+              spellcheck="false"
+              autocomplete="off"
+              cdkTextareaAutosize="true"
+              rows="5"
+              autocorrect="off"></textarea>
+  </mat-form-field>
+  @if (typing.snapshot(); as snapshot) {
+
+  <div class="flex justify-around">
+    <p>진행률: {{ snapshot.progress }}%</p>
+    <p>정확도: {{ snapshot.accuracy }}%</p>
+    <p>분당 입력: {{ snapshot.cpm }}</p>
+  </div>
+
+  @if (snapshot.completed) { <p>완료!</p> }
+  }
+
+  <nav class="flex justify-evenly gap-4">
+    <button matButton="filled" type="button" (click)="previous()"
+            [disabled]="!content.currentNumber() || content.currentNumber() === 1"> 이전
+    </button>
+
+    <button matButton="filled" type="button" (click)="restart()"> 다시 연습 </button>
+    <button matButton="filled" type="button" (click)="next()"
+            [disabled]="!content.hasNext()"> 다음 문제 </button>
+  </nav>
+
+  } @else {
+  <p>선택한 조건에 해당하는 훈련 자료가 없습니다.</p>
+  }
+
+</section>
