@@ -1,0 +1,312 @@
+[
+  {
+    "name": "한 점 따냄",
+    "board": [
+      ".X...",
+      "XO...",
+      ".X...",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        2,
+        1
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 1,
+      "white": 0
+    },
+    "after": [
+      ".X...",
+      "X.X..",
+      ".X...",
+      ".....",
+      "....."
+    ]
+  },
+  {
+    "name": "두 점 덩어리 따냄",
+    "board": [
+      ".XX..",
+      "XOO..",
+      ".XX..",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        3,
+        1
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 2,
+      "white": 0
+    }
+  },
+  {
+    "name": "귀에서 따냄",
+    "board": [
+      "OX...",
+      ".....",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        0,
+        1
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 1,
+      "white": 0
+    }
+  },
+  {
+    "name": "두 덩어리를 한 수에 따냄",
+    "board": [
+      "XO.OX",
+      ".X.X.",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        2,
+        0
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 2,
+      "white": 0
+    }
+  },
+  {
+    "name": "백의 따냄",
+    "board": [
+      ".O...",
+      "OX...",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "turn": "white",
+    "moves": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 0,
+      "white": 1
+    }
+  },
+  {
+    "name": "이미 놓인 자리",
+    "board": [
+      "X....",
+      ".....",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "turn": "white",
+    "moves": [
+      [
+        0,
+        0
+      ]
+    ],
+    "lastError": "occupied",
+    "captures": {
+      "black": 0,
+      "white": 0
+    }
+  },
+  {
+    "name": "한 점 자살수",
+    "board": [
+      ".O...",
+      "O....",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        0,
+        0
+      ]
+    ],
+    "lastError": "suicide",
+    "captures": {
+      "black": 0,
+      "white": 0
+    }
+  },
+  {
+    "name": "여러 점 자살수",
+    "board": [
+      ".XO..",
+      "OO...",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        0,
+        0
+      ]
+    ],
+    "lastError": "suicide",
+    "captures": {
+      "black": 0,
+      "white": 0
+    }
+  },
+  {
+    "name": "따내면 자살수가 아님",
+    "board": [
+      ".OX..",
+      "OX...",
+      "X....",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        0,
+        0
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 2,
+      "white": 0
+    }
+  },
+  {
+    "name": "패는 바로 되따낼 수 없음",
+    "board": [
+      ".XO..",
+      "XO.O.",
+      ".XO..",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "lastError": "ko",
+    "captures": {
+      "black": 1,
+      "white": 0
+    }
+  },
+  {
+    "name": "다른 곳에 두면 패를 되따냄",
+    "board": [
+      ".XO..",
+      "XO.O.",
+      ".XO..",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 1,
+      "white": 1
+    }
+  },
+  {
+    "name": "환격: 바로 되따내도 패가 아님",
+    "board": [
+      "..OX.",
+      "OOOX.",
+      "XXX..",
+      ".....",
+      "....."
+    ],
+    "turn": "black",
+    "moves": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "lastError": null,
+    "captures": {
+      "black": 5,
+      "white": 1
+    },
+    "after": [
+      ".X.X.",
+      "...X.",
+      "XXX..",
+      ".....",
+      "....."
+    ]
+  }
+]

@@ -10,9 +10,8 @@ export class BadukCreateService {
       board: Array(size * size).fill(null),
       turn: 'black',
       moves: [],
+      captures: { black: 0, white: 0 },
+      koIndex: null,
     }
   }
-
-  /** 착수. 둘 수 없는 자리면 받은 상태를 그대로 돌려준다. */
-
 }

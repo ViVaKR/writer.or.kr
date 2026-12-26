@@ -1,8 +1,10 @@
 <section class="baduk">
   <div class="baduk-bar">
-    <span>{{ game().turn === 'black' ? '흑' : '백' }} 차례 · {{ game().moves.length }}수</span>
-    <button type="button" class="cursor-pointer" (click)="reset()">새 판</button>
+    <strong>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</strong>
+    <span>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</span>
+    <button type="button" class="baduk-new" (click)="reset()">새 판</button>
   </div>
+  <p class="baduk-message" role="status">{{ message() }}</p>
 
   <!-- 좌표 1 = 한 칸. 바깥 여백 1칸 -->
   <svg class="baduk-svg" viewBox="-1 -1 20 20" role="img" aria-label="19줄 바둑판">
