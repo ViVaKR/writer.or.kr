@@ -1,0 +1,18 @@
+<textarea
+          [value]="typing.snapshot()?.mode === 'text' ? typing.snapshot() ?? '' : ''"
+          (compositionstart)="onCompositionStart()"
+          (compositionend)="onCompositionEnd($event)"
+          (input)="onInput($event)"
+          aria-label="두벌식 타자 연습 입력"></textarea>
+
+@if (typing.snapshot(); as snapshot) {
+@if (snapshot.mode === 'text') {
+<p>입력: {{ snapshot.value }}</p>
+}
+<p>진행률: {{ snapshot.progress }}%</p>
+<p>정확도: {{ snapshot.accuracy }}%</p>
+<p>분당 입력: {{ snapshot.cpm }}</p>
+@if (snapshot.completed) {
+<p>완료!</p>
+}
+}
