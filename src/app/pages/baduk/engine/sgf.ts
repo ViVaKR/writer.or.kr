@@ -1,4 +1,5 @@
 // SGF(FF[4]) 저장과 불러오기. 본선 수순만 다룬다.
+import { KOMI } from '../../../core/constants/baduk.constants';
 import { IGameState } from '../interfaces/i-game-state';
 import { IMove } from '../interfaces/i-move';
 import { ISgfResult } from '../interfaces/i-sgf-result';
@@ -7,7 +8,7 @@ import { replay } from './rules';
 const LETTERS = 'abcdefghijklmnopqrs';
 
 export function toSgf(state: IGameState, date: string): string {
-  const header = `GM[1]FF[4]CA[UTF-8]SZ[${state.size}]KM[6.5]RU[Korean]DT[${date}]`;
+  const header = `GM[1]FF[4]CA[UTF-8]SZ[${state.size}]KM[${KOMI}]RU[Korean]DT[${date}]`;
   const body = state.moves.map(({ point, stone }) => {
     const color = stone === 'black' ? 'B' : 'W';
     const value = point ? LETTERS[point.x] + LETTERS[point.y] : '';

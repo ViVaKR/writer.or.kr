@@ -1,8 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { BOARD_SIZE } from '@core/constants/baduk.constants';
+import { BOARD_SIZE, KOMI } from '@core/constants/baduk.constants';
 import { MoveError } from '@core/types/baduk-move-error.type';
 import { SgfError } from '@core/types/baduk-sgf-error.type';
 import { pass, replay, tryPlay } from '@pages/baduk/engine/rules';
+import { scoreGame, toggleDead, toggleNeutral } from '@pages/baduk/engine/score';
 import { fromSgf, toSgf } from '@pages/baduk/engine/sgf';
 import { IPoint } from '@pages/baduk/interfaces/i-point';
 import { BadukCreateService } from '@pages/baduk/services/baduk-create.service';
@@ -31,6 +32,7 @@ export default class BadukBoard {
 
   readonly createService = inject(BadukCreateService);
   readonly size = BOARD_SIZE;
+  readonly komi = KOMI;
 
   readonly lines = Array.from({ length: BOARD_SIZE }, (_, i) => i);
 
@@ -41,11 +43,55 @@ export default class BadukBoard {
   readonly lastMove = computed(() => this.game().moves.at(-1));
   readonly message = signal('');
 
-  stoneAt({ x, y }: IPoint) {
-    return this.game().board[y * this.size + x]
+  readonly scoring = signal(false);
+  readonly dead = signal<ReadonlySet<number>>(new Set());
+  readonly neutral = signal<ReadonlySet<number>>(new Set());
+  readonly score = computed(() =>
+    this.scoring() ? scoreGame(this.game(), this.dead(), this.neutral(), KOMI) : null,
+  );
+  readonly result = computed(() => {
+    const score = this.score();
+    if (!score) return '';
+    const margin = score.black.total - score.white.total;
+    if (margin === 0) return '비겼습니다.';
+    return `${margin > 0 ? '흑' : '백'} ${Math.abs(margin)}집 승`;
+  });
+
+  indexOf({ x, y }: IPoint) {
+    return y * this.size + x;
+  }
+
+  stoneAt(point: IPoint) {
+    return this.game().board[this.indexOf(point)];
+  }
+
+  startScoring() {
+    this.scoring.set(true);
+    this.message.set('');
+  }
+
+  stopScoring() {
+    this.scoring.set(false);
+    this.dead.set(new Set());
+    this.neutral.set(new Set());
+    this.message.set('');
+  }
+
+  /** 계가 중에 판을 누름: 돌이면 사석 표시, 빈 곳이면 빅 표시 */
+  mark(point: IPoint) {
+    const index = this.indexOf(point);
+    if (this.stoneAt(point)) {
+      this.dead.set(toggleDead(this.game(), this.dead(), index));
+    } else {
+      this.neutral.set(toggleNeutral(this.game(), this.dead(), this.neutral(), index));
+    }
   }
 
   place(point: IPoint) {
+    if (this.scoring()) {
+      this.mark(point);
+      return;
+    }
     const { state, error } = tryPlay(this.game(), point);
     this.game.set(state);
     this.message.set(error ? ERROR_MESSAGES[error] : '');
@@ -57,7 +103,7 @@ export default class BadukBoard {
     const moves = this.game().moves;
     const bothPassed = moves.length > 1 && moves.at(-2)?.point === null;
     this.message.set(
-      bothPassed ? '양쪽 모두 쉬었습니다. 계가는 아직 준비 중입니다.' : `${color}이 한 수 쉬었습니다.`,
+      bothPassed ? '양쪽 모두 쉬었습니다. 끝났으면 「계가」를 누르세요.' : `${color}이 한 수 쉬었습니다.`,
     );
   }
 
@@ -87,12 +133,16 @@ export default class BadukBoard {
     if (!file || !this.confirmDiscard()) return;
 
     const { state, error } = fromSgf(await file.text(), this.createService.createGame(this.size));
-    if (!error) this.game.set(state);
+    if (!error) {
+      this.stopScoring();
+      this.game.set(state);
+    }
     this.message.set(error ? SGF_MESSAGES[error] : `${state.moves.length}수를 불러왔습니다.`);
   }
 
   reset() {
     if (!this.confirmDiscard()) return;
+    this.stopScoring();
     this.game.set(this.createService.createGame(this.size));
     this.message.set('');
   }

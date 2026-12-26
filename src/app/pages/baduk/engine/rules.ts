@@ -6,7 +6,7 @@ import { IMove } from '../interfaces/i-move';
 import { IPlayResult } from '../interfaces/i-play-result';
 import { IPoint } from '../interfaces/i-point';
 
-function neighbors(index: number, size: number): number[] {
+export function neighbors(index: number, size: number): number[] {
   const x = index % size;
   const y = Math.floor(index / size);
   const result: number[] = [];
@@ -18,7 +18,7 @@ function neighbors(index: number, size: number): number[] {
 }
 
 /** start 에 놓인 돌과 이어진 한 덩어리, 그리고 그 활로 수 */
-function findGroup(board: readonly (Stone | null)[], start: number, size: number): IGroup {
+export function findGroup(board: readonly (Stone | null)[], start: number, size: number): IGroup {
   const color = board[start];
   const stones = [start];
   const seen = new Set(stones);

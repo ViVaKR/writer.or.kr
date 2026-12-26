@@ -2,6 +2,7 @@
 import { deepStrictEqual } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { pass, replay, tryPlay } from '../src/app/pages/baduk/engine/rules';
+import { scoreGame, toggleDead, toggleNeutral } from '../src/app/pages/baduk/engine/score';
 import { fromSgf, toSgf } from '../src/app/pages/baduk/engine/sgf';
 
 const cases = JSON.parse(readFileSync(new URL('./baduk-rules.cases.json', import.meta.url), 'utf8'));
@@ -70,3 +71,30 @@ for (const [text, error] of [
   deepStrictEqual(fromSgf(text, empty).error, error, text);
 }
 console.log('통과 잘못된 기보 거절');
+
+// ── 계가: 9줄, 가운데에 흑 담(x=3)과 백 담(x=4) ──
+const walls = {
+  ...empty,
+  size: 9,
+  board: toBoard(Array(9).fill('...XO....')),
+  captures: { black: 2, white: 1 },
+};
+const none = new Set<number>();
+const plain = scoreGame(walls, none, none, 6.5);
+deepStrictEqual(plain.black, { territory: 27, prisoners: 2, total: 29 });
+deepStrictEqual(plain.white, { territory: 36, prisoners: 1, total: 43.5 });
+console.log('통과 계가: 집 + 따낸 돌 + 덤');
+
+// 흑집 안의 백돌 두 점 (붙어 있는 한 덩어리)
+const invaded = { ...walls, board: walls.board.map((s, i) => (i === 10 || i === 11 ? 'white' : s)) };
+deepStrictEqual(scoreGame(invaded, none, none, 6.5).black.territory, 0, '표시 전에는 공배');
+const dead = toggleDead(invaded, none, 10);
+deepStrictEqual([...dead].sort(), [10, 11], '덩어리째 표시');
+deepStrictEqual(scoreGame(invaded, dead, none, 6.5).black, { territory: 27, prisoners: 4, total: 31 });
+deepStrictEqual(toggleDead(invaded, dead, 11).size, 0, '다시 누르면 해제');
+console.log('통과 계가: 사석');
+
+const neutral = toggleNeutral(walls, none, none, 0);
+deepStrictEqual(scoreGame(walls, none, neutral, 6.5).black.territory, 0);
+deepStrictEqual(toggleNeutral(walls, none, neutral, 20).size, 0, '같은 곳 어디를 눌러도 해제');
+console.log('통과 계가: 빅 (집에서 빼기)');
