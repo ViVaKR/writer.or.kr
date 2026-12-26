@@ -2,7 +2,14 @@
   <div class="baduk-bar">
     <strong>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</strong>
     <span>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</span>
-    <button type="button" class="baduk-new" (click)="reset()">새 판</button>
+  </div>
+  <div class="baduk-actions">
+    <button type="button" (click)="passTurn()">한 수 쉼</button>
+    <button type="button" (click)="undo()" [disabled]="game().moves.length === 0">무르기</button>
+    <button type="button" (click)="save()" [disabled]="game().moves.length === 0">기보 저장</button>
+    <button type="button" (click)="file.click()">불러오기</button>
+    <button type="button" (click)="reset()">새 판</button>
+    <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
   </div>
   <p class="baduk-message" role="status">{{ message() }}</p>
 
@@ -28,8 +35,8 @@
     }
     }
 
-    @if (lastMove(); as last) {
-    <circle class="last" [attr.cx]="last.point.x" [attr.cy]="last.point.y" r="0.18" />
+    @if (lastMove()?.point; as point) {
+    <circle class="last" [attr.cx]="point.x" [attr.cy]="point.y" r="0.18" />
     }
   </svg>
 </section>

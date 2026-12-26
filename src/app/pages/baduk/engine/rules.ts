@@ -2,6 +2,7 @@
 import { Stone } from '@core/types/baduk-stone.type';
 import { IGameState } from '../interfaces/i-game-state';
 import { IGroup } from '../interfaces/i-group';
+import { IMove } from '../interfaces/i-move';
 import { IPlayResult } from '../interfaces/i-play-result';
 import { IPoint } from '../interfaces/i-point';
 
@@ -78,4 +79,30 @@ export function tryPlay(state: IGameState, point: IPoint): IPlayResult {
       koIndex: isKo ? captured[0] : null,
     },
   };
+}
+
+/** 착수 포기. 패 금지는 풀린다. */
+export function pass(state: IGameState): IGameState {
+  return {
+    ...state,
+    turn: state.turn === 'black' ? 'white' : 'black',
+    moves: [...state.moves, { point: null, stone: state.turn }],
+    koIndex: null,
+  };
+}
+
+/** initial 에서 수순을 다시 둔다. 둘 수 없는 수가 있으면 null. */
+export function replay(initial: IGameState, moves: readonly IMove[]): IGameState | null {
+  let state = initial;
+  for (const { point, stone } of moves) {
+    const current = { ...state, turn: stone };
+    if (point === null) {
+      state = pass(current);
+      continue;
+    }
+    const result = tryPlay(current, point);
+    if (result.error) return null;
+    state = result.state;
+  }
+  return state;
 }

@@ -10,7 +10,7 @@
 
 1. [x] 판과 착수
 2. [x] 규칙: 따냄, 자살수 금지, 패
-3. [ ] 기보: 착수 포기, 무르기, SGF 저장과 불러오기
+3. [x] 기보: 착수 포기, 무르기, SGF 저장과 불러오기
 4. [ ] AI 대국
 5. [ ] 계가, 형세 판단
 6. [ ] 회원, DB
@@ -18,14 +18,17 @@
 
 ## 코드
 
-- `engine/rules.ts`: `tryPlay(state, point)`. 순수 TypeScript. Angular, HTTP를 넣지 않는다.
+- `engine/rules.ts`: `tryPlay`, `pass`, `replay`. 순수 TypeScript. Angular, HTTP를 넣지 않는다.
+- `engine/sgf.ts`: `toSgf`, `fromSgf`. 본선만 읽고, 19줄만 지원한다. 저장 때 덤 6.5, 한국 규칙으로 적는다.
+- 무르기는 처음부터 수순을 다시 두어 만든다.
 - `services/baduk-create.service.ts`: 새 판 생성.
 - `services/baduk.service.ts`: API 전담 (`interfaces/i-baduk.ts`는 아직 비어 있다).
 - 시험: `scripts/baduk-rules.cases.json` (나중에 C#에서도 같은 사례를 쓴다).
 
 ## 규칙의 현재 범위
 
-- 단순 패만 판정한다. 삼패와 착수 포기는 아직 없다.
+- 단순 패만 판정한다. 삼패는 아직 없다.
+- 접바둑(AB/AW) 기보는 불러오지 못한다. 불러온 기보의 대국자 이름, 주석, 변화도는 다시 저장하면 빠진다.
 - 판 상태는 컴포넌트에만 있어, 화면을 벗어나면 사라진다.
 
 ## 설계 방향 (미구현)

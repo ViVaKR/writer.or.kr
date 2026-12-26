@@ -3,7 +3,7 @@
 }
 
 .baduk {
-  width: min(100%, calc(100dvh - 280px));
+  width: min(100%, calc(100dvh - 340px));
   min-width: min(100%, 420px);
   margin: 0 auto;
   padding: 0.5rem;
@@ -18,12 +18,26 @@
   padding: 0.25rem 0.5rem;
 }
 
-.baduk-new {
+.baduk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0;
+  font-size: 1.125rem;
+}
+
+.baduk-actions button {
   min-height: 2.75rem;
   padding: 0 1.25rem;
   border: 1px solid currentColor;
   border-radius: 0.5rem;
   cursor: pointer;
+}
+
+.baduk-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .baduk-message {

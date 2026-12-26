@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 
+- 바둑: 착수 포기, 무르기, SGF 저장과 불러오기
 - 문서: README 정리, CLAUDE.md와 CHANGELOG.md 추가, 자판 계보 메모를 `notes/`로 이동
 
 ## 2026-12-26
