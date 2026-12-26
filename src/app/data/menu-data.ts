@@ -78,4 +78,14 @@ export const Paths = {
     color: 'text-red-600',
     tooltip: '양손 3 * 3 자음 배열',
   },
+    Baduk: {
+        url: 'Baduk',
+        title: 'Baduk',
+        ko: '',
+        en: 'Baduk',
+        navKey: '' as NavKeyType,
+        icon: Icons.NaturePeople,
+        color: 'text-lime-600',
+        tooltip: '',
+    },
 } as const satisfies Record<string, IMenuItem>;

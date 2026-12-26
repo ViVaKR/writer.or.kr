@@ -18,4 +18,8 @@ export const subRoutes: Routes = [
         path: Paths.Gugung.url,
         loadChildren: () => import('@pages/gugung/gugung.routes')
     },
+    {
+        path: Paths.Baduk.url,
+        loadChildren: () => import('@pages/baduk/baduk.routes')
+    },
 ] as Routes;

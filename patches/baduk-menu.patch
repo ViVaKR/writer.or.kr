@@ -1,0 +1,61 @@
+diff --git a/src/app/app.html b/src/app/app.html
+index 3fc1948..85d76a2 100644
+--- a/src/app/app.html
++++ b/src/app/app.html
+@@ -25,7 +25,8 @@
+ 
+   <div id="bodyBottomAnchor"></div>
+ 
+-  <footer class="shrink-0 min-h-96 w-full text-ink bg-ink/10">
++  <footer [hidden]="!showfooter()"
++          class="shrink-0 min-h-96 w-full text-ink bg-ink/10">
+     <menu-footer />
+   </footer>
+ 
+diff --git a/src/app/app.routes.sub.ts b/src/app/app.routes.sub.ts
+index 627f893..6bb750f 100644
+--- a/src/app/app.routes.sub.ts
++++ b/src/app/app.routes.sub.ts
+@@ -10,4 +10,8 @@ export const subRoutes: Routes = [
+         path: Paths.Yeomin.url,
+         loadChildren: () => import('@pages/yeomin/yeomin.routes')
+     },
++    {
++        path: Paths.Baduk.url,
++        loadChildren: () => import('@pages/baduk/baduk.routes')
++    },
+ ] as Routes;
+diff --git a/src/app/core/services/menu/menu-data.service.ts b/src/app/core/services/menu/menu-data.service.ts
+index 90787b9..5d4b0ee 100644
+--- a/src/app/core/services/menu/menu-data.service.ts
++++ b/src/app/core/services/menu/menu-data.service.ts
+@@ -11,7 +11,8 @@ export class MenuDataService {
+   private readonly rootGroup: IMenuItem[] = [
+     Paths.Grove,
+     Paths.Taja,
+-    Paths.Yeomin
++    Paths.Yeomin,
++    Paths.Baduk
+   ];
+ 
+   // 메인메뉴
+diff --git a/src/app/data/menu-data.ts b/src/app/data/menu-data.ts
+index 6b45c9a..87240d9 100644
+--- a/src/app/data/menu-data.ts
++++ b/src/app/data/menu-data.ts
+@@ -60,4 +60,15 @@ export const Paths = {
+     tooltip: '가판 여민',
+   },
+ 
++  Baduk: {
++    url: 'Baduk',
++    title: 'Baduk',
++    ko: '바둑',
++    en: 'Baduk',
++    navKey: '' as NavKeyType,
++    icon: Icons.NaturePeople,
++    color: 'text-amber-600',
++    tooltip: '바둑판',
++  },
++
+ } as const satisfies Record<string, IMenuItem>;
