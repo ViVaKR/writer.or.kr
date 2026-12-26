@@ -3,9 +3,7 @@ import { BaseDirective } from '@core/directives/base.directive';
 import MainLayout from '@layout/main-layout/main-layout';
 
 @Component({
-  imports: [
-    MainLayout
-  ],
+  imports: [MainLayout],
   selector: 'grove',
   styleUrl: './grove.scss',
   templateUrl: './grove.html',

@@ -37,7 +37,7 @@ export const Paths = {
     tooltip: '가판(신 세벌식) 타자 연습장',
   },
 
-  // 가판 구궁
+  // 글
   Grove: {
     url: 'Grove',
     title: 'Grove',
@@ -48,6 +48,8 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '붓 끝에서 자라는 숲',
   },
+
+  // 가판
   Gapan: {
     url: 'Gapan',
     title: 'Gapan',
@@ -58,6 +60,8 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '가판 신세벌 P2',
   },
+
+  // 가판 여민 (신 세벌식 P2 수정 시험판)
   Yeomin: {
     url: 'Yeomin',
     title: 'Yeomin',
@@ -68,6 +72,8 @@ export const Paths = {
     color: 'text-amber-600',
     tooltip: '가판 여민',
   },
+
+  // 가판 구궁 (천지인 키보드 시험판)
   Gugung: {
     url: 'Gugung',
     title: 'Gugung',
@@ -78,6 +84,8 @@ export const Paths = {
     color: 'text-red-600',
     tooltip: '양손 3 * 3 자음 배열',
   },
+
+  // 인공지능 바둑
   Baduk: {
     url: 'Baduk',
     title: 'Baduk',

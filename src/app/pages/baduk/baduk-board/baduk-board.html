@@ -1,0 +1,33 @@
+<section class="baduk">
+  <div class="baduk-bar">
+    <span>{{ game().turn === 'black' ? '흑' : '백' }} 차례 · {{ game().moves.length }}수</span>
+    <button type="button" class="cursor-pointer" (click)="reset()">새 판</button>
+  </div>
+
+  <!-- 좌표 1 = 한 칸. 바깥 여백 1칸 -->
+  <svg class="baduk-svg" viewBox="-1 -1 20 20" role="img" aria-label="19줄 바둑판">
+    <rect class="wood" x="-1" y="-1" width="20" height="20" />
+
+    @for (i of lines; track i) {
+    <line class="grid" x1="0" [attr.y1]="i" [attr.x2]="size - 1" [attr.y2]="i" />
+    <line class="grid" [attr.x1]="i" y1="0" [attr.x2]="i" [attr.y2]="size - 1" />
+    }
+
+    @for (p of stars; track $index) {
+    <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.11" />
+    }
+
+    @for (p of points; track $index) {
+    @if (stoneAt(p); as stone) {
+    <circle [class]="'stone ' + stone" [attr.cx]="p.x" [attr.cy]="p.y" r="0.47" />
+    } @else {
+    <rect class="hit" [attr.x]="p.x - 0.5" [attr.y]="p.y - 0.5"
+          width="1" height="1" (click)="place(p)" />
+    }
+    }
+
+    @if (lastMove(); as last) {
+    <circle class="last" [attr.cx]="last.point.x" [attr.cy]="last.point.y" r="0.18" />
+    }
+  </svg>
+</section>

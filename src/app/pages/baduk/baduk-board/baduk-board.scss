@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.baduk {
+  width: min(100%, 85vh);
+  margin: 0 auto;
+  padding: 0.5rem;
+}
+
+.baduk-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem;
+}
+
+.baduk-svg {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+
+.wood {
+  fill: #dcb35c;
+}
+
+.grid {
+  stroke: #3b2a12;
+  stroke-width: 0.04;
+  stroke-linecap: square;
+}
+
+.star {
+  fill: #3b2a12;
+}
+
+.stone.black {
+  fill: #111;
+}
+
+.stone.white {
+  fill: #fafafa;
+  stroke: #555;
+  stroke-width: 0.03;
+}
+
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.hit:hover {
+  fill: rgb(0 0 0 / 0.15);
+}
+
+.last {
+  fill: none;
+  stroke: #e11d48;
+  stroke-width: 0.08;
+  pointer-events: none;
+}
