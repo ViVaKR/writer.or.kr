@@ -33,6 +33,8 @@ export default class BadukBoard {
   }
 
   reset() {
+    // 어르신들이 실수로 눌러 판이 지워지지 않도록 한 번 더 확인
+    if (this.game().moves.length && !confirm('지금 두던 판을 지우고 새 판을 시작할까요?')) return;
     this.game.set(this.createService.createGame(this.size));
   }
 }

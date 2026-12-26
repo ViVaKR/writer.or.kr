@@ -1,12 +1,25 @@
 <section class="baduk">
   <div class="baduk-bar">
     <span>{{ game().turn === 'black' ? '흑' : '백' }} 차례 · {{ game().moves.length }}수</span>
-    <button type="button" class="cursor-pointer" (click)="reset()">새 판</button>
+    <button type="button" class="new-game" (click)="reset()">새 판</button>
   </div>
 
   <!-- 좌표 1 = 한 칸. 바깥 여백 1칸 -->
-  <svg class="baduk-svg" viewBox="-1 -1 20 20" role="img" aria-label="19줄 바둑판">
-    <rect class="wood" x="-1" y="-1" width="20" height="20" />
+  <svg class="baduk-svg" viewBox="-1.2 -1.2 20.4 21.4" role="img" aria-label="19줄 바둑판">
+    <defs>
+      <radialGradient id="stone-black" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#6a6a70" />
+        <stop offset="0.45" stop-color="#1d1d20" />
+        <stop offset="1" stop-color="#050506" />
+      </radialGradient>
+      <radialGradient id="stone-white" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.65" stop-color="#f1ede2" />
+        <stop offset="1" stop-color="#bdb6a6" />
+      </radialGradient>
+    </defs>
+
+    <image href="images/baduk/gomok.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" />
 
     @for (i of lines; track i) {
     <line class="grid" x1="0" [attr.y1]="i" [attr.x2]="size - 1" [attr.y2]="i" />
@@ -14,12 +27,13 @@
     }
 
     @for (p of stars; track $index) {
-    <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.11" />
+    <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.14" />
     }
 
     @for (p of points; track $index) {
     @if (stoneAt(p); as stone) {
-    <circle [class]="'stone ' + stone" [attr.cx]="p.x" [attr.cy]="p.y" r="0.47" />
+    <circle class="shadow" [attr.cx]="p.x + 0.07" [attr.cy]="p.y + 0.1" r="0.47" />
+    <circle [attr.fill]="'url(#stone-' + stone + ')'" [attr.cx]="p.x" [attr.cy]="p.y" r="0.47" />
     } @else {
     <rect class="hit" [attr.x]="p.x - 0.5" [attr.y]="p.y - 0.5"
           width="1" height="1" (click)="place(p)" />
@@ -27,7 +41,7 @@
     }
 
     @if (lastMove(); as last) {
-    <circle class="last" [attr.cx]="last.point.x" [attr.cy]="last.point.y" r="0.18" />
+    <circle class="last" [class.on-white]="game().turn === 'black'" [attr.cx]="last.point.x" [attr.cy]="last.point.y" r="0.2" />
     }
   </svg>
 </section>
