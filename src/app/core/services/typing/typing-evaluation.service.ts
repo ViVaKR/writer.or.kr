@@ -1,4 +1,4 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, Injectable, Service, signal } from '@angular/core';
 import { KeySequenceEvaluator, KeySequenceSnapshot, TextEvaluationSnapshot, TextTypingEvaluator, TypingMetrics } from '@core/interfaces/typing/typing-evaluatior';
 
 /**
@@ -17,8 +17,7 @@ type ActiveEvaluator =
   | TextTypingEvaluator
   | null;
 
-@Service()
-
+@Injectable({ providedIn: 'root' })
 export class TypingEvaluationService {
   private readonly activeEvaluator = signal<ActiveEvaluator>(null);
   private readonly snapshotState = signal<TypingSessionSnapshot | null>(null);
