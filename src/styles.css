@@ -61,7 +61,8 @@
 
   --background-image-aperture: url('/assets/images/aperture-vintage.webp');
   --background-image-gugung: url('/assets/keymap/keymap-gugung.png');
-  --background-image-home: url('/assets/images/home-background.webp');
+  --background-image-home: url('/assets/images/home-day.svg');
+  --background-image-home-night: url('/assets/images/home-night.svg');
 }
 
 /* Tailwind Utilities Layer */
