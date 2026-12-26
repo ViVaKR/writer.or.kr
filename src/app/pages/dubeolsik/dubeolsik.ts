@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
+import { NativeImeDirective } from '@core/directives/native-ime.directive';
 import { TypingEvaluationService } from '@core/services/typing/typing-evaluation.service';
 
 @Component({
-  imports: [],
+  imports: [NativeImeDirective],
   selector: 'viv-dubeolsik',
   styleUrl: './dubeolsik.scss',
   templateUrl: './dubeolsik.html',

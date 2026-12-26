@@ -1,20 +1,26 @@
 import { AfterViewInit, Directive, ElementRef, inject, OnDestroy } from '@angular/core';
+import { NativeImeAdapter, NativeTextControl } from '@core/interfaces/typing/typing-evaluatior';
 import { TypingEvaluationService } from '@core/services/typing/typing-evaluation.service';
 
 @Directive({
-  selector: '[nativeImeDirective, nativeImeAdapter]',
+  selector: '[nativeImeAdapter]',
+  standalone: true,
 })
 export class NativeImeDirective implements AfterViewInit, OnDestroy {
 
   private readonly elementRef =
-    inject<ElementRef<HTMLInputElement | HTMLTextAreaElement>>(ElementRef);
+    inject<ElementRef<HTMLTextAreaElement>>(ElementRef);
 
-  private readonly evaluation = inject(TypingEvaluationService);
+  private readonly evaluation =
+    inject(TypingEvaluationService);
 
-  private readonly adapter = new NativeImeAdapter(this.evaluation);
+  private readonly adapter =
+    new NativeImeAdapter(this.evaluation);
 
   ngAfterViewInit(): void {
-    this.adapter.attach(this.elementRef.nativeElement as NativeTextControl);
+    this.adapter.attach(
+      this.elementRef.nativeElement as NativeTextControl
+    );
   }
 
   ngOnDestroy(): void {
