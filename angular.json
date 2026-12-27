@@ -82,6 +82,7 @@
           "options": {
             "host": "localhost",
             "port": 4201,
+            "proxyConfig": "proxy.conf.mjs",
             "allowedHosts": [ "api.writer.or.kr" ]
 
           },

@@ -5,11 +5,7 @@ import { TitleLayout } from '@layout/title-layout/title-layout';
 import BadukBoard from '@pages/baduk/baduk-board/baduk-board';
 
 @Component({
-  imports: [
-    BadukBoard,
-    BodyLayout,
-    TitleLayout
-  ],
+  imports: [BadukBoard],
   selector: 'baduk-dashboard',
   styleUrl: './baduk-dashboard.scss',
   templateUrl: './baduk-dashboard.html',

@@ -42,7 +42,7 @@
 }
 
 .baduk-result {
-  margin: 0;
+  margin: 0.5rem 0 0;
   text-align: center;
   font-size: 1.5rem;
   font-weight: 700;
@@ -123,4 +123,8 @@
   fill: #fafafa;
   stroke: #555;
   stroke-width: 0.03;
+}
+
+.owner.estimate {
+  opacity: 0.85;
 }

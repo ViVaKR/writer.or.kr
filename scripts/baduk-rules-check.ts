@@ -1,6 +1,7 @@
 // 실행: pnpm dlx tsx scripts/baduk-rules-check.ts
 import { deepStrictEqual } from 'node:assert';
 import { readFileSync } from 'node:fs';
+import { toAnalyzeMoves } from '../src/app/pages/baduk/engine/gtp';
 import { pass, replay, tryPlay } from '../src/app/pages/baduk/engine/rules';
 import { scoreGame, toggleDead, toggleNeutral } from '../src/app/pages/baduk/engine/score';
 import { fromSgf, toSgf } from '../src/app/pages/baduk/engine/sgf';
@@ -98,3 +99,17 @@ const neutral = toggleNeutral(walls, none, none, 0);
 deepStrictEqual(scoreGame(walls, none, neutral, 6.5).black.territory, 0);
 deepStrictEqual(toggleNeutral(walls, none, neutral, 20).size, 0, '같은 곳 어디를 눌러도 해제');
 console.log('통과 계가: 빅 (집에서 빼기)');
+
+// ── 분석 좌표: I 를 건너뛰고, 세로는 아래가 1 ──
+deepStrictEqual(
+  toAnalyzeMoves(
+    [
+      { point: at(15, 3), stone: 'black' },
+      { point: at(8, 18), stone: 'white' },
+      { point: null, stone: 'black' },
+    ],
+    19,
+  ),
+  [['B', 'Q16'], ['W', 'J1'], ['B', 'pass']],
+);
+console.log('통과 분석 좌표');

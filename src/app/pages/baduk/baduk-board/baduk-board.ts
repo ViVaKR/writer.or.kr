@@ -1,11 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, isDevMode, linkedSignal, signal } from '@angular/core';
 import { BOARD_SIZE, KOMI } from '@core/constants/baduk.constants';
 import { MoveError } from '@core/types/baduk-move-error.type';
 import { SgfError } from '@core/types/baduk-sgf-error.type';
+import { toAnalyzeMoves } from '@pages/baduk/engine/gtp';
 import { pass, replay, tryPlay } from '@pages/baduk/engine/rules';
 import { scoreGame, toggleDead, toggleNeutral } from '@pages/baduk/engine/score';
 import { fromSgf, toSgf } from '@pages/baduk/engine/sgf';
+import { IAnalysis } from '@pages/baduk/interfaces/i-analysis';
 import { IPoint } from '@pages/baduk/interfaces/i-point';
+import { BadukAnalysisService } from '@pages/baduk/services/baduk-analysis.service';
 import { BadukCreateService } from '@pages/baduk/services/baduk-create.service';
 
 const ERROR_MESSAGES: Record<MoveError, string> = {
@@ -31,6 +34,9 @@ const SGF_MESSAGES: Record<SgfError, string> = {
 export default class BadukBoard {
 
   readonly createService = inject(BadukCreateService);
+  private readonly analysisService = inject(BadukAnalysisService);
+  // 운영 서버에는 아직 분석 경로가 없으므로 개발 중에만 보인다
+  readonly canAnalyze = isDevMode();
   readonly size = BOARD_SIZE;
   readonly komi = KOMI;
 
@@ -56,6 +62,53 @@ export default class BadukBoard {
     if (margin === 0) return '비겼습니다.';
     return `${margin > 0 ? '흑' : '백'} ${Math.abs(margin)}집 승`;
   });
+
+  // 판이 바뀌면 앞선 형세는 버린다
+  readonly analysis = linkedSignal<unknown, IAnalysis | null>({
+    source: () => this.game(),
+    computation: () => null,
+  });
+  readonly analyzing = signal(false);
+  readonly analysisText = computed(() => {
+    const analysis = this.analysis();
+    if (!analysis) return '';
+    const { scoreLead, winrate } = analysis;
+    const lead = Math.abs(scoreLead);
+    const summary =
+      lead < 0.5 ? '팽팽합니다' : `${scoreLead > 0 ? '흑' : '백'}이 약 ${lead.toFixed(1)}집 앞섭니다`;
+    return `${summary} (흑 승률 ${Math.round(winrate * 100)}%)`;
+  });
+
+  async toggleAnalysis() {
+    if (this.analysis()) {
+      this.analysis.set(null);
+      return;
+    }
+    const game = this.game();
+    this.analyzing.set(true);
+    this.message.set('');
+    try {
+      const analysis = await this.analysisService.analyze({
+        moves: toAnalyzeMoves(game.moves, this.size),
+        komi: KOMI,
+      });
+      if (game === this.game()) this.analysis.set(analysis); // 그새 두었으면 버린다
+    } catch {
+      this.message.set('형세를 판단하지 못했습니다. 분석 서버를 확인해 주세요.');
+    } finally {
+      this.analyzing.set(false);
+    }
+  }
+
+  /** 형세 표시: 임자가 어느 정도 분명한 자리만, 확실할수록 크게 */
+  territoryAt(point: IPoint) {
+    const value = this.analysis()?.ownership[this.indexOf(point)] ?? 0;
+    const strength = Math.abs(value);
+    const color = value > 0 ? 'black' : 'white';
+    // 제 편 돌 위에는 그리지 않는다. 남은 표시가 있는 돌은 잡힐 가능성이 큰 돌.
+    if (strength < 0.3 || this.stoneAt(point) === color) return null;
+    return { color, size: 0.14 + 0.3 * strength };
+  }
 
   indexOf({ x, y }: IPoint) {
     return y * this.size + x;
