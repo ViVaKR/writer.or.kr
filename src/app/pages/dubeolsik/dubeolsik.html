@@ -1,77 +1,110 @@
-<section class="flex flex-col gap-4 w-full min-h-0 p-4">
+<div class="flex flex-col gap-4">
+  <section class="flex flex-col gap-4 w-full min-h-0 p-4">
 
-  @if (content.current(); as item) {
-  <header class="">
-    <h2 class="text-2xl text-center">{{ item.title }}</h2>
-    <p class="text-center text-sm"> {{ content.currentNumber() }} / {{ content.total() }} </p>
-  </header>
+    @if (content.current(); as item) {
+    <header class="">
+      <h2 class="text-2xl text-center">{{ item.title }}</h2>
+      <p class="text-center text-sm"> {{ content.currentNumber() }} / {{ content.total() }} </p>
+    </header>
 
-  <div class="text-xl font-yethangul rounded-full p-4 bg-red-400/20"> {{ item.text }} </div>
+    <div class="text-xl font-yethangul rounded-full p-4 bg-red-400/20"> {{ item.text }} </div>
 
-  <mat-form-field class="w-full">
-    <mat-label>입력</mat-label>
-    <textarea
-              matInput
-              #typingInput
-              nativeImeAdapter
-              class="w-full"
-              aria-label="두벌식 타자 연습 입력"
-              spellcheck="false"
-              autocomplete="off"
-              cdkTextareaAutosize="true"
-              rows="5"
-              autocorrect="off"></textarea>
-  </mat-form-field>
-  @if (typing.snapshot(); as snapshot) {
+    <mat-form-field class="w-full">
+      <mat-label>입력</mat-label>
+      <textarea
+                matInput
+                #typingInput
+                nativeImeAdapter
+                class="w-full"
+                aria-label="두벌식 타자 연습 입력"
+                spellcheck="false"
+                autocomplete="off"
+                cdkTextareaAutosize="true"
+                rows="5"
+                autocorrect="off"></textarea>
+    </mat-form-field>
+    @if (typing.snapshot(); as snapshot) {
 
-  <div class="flex justify-around">
-    <p>진행률: {{ snapshot.progress }}%</p>
-    <p>정확도: {{ snapshot.accuracy }}%</p>
-    <p>분당 입력: {{ snapshot.cpm }}</p>
-  </div>
+    <div class="flex justify-around">
+      <p>진행률: {{ snapshot.progress }}%</p>
+      <p>정확도: {{ snapshot.accuracy }}%</p>
+      <p>분당 입력: {{ snapshot.cpm }}</p>
+    </div>
 
-  @if (snapshot.completed) { <p>완료!</p> }
-  }
+    @if (snapshot.completed) { <p>완료!</p> }
+    }
 
-  <nav class="flex justify-evenly gap-4">
-    <button matButton="filled" type="button" (click)="previous()"
-            [disabled]="!content.currentNumber() || content.currentNumber() === 1"> 이전
+    <nav class="flex justify-evenly gap-4">
+      <button matButton="filled" type="button" (click)="previous()"
+              [disabled]="!content.currentNumber() || content.currentNumber() === 1"> 이전
+      </button>
+
+      <button matButton="filled" type="button" (click)="restart()"> 다시 연습 </button>
+      <button matButton="filled" type="button" (click)="next()"
+              [disabled]="!content.hasNext()"> 다음 문제 </button>
+    </nav>
+
+    } @else {
+    <p>선택한 조건에 해당하는 훈련 자료가 없습니다.</p>
+    }
+
+  </section>
+
+  <nav class="flex justify-center gap-2 flex-wrap">
+
+    <button
+            matButton="elevated"
+            type="button"
+            (click)="setStage('jamo')"
+            [disabled]="content.filter().stage === 'jamo'">
+      자모 과정
     </button>
 
-    <button matButton="filled" type="button" (click)="restart()"> 다시 연습 </button>
-    <button matButton="filled" type="button" (click)="next()"
-            [disabled]="!content.hasNext()"> 다음 문제 </button>
+    <button
+            matButton="elevated"
+            type="button"
+            (click)="setStage('syllable')"
+            [disabled]="content.filter().stage === 'syllable'">
+      음절 과정
+    </button>
+
+    <button
+            matButton="elevated"
+            type="button"
+            (click)="setStage('practice')"
+            [disabled]="content.filter().stage === 'practice'">
+      실전 과정
+    </button>
+
   </nav>
 
-  } @else {
-  <p>선택한 조건에 해당하는 훈련 자료가 없습니다.</p>
-  }
+  <nav class="flex justify-center items-center gap-2 flex-wrap">
 
-</section>
-<nav class="flex justify-center gap-2 flex-wrap">
+    <span class="text-sm font-medium">난이도</span>
 
-  <button
-          matButton="elevated"
-          type="button"
-          (click)="setStage('jamo')"
-          [disabled]="content.filter().stage === 'jamo'">
-    자모 과정
-  </button>
+    <button
+            matButton="filled"
+            type="button"
+            (click)="setDifficulty(1)"
+            [disabled]="content.filter().difficulty === 1">
+      초급
+    </button>
 
-  <button
-          matButton="elevated"
-          type="button"
-          (click)="setStage('syllable')"
-          [disabled]="content.filter().stage === 'syllable'">
-    음절 과정
-  </button>
+    <button
+            matButton="filled"
+            type="button"
+            (click)="setDifficulty(2)"
+            [disabled]="content.filter().difficulty === 2">
+      중급
+    </button>
 
-  <button
-          matButton="elevated"
-          type="button"
-          (click)="setStage('practice')"
-          [disabled]="content.filter().stage === 'practice'">
-    실전 과정
-  </button>
+    <button
+            matButton="filled"
+            type="button"
+            (click)="setDifficulty(3)"
+            [disabled]="content.filter().difficulty === 3">
+      고급
+    </button>
 
-</nav>
+  </nav>
+</div>

@@ -13,7 +13,7 @@ import { TypingContentService } from
 import { DUBEOLSIK_CONTENT } from
   './data/dubeolsik-content';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
-import { TypingCurriculumStage } from '@core/interfaces/typing/typing-content';
+import { TypingCurriculumStage, TypingDifficulty } from '@core/interfaces/typing/typing-content';
 
 @Component({
   selector: 'viv-dubeolsik',
@@ -62,11 +62,23 @@ export default class Dubeolsik implements AfterViewInit {
   }
 
   setStage(stage: TypingCurriculumStage): void {
-    this.content.setFilter({ stage });
+    // this.content.setFilter({ stage });
+    this.content.setFilter({
+      ...this.content.filter(),
+      stage,
+    });
 
     this.startCurrent();
   }
 
+  setDifficulty(difficulty: TypingDifficulty): void {
+    this.content.setFilter({
+      ...this.content.filter(),
+      difficulty,
+    });
+
+    this.startCurrent();
+  }
   next(): void {
     if (!this.content.next()) return;
 

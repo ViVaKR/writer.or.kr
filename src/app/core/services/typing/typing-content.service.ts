@@ -26,52 +26,38 @@ export class TypingContentService {
   readonly catalog = this.catalogState.asReadonly();
 
   readonly filter = this.filterState.asReadonly();
-
   readonly available = computed(() => {
     const filter = this.filterState();
 
-    return this.catalogState().filter(item => {
-      const categoryMatches =
-        !filter.category ||
-        item.category === filter.category;
+    return this.catalogState()
+      .filter(item => {
+        const categoryMatches =
+          !filter.category ||
+          item.category === filter.category;
 
-      const difficultyMatches =
-        !filter.difficulty ||
-        item.difficulty === filter.difficulty;
+        const difficultyMatches =
+          !filter.difficulty ||
+          item.difficulty === filter.difficulty;
 
-      const stageMatches =
-        !filter.stage ||
-        item.stage === filter.stage;
+        const stageMatches =
+          !filter.stage ||
+          item.stage === filter.stage;
 
-      return (
-        categoryMatches &&
-        difficultyMatches &&
-        stageMatches
+        return (
+          categoryMatches &&
+          difficultyMatches &&
+          stageMatches
+        );
+      })
+      .sort((a, b) =>
+        (a.order ?? Number.MAX_SAFE_INTEGER) -
+        (b.order ?? Number.MAX_SAFE_INTEGER)
       );
-    });
   });
-
-  // readonly available = computed(() => {
-  //   const filter = this.filterState();
-
-  //   return this.catalogState().filter(item => {
-  //     const categoryMatches =
-  //       !filter.category ||
-  //       item.category === filter.category;
-
-  //     const difficultyMatches =
-  //       !filter.difficulty ||
-  //       item.difficulty === filter.difficulty;
-
-  //     return categoryMatches && difficultyMatches;
-  //   });
-  // });
 
   readonly current = computed(() => {
     const items = this.available();
-
     if (items.length === 0) return null;
-
     return items[this.currentIndexState()] ?? items[0];
   });
 
