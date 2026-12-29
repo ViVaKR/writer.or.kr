@@ -34,6 +34,7 @@ export const environment: AppEnvironment = {
     emailReply: 'https://writer.or.kr',
     clientInfo: 'https://ns.text.or.kr',
     publicIp: 'https://ip.text.or.kr',
+    badukAnalyze: 'https://api.writer.or.kr/baduk/analyze',
   },
 
   features: {

@@ -36,6 +36,7 @@ export interface AppEnvironment {
     emailReply: string;
     clientInfo: string;
     publicIp: string;
+    badukAnalyze: string;
   };
 
   features: {

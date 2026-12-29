@@ -14,7 +14,7 @@
 2. [x] 규칙: 따냄, 자살수 금지, 패
 3. [x] 기보: 착수 포기, 무르기, SGF 저장과 불러오기
 4. [ ] AI 대국
-5. [ ] 계가(완료), 형세 판단(개발 환경에서 동작, 사석 자동 제안과 운영 연결이 남음)
+5. [ ] 계가(완료), 형세 판단(운영 연결 코드 작성, 사석 자동 제안이 남음)
 6. [ ] 회원, DB
 7. [ ] 사람끼리 대국
 
@@ -23,7 +23,7 @@
 - `engine/rules.ts`: `tryPlay`, `pass`, `replay`. 순수 TypeScript. Angular, HTTP를 넣지 않는다.
 - `engine/score.ts`: `scoreGame`, `toggleDead`, `toggleNeutral`. 한국 규칙(집 + 따낸 돌, 백 덤 6.5). 사석과 빅은 사람이 표시한다. 순수 TypeScript.
 - `engine/gtp.ts`: 수순을 KataGo 좌표로 바꾼다.
-- `services/baduk-analysis.service.ts`: `/kata/analyze` 호출. 개발 서버의 `proxy.conf.mjs`가 M1의 `baduk-bridge`(별도 프로젝트, 5077)로 넘긴다. 키는 `~/.baduk-api.key` (커밋 금지). 운영 빌드에서는 단추를 숨긴다.
+- `services/baduk-analysis.service.ts`: 주소는 `environment.api.badukAnalyze`. 운영은 `api.writer.or.kr/baduk/analyze`, 개발은 `/kata/analyze`. 개발 서버의 `proxy.conf.mjs`가 M1의 `baduk-bridge`(별도 프로젝트, 5077)로 넘긴다. 키는 `~/.baduk-api.key` (커밋 금지). 운영의 키는 API 서버에만 있다.
 - `engine/sgf.ts`: `toSgf`, `fromSgf`. 본선만 읽고, 19줄만 지원한다. 저장 때 덤 6.5, 한국 규칙으로 적는다.
 - 무르기는 처음부터 수순을 다시 두어 만든다.
 - `services/baduk-create.service.ts`: 새 판 생성.

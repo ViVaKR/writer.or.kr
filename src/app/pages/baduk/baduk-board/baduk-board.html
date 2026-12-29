@@ -18,12 +18,10 @@
     <button type="button" (click)="passTurn()">한 수 쉼</button>
     <button type="button" (click)="undo()" [disabled]="game().moves.length === 0">무르기</button>
     <button type="button" (click)="startScoring()" [disabled]="game().moves.length === 0">계가</button>
-    @if (canAnalyze) {
     <button type="button" (click)="toggleAnalysis()" [disabled]="analyzing()"
             [attr.aria-pressed]="!!analysis()">
       {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
     </button>
-    }
     <button type="button" (click)="save()" [disabled]="game().moves.length === 0">기보 저장</button>
     <button type="button" (click)="file.click()">불러오기</button>
     <button type="button" (click)="reset()">새 판</button>

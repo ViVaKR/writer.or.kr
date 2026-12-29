@@ -1,4 +1,5 @@
-import { Component, computed, inject, isDevMode, linkedSignal, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { BOARD_SIZE, KOMI } from '@core/constants/baduk.constants';
 import { MoveError } from '@core/types/baduk-move-error.type';
 import { SgfError } from '@core/types/baduk-sgf-error.type';
@@ -35,8 +36,6 @@ export default class BadukBoard {
 
   readonly createService = inject(BadukCreateService);
   private readonly analysisService = inject(BadukAnalysisService);
-  // 운영 서버에는 아직 분석 경로가 없으므로 개발 중에만 보인다
-  readonly canAnalyze = isDevMode();
   readonly size = BOARD_SIZE;
   readonly komi = KOMI;
 
@@ -93,8 +92,13 @@ export default class BadukBoard {
         komi: KOMI,
       });
       if (game === this.game()) this.analysis.set(analysis); // 그새 두었으면 버린다
-    } catch {
-      this.message.set('형세를 판단하지 못했습니다. 분석 서버를 확인해 주세요.');
+    } catch (error) {
+      const busy = error instanceof HttpErrorResponse && error.status === 429;
+      this.message.set(
+        busy
+          ? '요청이 많습니다. 1분쯤 뒤에 다시 눌러 주세요.'
+          : '형세를 판단하지 못했습니다. 잠시 후 다시 눌러 주세요.',
+      );
     } finally {
       this.analyzing.set(false);
     }
