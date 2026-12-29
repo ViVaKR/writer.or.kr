@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export default class Home { }
+export default class Home {
+
+}

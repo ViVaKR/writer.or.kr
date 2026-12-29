@@ -50,7 +50,7 @@ export default class GapanDashboard {
     if (LESSONS[this.lesson()].name === '받침' && this.item().show.length === 1) {
       return '받침';
     }
-    return '';
+    return ''; // === , >= => 0123456789
   });
 
   sound = computed(() => soundOf(this.item().show, LESSONS[this.lesson()].name));

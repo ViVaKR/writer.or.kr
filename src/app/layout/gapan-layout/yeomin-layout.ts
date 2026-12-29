@@ -344,9 +344,6 @@ export const LESSONS: { name: string; items: Item[]; repeatMissed?: boolean }[] 
       ["◆", "j;a", "짝 3단 ; · 검은 마름모"],
     ])
   },
-
-
-
 ];
 
 const CODES: Record<string, string> = {

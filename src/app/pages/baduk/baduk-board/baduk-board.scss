@@ -28,6 +28,27 @@
   font-size: 1.125rem;
 }
 
+.baduk-opponent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.baduk-opponent select,
+.baduk-opponent button {
+  min-height: 2.75rem;
+  margin-left: 0.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: var(--mat-sys-surface, Canvas);
+  cursor: pointer;
+}
+
 .baduk-actions button {
   min-height: 2.75rem;
   padding: 0 1.25rem;

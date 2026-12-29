@@ -37,6 +37,7 @@ export interface AppEnvironment {
     clientInfo: string;
     publicIp: string;
     badukAnalyze: string;
+    badukMove: string;
   };
 
   features: {

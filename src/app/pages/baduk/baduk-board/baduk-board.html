@@ -14,9 +14,32 @@
     <strong>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</strong>
     <span>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</span>
   </div>
+  <div class="baduk-opponent">
+    <label>상대
+      <select #levelSelect (change)="chooseLevel(levelSelect.value)">
+        <option value="" [selected]="!level()">혼자 두기</option>
+        @for (option of levels; track option.value) {
+        <option [value]="option.value" [selected]="level() === option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+    @if (level()) {
+    <label>내 돌
+      <select #stoneSelect (change)="chooseStone(stoneSelect.value)">
+        <option value="black" [selected]="myStone() === 'black'">흑 (먼저)</option>
+        <option value="white" [selected]="myStone() === 'white'">백</option>
+      </select>
+    </label>
+    }
+    @if (thinking()) {
+    <span role="status">상대가 생각 중…</span>
+    } @else if (aiTurn() && !finished()) {
+    <button type="button" (click)="playAi()">상대 차례 진행</button>
+    }
+  </div>
   <div class="baduk-actions">
-    <button type="button" (click)="passTurn()">한 수 쉼</button>
-    <button type="button" (click)="undo()" [disabled]="game().moves.length === 0">무르기</button>
+    <button type="button" (click)="passTurn()" [disabled]="aiTurn()">한 수 쉼</button>
+    <button type="button" (click)="undo()" [disabled]="game().moves.length === 0 || thinking()">무르기</button>
     <button type="button" (click)="startScoring()" [disabled]="game().moves.length === 0">계가</button>
     <button type="button" (click)="toggleAnalysis()" [disabled]="analyzing()"
             [attr.aria-pressed]="!!analysis()">

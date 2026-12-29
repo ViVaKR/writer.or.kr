@@ -1,14 +1,19 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { BOARD_SIZE, KOMI } from '@core/constants/baduk.constants';
+import { BOARD_SIZE, KOMI, LEVELS } from '@core/constants/baduk.constants';
+import { BadukLevel } from '@core/types/baduk-level.type';
+import { Stone } from '@core/types/baduk-stone.type';
 import { MoveError } from '@core/types/baduk-move-error.type';
 import { SgfError } from '@core/types/baduk-sgf-error.type';
-import { toAnalyzeMoves } from '@pages/baduk/engine/gtp';
+import { fromGtp, toAnalyzeMoves } from '@pages/baduk/engine/gtp';
 import { pass, replay, tryPlay } from '@pages/baduk/engine/rules';
 import { scoreGame, toggleDead, toggleNeutral } from '@pages/baduk/engine/score';
 import { fromSgf, toSgf } from '@pages/baduk/engine/sgf';
 import { IAnalysis } from '@pages/baduk/interfaces/i-analysis';
+import { IGameState } from '@pages/baduk/interfaces/i-game-state';
+import { ILevelOption } from '@pages/baduk/interfaces/i-level-option';
 import { IPoint } from '@pages/baduk/interfaces/i-point';
+import { BadukAiService } from '@pages/baduk/services/baduk-ai.service';
 import { BadukAnalysisService } from '@pages/baduk/services/baduk-analysis.service';
 import { BadukCreateService } from '@pages/baduk/services/baduk-create.service';
 
@@ -33,7 +38,6 @@ const SGF_MESSAGES: Record<SgfError, string> = {
   templateUrl: './baduk-board.html',
 })
 export default class BadukBoard {
-
   readonly createService = inject(BadukCreateService);
   private readonly analysisService = inject(BadukAnalysisService);
   readonly size = BOARD_SIZE;
@@ -47,6 +51,20 @@ export default class BadukBoard {
   readonly game = signal(this.createService.createGame(this.size));
   readonly lastMove = computed(() => this.game().moves.at(-1));
   readonly message = signal('');
+
+  private readonly aiService = inject(BadukAiService);
+  readonly levels: readonly ILevelOption[] = LEVELS;
+  readonly level = signal<BadukLevel | null>(null); // null = 혼자 두기
+  readonly myStone = signal<Stone>('black');
+  // 답을 기다리는 판. 판이 바뀌면 그 답은 버린다.
+  private readonly waiting = signal<IGameState | null>(null);
+  private requestId = 0; // 가장 최근 요청만 반영한다
+  readonly thinking = computed(() => this.waiting() === this.game());
+  readonly aiTurn = computed(() => this.level() !== null && this.game().turn !== this.myStone());
+  readonly finished = computed(() => {
+    const moves = this.game().moves;
+    return moves.length > 1 && moves.at(-1)?.point === null && moves.at(-2)?.point === null;
+  });
 
   readonly scoring = signal(false);
   readonly dead = signal<ReadonlySet<number>>(new Set());
@@ -74,7 +92,9 @@ export default class BadukBoard {
     const { scoreLead, winrate } = analysis;
     const lead = Math.abs(scoreLead);
     const summary =
-      lead < 0.5 ? '팽팽합니다' : `${scoreLead > 0 ? '흑' : '백'}이 약 ${lead.toFixed(1)}집 앞섭니다`;
+      lead < 0.5
+        ? '팽팽합니다'
+        : `${scoreLead > 0 ? '흑' : '백'}이 약 ${lead.toFixed(1)}집 앞섭니다`;
     return `${summary} (흑 승률 ${Math.round(winrate * 100)}%)`;
   });
 
@@ -144,34 +164,108 @@ export default class BadukBoard {
     }
   }
 
+  chooseLevel(value: string) {
+    this.level.set(this.levels.find((l) => l.value === value)?.value ?? null);
+    this.cancelAi(); // 앞선 요청의 답은 버리고 다시 묻는다
+    void this.playAi();
+  }
+
+  chooseStone(value: string) {
+    this.myStone.set(value === 'white' ? 'white' : 'black');
+    this.cancelAi();
+    void this.playAi();
+  }
+
   place(point: IPoint) {
     if (this.scoring()) {
       this.mark(point);
       return;
     }
+    if (this.aiTurn()) return;
     const { state, error } = tryPlay(this.game(), point);
     this.game.set(state);
     this.message.set(error ? ERROR_MESSAGES[error] : '');
+    if (!error) void this.playAi();
+  }
+
+  private cancelAi() {
+    this.requestId++;
+    this.waiting.set(null);
+  }
+
+  /** AI 차례면 다음 수를 받아 둔다 */
+  async playAi() {
+    const level = this.level();
+    const game = this.game();
+    if (!level || !this.aiTurn() || this.finished() || this.scoring() || this.thinking()) return;
+
+    const id = ++this.requestId;
+    const current = () => id === this.requestId && this.game() === game;
+    this.waiting.set(game);
+    this.message.set('');
+    try {
+      const { move } = await this.aiService.nextMove({
+        moves: toAnalyzeMoves(game.moves, this.size),
+        komi: KOMI,
+        level,
+      });
+      if (!current() || !this.aiTurn() || this.scoring()) return;
+
+      if (move === 'pass') {
+        this.game.set(pass(game));
+        this.message.set(
+          this.finished()
+            ? '양쪽 모두 쉬었습니다. 「계가」를 누르세요.'
+            : '상대가 한 수 쉬었습니다. 더 둘 곳이 없으면 「한 수 쉼」을 누르세요.',
+        );
+        return;
+      }
+      const point = fromGtp(move, this.size);
+      const result = point ? tryPlay(game, point) : null;
+      if (!result || result.error) {
+        this.message.set('상대의 수를 읽지 못했습니다. 「상대 차례 진행」을 눌러 주세요.');
+        return;
+      }
+      this.game.set(result.state);
+    } catch (error) {
+      if (!current()) return;
+      const busy = error instanceof HttpErrorResponse && error.status === 429;
+      this.message.set(
+        busy
+          ? '요청이 많습니다. 1분쯤 뒤에 다시 눌러 주세요.'
+          : '상대가 응답하지 않습니다. 잠시 후 다시 눌러 주세요.',
+      );
+    } finally {
+      if (id === this.requestId) this.waiting.set(null);
+    }
   }
 
   passTurn() {
+    if (this.aiTurn()) return;
     const color = this.game().turn === 'black' ? '흑' : '백';
     this.game.set(pass(this.game()));
     const moves = this.game().moves;
     const bothPassed = moves.length > 1 && moves.at(-2)?.point === null;
     this.message.set(
-      bothPassed ? '양쪽 모두 쉬었습니다. 끝났으면 「계가」를 누르세요.' : `${color}이 한 수 쉬었습니다.`,
+      bothPassed
+        ? '양쪽 모두 쉬었습니다. 끝났으면 「계가」를 누르세요.'
+        : `${color}이 한 수 쉬었습니다.`,
     );
+    void this.playAi();
   }
 
   undo() {
+    const moves = this.game().moves;
+    // AI 대국에서는 내 차례가 돌아올 때까지 (상대 수와 내 수를) 함께 무른다
+    const two = this.level() !== null && moves.at(-1)?.stone !== this.myStone();
     const previous = replay(
       this.createService.createGame(this.size),
-      this.game().moves.slice(0, -1),
+      moves.slice(0, two ? -2 : -1),
     );
     if (!previous) return;
     this.game.set(previous);
     this.message.set('');
+    void this.playAi();
   }
 
   save() {
@@ -202,6 +296,7 @@ export default class BadukBoard {
     this.stopScoring();
     this.game.set(this.createService.createGame(this.size));
     this.message.set('');
+    void this.playAi();
   }
 
   private confirmDiscard() {

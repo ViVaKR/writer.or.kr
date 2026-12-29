@@ -35,6 +35,7 @@ export const environment: AppEnvironment = {
     clientInfo: 'https://ns.text.or.kr',
     publicIp: 'https://ip.text.or.kr',
     badukAnalyze: '/kata/analyze', // 개발 서버 프록시 (proxy.conf.mjs)
+    badukMove: '/kata/move',
   },
 
   features: {
