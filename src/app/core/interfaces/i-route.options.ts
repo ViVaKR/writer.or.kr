@@ -53,5 +53,8 @@ export interface IRouteOptions {
     read?: boolean;
   };
 
-  defaultPath?: RouteKey;
+  defaultPath?: RouteKey | (string & {});
+
+  // 기본제공 카테고리 숨김 또는 표현용
+  hideAutoGroups?: boolean;
 }

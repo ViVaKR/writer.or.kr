@@ -1,11 +1,13 @@
-import { Component, computed, HostListener, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, HostListener, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { canSpeak, loadSound, saveSound, soundOf, speak } from '@core/constants/speech.constants';
 import { TabIndent } from '@core/directives/tab-indent.directive';
 import { Paths } from '@data/menu-data';
 import { UNICODE_REFS } from '@data/refs';
 import { BodyLayout } from '@layout/body-layout/body-layout';
-import { codeKey, Key, LEFT, LESSONS, readKey, ROWS } from '@layout/gapan-layout/yeomin-layout';
+import * as YEOMIN from '@layout/gapan-layout/yeomin-layout';
+import { codeKey, Key, LEFT, readKey } from '@layout/gapan-layout/yeomin-layout';
+import * as P2 from '../../../typing/p2-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 
@@ -24,9 +26,12 @@ import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 export default class GapanDashboard {
   title = Paths.Gapan.ko;
   color = Paths.Gapan.color;
-  readonly lessons = LESSONS;
+  // 라우트 data.layout 이 'yeomin' 이면 여민, 아니면 신세벌식 P2
+  readonly yeomin = inject(ActivatedRoute).snapshot.data['layout'] === 'yeomin';
+  private readonly layout = this.yeomin ? YEOMIN : P2;
+  readonly lessons = this.layout.LESSONS;
   readonly half = 8;
-  readonly rows = ROWS;
+  readonly rows = this.layout.ROWS;
   readonly unicodeRefs = UNICODE_REFS;
 
   lesson = signal(0);
@@ -41,19 +46,19 @@ export default class GapanDashboard {
   private slipped = false; // 지금 낱말에서 틀린 적이 있는가
   again = signal(false); // 같은 낱말을 되풀이하는 중
   speed = signal(0);
-  total = computed(() => LESSONS[this.lesson()].items.length);
-  item = computed(() => LESSONS[this.lesson()].items[this.index()]);
+  total = computed(() => this.lessons[this.lesson()].items.length);
+  item = computed(() => this.lessons[this.lesson()].items[this.index()]);
 
   hint = computed(() => {
     if (this.again()) return `한 번 더: ${this.item().hint}`;
     if (this.item().hint) return this.item().hint;
-    if (LESSONS[this.lesson()].name === '받침' && this.item().show.length === 1) {
+    if (this.lessons[this.lesson()].name === '받침' && this.item().show.length === 1) {
       return '받침';
     }
     return ''; // === , >= => 0123456789
   });
 
-  sound = computed(() => soundOf(this.item().show, LESSONS[this.lesson()].name));
+  sound = computed(() => soundOf(this.item().show, this.lessons[this.lesson()].name));
   play = () => speak(this.sound());
   toggleSound() {
     this.soundOn.update(on => !on);
@@ -83,7 +88,7 @@ export default class GapanDashboard {
   readonly plus: Record<string, string> = { i: 'ㅡ', o: 'ㅜ', p: 'ㆍ', '/': 'ㅗ' };
   // 옛글 단계에서는 Y, U 윗글 자리가 방점이 된다
   top = (k: Key) => {
-    if (['옛글', '영어 소리'].includes(LESSONS[this.lesson()].name)) {
+    if (['옛글', '영어 소리'].includes(this.lessons[this.lesson()].name)) {
       if (k.k === 'y') return '\u00b7\u00b7';
       if (k.k === 'u') return '\u00b7';
     }
@@ -129,7 +134,7 @@ export default class GapanDashboard {
     this.pos.set(0);
     if (this.soundOn()) this.play(); // 다 맞게 쳤을 때
     // 겹받침 단계는 한 번도 틀리지 않고 칠 때까지 같은 낱말에 머문다
-    const repeat = !!LESSONS[this.lesson()].repeatMissed && this.slipped;
+    const repeat = !!this.lessons[this.lesson()].repeatMissed && this.slipped;
     this.slipped = false;
     this.again.set(repeat);
     if (!repeat) this.index.update(n => (n + 1) % this.total());

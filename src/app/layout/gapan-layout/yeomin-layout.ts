@@ -1,6 +1,7 @@
 import { batchim, dhammaPada, ENGLISH, gyeopBatchim, marks, OLD_CHO, OLD_JONG, vowels, words } from "@data/taja-data";
 
-// 신세벌식 P2. 타건열은 QWERTY 글자로 적는다 (대문자 = 윗글쇠)
+// 가판 여민: 신세벌식 P2에서 받침 네 자리만 옮겼다 (W ㄱ, A ㄹ, D ㅇ, C ㅎ).
+// 타건열은 QWERTY 글자로 적는다 (대문자 = 윗글쇠)
 export interface Key { k: string; base?: string; vowel?: string; shift?: string; }
 const key = (s: string): Key => {
   const [k, base, vowel, shift] = s.split(' ').map(v => (v === '-' ? '' : v));
@@ -8,12 +9,12 @@ const key = (s: string): Key => {
 };
 
 export const ROWS: Key[][] = [
-  ['q ㅅ ㅒ', 'w ㄹ ㅑ', 'e ㅂ ㅐ', 'r ㅌ ㅓ', 't ㅋ ㅕ', 'y ㄹ - ×',
+  ['q ㅅ ㅒ', 'w ㄱ ㅑ', 'e ㅂ ㅐ', 'r ㅌ ㅓ', 't ㅋ ㅕ', 'y ㄹ - ×',
     'u ㄷ - ○', 'i ㅁ ㅡ △', 'o ㅊ ㅜ ※', 'p ㅍ ㆍ ;'
   ],
-  ['a ㅇ ㅠ', 's ㄴ ㅖ', 'd ㅎ ㅣ', 'f ㅍ ㅏ', 'g ㄷ ㅡ',
+  ['a ㄹ ㅠ', 's ㄴ ㅖ', 'd ㅇ ㅣ', 'f ㅍ ㅏ', 'g ㄷ ㅡ',
     'h ㄴ - □', "j ㅇ - '", 'k ㄱ - "', 'l ㅈ - ·', '; ㅂ - :', "' ㅌ - /"],
-  ['z ㅁ ㆍ', 'x ㅆ ㅛ', 'c ㄱ ㅔ', 'v ㅈ ㅗ',
+  ['z ㅁ ㆍ', 'x ㅆ ㅛ', 'c ㅎ ㅔ', 'v ㅈ ㅗ',
     'b ㅊ ㅜ', 'n ㅅ - ―', 'm ㅎ - …', ', ,', '. .', '/ ㅋ ㅗ ?'],
 ].map(r => r.map(key));
 
@@ -22,8 +23,12 @@ export const LEFT = 'qwertasdfgzxcvb';
 const CHO = "k kk h u uu y i ; ;; n nn j l ll o / ' p m".split(' ');
 const JUNG = 'f e w Q r c t s v /f /e /d x b or oc od a g id d'.split(' ');
 
-const JONG = ['', ...'c cc cq s sv sd g w wc wz we wq wr wf wd z e eq q x a v b t r f d'.split(' ')];
+const JONG = ['', ...'w ww wq s sv sc g a aw az ae aq ar af ac z e eq q x d v b t r f c'.split(' ')];
 const JONG_CHAR = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+
+// P2 받침 타건열을 여민 글쇠로 바꾼다. 받침 부분에만 써야 한다
+const FROM_P2: Record<string, string> = { c: 'w', w: 'a', a: 'd', d: 'c' };
+const moveJong = (keys: string) => [...keys].map(k => FROM_P2[k] ?? k).join('');
 
 const SYMBOL: Record<string, string> = {
   '×': 'jkv', '÷': 'jkb', '○': 'U', '□': 'H', "'": 'J', '"': 'K', '·': 'L', ':': ':', '/': '"',
@@ -87,18 +92,18 @@ export const LESSONS: { name: string; items: Item[]; repeatMissed?: boolean }[] 
 
       // 받침 (왼손)
       ['ㅅ', 'q', '받침'],
-      ['ㄹ', 'w', '받침'],
+      ['ㄹ', 'a', '받침'],
       ['ㅂ', 'e', '받침'],
       ['ㅌ', 'r', '받침'],
       ['ㅋ', 't', '받침'],
-      ['ㅇ', 'a', '받침'],
+      ['ㅇ', 'd', '받침'],
       ['ㄴ', 's', '받침'],
-      ['ㅎ', 'd', '받침'],
+      ['ㅎ', 'c', '받침'],
       ['ㅍ', 'f', '받침'],
       ['ㄷ', 'g', '받침'],
       ['ㅁ', 'z', '받침'],
       ['ㅆ', 'x', '받침'],
-      ['ㄱ', 'c', '받침'],
+      ['ㄱ', 'w', '받침'],
       ['ㅈ', 'v', '받침'],
       ['ㅊ', 'b', '받침'],
 
@@ -116,8 +121,8 @@ export const LESSONS: { name: string; items: Item[]; repeatMissed?: boolean }[] 
       ['사', 'nf'],
       ['자', 'lf'],
       ['하', 'mf'],
-      ['글', 'kgw'],
-      ['말', 'ifw'],
+      ['글', 'kga'],
+      ['말', 'ifa'],
       ['빛', ';db'],
     ])
   },
@@ -137,20 +142,20 @@ export const LESSONS: { name: string; items: Item[]; repeatMissed?: boolean }[] 
 
       ...OLD_JONG.map((
         [code, keys]): [string, string, string] => [String.fromCharCode(0x110b, 0x1161, code),
-        'jf' + keys, '옛 받침']),
+        'jf' + moveJong(keys), '옛 받침']),
 
       ['ᄒᆞᆫ', 'mzs', '아래아는 z'],
-      ['ᄆᆞᆯ', 'izw'],
-      ['ᄡᆞᆯ', ';nzw', '쌀'],
+      ['ᄆᆞᆯ', 'iza'],
+      ['ᄡᆞᆯ', ';nza', '쌀'],
       ['ᄠᅳᆺ', ';ugq', '뜻'],
-      ['나랏말ᄊᆞ미', 'hfyfqifwnnzid', '훈민정음 첫머리'],
+      ['나랏말ᄊᆞ미', 'hfyfqifannzid', '훈민정음 첫머리'],
       ['아\u302E', 'jfU', '한 점(거성): 글자 먼저, 윗글 U'],
       ['아\u302F', 'jfY', '두 점(상성): 글자 먼저, 윗글 Y'],
     ])
   },
   {
     name: '영어 소리', repeatMissed: true,
-    items: raw(ENGLISH.map(([show, keys, ipa, word]): [string, string, string] => [show, keys, `[${ipa}] · ${word}`])),
+    items: raw(ENGLISH.map(([show, keys, ipa, word]): [string, string, string] => [show, show === '앙' ? 'jfd' : keys, `[${ipa}] · ${word}`])),
   },
   { name: '기호', items: auto(marks) },
 

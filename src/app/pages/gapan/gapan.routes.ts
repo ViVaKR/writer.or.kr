@@ -3,6 +3,7 @@ import { getTitle, Paths } from "@data/menu-data";
 import { buildStandardRoutes } from "@pages/route.factor";
 import { Icons } from "@shared/icon.constants";
 export default buildStandardRoutes(
+
   [Paths.Gapan.url],
   getTitle, // 제목
   () => [
@@ -12,18 +13,19 @@ export default buildStandardRoutes(
       icon: Icons.Prayer,
       children: () => [
         { id: 0, ...Paths.Yeomin },
-        { id: 1, ...Paths.Gugung },
-        { id: 2, ...Paths.Dubeolsik }
-      ]
-
-    }
+        { id: 1, ...Paths.Gapan, url: 'dashboard', ko: '신세벌식', title: 'P2', en: 'P2' },
+        { id: 2, ...Paths.Gugung },
+        { id: 3, ...Paths.Dubeolsik }
+      ],
+    },
   ],
   [
     {
       path: Paths.Yeomin.url,
-
-      loadComponent: () => import('@pages/yeomin/yeomin/yeomin'),
+      title: Paths.Yeomin.ko,
+      loadComponent: () => import('./gapan-dashboard/gapan-dashboard'),
       data: {
+        layout: 'yeomin',
         showBar: true,
         menuGroupKeys: [Paths.Gapan.url],
         outletData: {
@@ -62,10 +64,12 @@ export default buildStandardRoutes(
   ],
   {
     layout: 'default',
-    defaultPath: 'dashboard',
+    defaultPath: Paths.Yeomin.url, // 'dashboard' 에서 변경
+    hideAutoGroups: true,
     showHeader: true,
     showLeft: true,
     showFooter: false,
+
     showBar: true,
     showBarOverrides: {},
     disabledOverrides: {
@@ -76,5 +80,5 @@ export default buildStandardRoutes(
       read: true,
 
     }
-  }
+  },
 );

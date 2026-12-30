@@ -23,7 +23,8 @@ export const buildStandardRoutes = (
 
   const { disabledOverrides = {} } = options ?? {};
   const { roleOverrides = {} } = options ?? {};
-  const sharedData = { menuGroupKeys: names, extraGroups, roleOverrides, disabledOverrides };
+  // const sharedData = { menuGroupKeys: names, extraGroups, roleOverrides, disabledOverrides };
+  const sharedData = { menuGroupKeys: names, extraGroups, roleOverrides, disabledOverrides, hideAutoGroups: options?.hideAutoGroups ?? false };
 
   const {
     layout = 'default',

@@ -6,7 +6,7 @@
             bg-[#1f1826] text-[#f6eedc]
             font-yethangul">
 
-    <h1 class="text-xl text-slate-400 text-center">세벌식 훈련소</h1>
+    <h1 class="text-xl text-slate-400 text-center">{{ yeomin ? '여민 훈련소' : '세벌식 훈련소' }}</h1>
 
     <hr class="my-4">
     <nav class="flex flex-col items-center justify-center">
@@ -20,7 +20,9 @@
         <button [class.on]="$index + half === lesson()" (click)="pick($index + half); blur($event)">{{ l.name
           }}</button>
         }
+        @if (!yeomin) {
         <a routerLink="/taja/rain">글비 놀이</a>
+        }
       </div>
     </nav>
 

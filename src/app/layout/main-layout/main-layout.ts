@@ -131,7 +131,7 @@ export default class MainLayout implements OnInit {
 
         // 1. 기본 그룹 생성
         const autoGroups: IMenuItem[] =
-          keys.length > 0 ? this.base.menuService.createGroupsByKeys(keys, roleOverrides) : [];
+          !data['hideAutoGroups'] && keys.length > 0 ? this.base.menuService.createGroupsByKeys(keys, roleOverrides) : [];
 
         const manualGroups: IMenuItem[] = extra ? extra() : [];
         // const manualGroups: IMenuItem[] = extra ? this.menuServer.filterGroups(extra()) : [];
