@@ -1,5 +1,4 @@
-// 맞게 친 뒤 들려 줄 소리. 브라우저의 음성 합성(Web Speech API)을 쓴다.
-
+// 들려 줄 소리. 브라우저의 음성 합성(Web Speech API)을 쓴다.
 import { ENGLISH } from '@data/taja-data';
 
 export interface Part { lang: string; text: string; pitch?: number; }

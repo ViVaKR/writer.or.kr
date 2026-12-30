@@ -1,6 +1,6 @@
 import { Component, DestroyRef, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { readKey, toKeys } from '../p2-layout';
+import { readKey, toKeys } from '../../../../backup/typing/p2-layout';
 
 
 const WORDS = ['하늘', '바람', '구름', '나무', '우리', '노래', '마음', '바다', '의자', '과일',

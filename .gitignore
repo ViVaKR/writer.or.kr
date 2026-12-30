@@ -47,3 +47,4 @@ docs/
 patches/
 .vscode/**
 build/
+backup/
