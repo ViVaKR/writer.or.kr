@@ -20,10 +20,10 @@ export default buildStandardRoutes(
       children: () => [
         { id: 0, ...Paths.Yeomin },
         // sample
-        { id: 1, ...Paths.Gapan, url: 'dashboard', ko: '신세벌식', title: 'P2', en: 'P2', disabled: true },
-        { id: 2, ...Paths.SinSebeol },
-        { id: 3, ...Paths.Gugung },
-        { id: 4, ...Paths.Dubeolsik }
+        // { id: 1, ...Paths.Gapan, url: 'dashboard', ko: '신세벌식', title: 'P2', en: 'P2', disabled: true },
+        { id: 1, ...Paths.SinSebeol },
+        { id: 2, ...Paths.Gugung },
+        { id: 3, ...Paths.Dubeolsik }
       ],
     },
   ],
@@ -31,14 +31,14 @@ export default buildStandardRoutes(
     {
       path: Paths.Yeomin.url,
       title: Paths.Yeomin.ko,
-      loadComponent: () => import('./gapan-dashboard/gapan-dashboard'),
+      loadComponent: () => import('@pages/yeomin/yeomin/yeomin'),
       data: { ...page('여민'), keyLayout: 'yeomin' } satisfies IRouteData,
     },
     {
       path: Paths.SinSebeol.url,
       title: Paths.SinSebeol.ko,
       loadComponent: () => import('@pages/sin-sebeol/sin-sebeol/sin-sebeol'),
-      data: { ...page('P2'), keyLayout: 'yeomin' } satisfies IRouteData,
+      data: { ...page('P2'), keyLayout: 'p2' } satisfies IRouteData,
     },
     {
       path: Paths.Gugung.url,
@@ -56,7 +56,7 @@ export default buildStandardRoutes(
   {
     layout: 'default',
     defaultPath: Paths.Yeomin.url,
-    // pages: [''],
+    pages: ['dashboard'],
     menu: 'custom',
     showFooter: false,
   },

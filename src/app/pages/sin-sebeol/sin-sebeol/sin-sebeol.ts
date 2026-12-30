@@ -6,10 +6,10 @@ import { Paths } from '@data/menu-data';
 import { BodyLayout } from '@layout/body-layout/body-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
-import * as YEOMIN from '@layout/gapan-layout/yeomin-layout';
+import * as YEOMIN from '@layout/gapan-layout/p2-layout';
 import { UNICODE_REFS } from '@data/refs';
 import { canSpeak, loadSound, saveSound, soundOf, speak } from '@core/constants/speech.constants';
-import { codeKey, Key, LEFT, readKey } from '@layout/gapan-layout/yeomin-layout';
+import { codeKey, Key, LEFT, readKey } from '@layout/gapan-layout/p2-layout';
 
 @Component({
   imports: [
@@ -26,6 +26,7 @@ import { codeKey, Key, LEFT, readKey } from '@layout/gapan-layout/yeomin-layout'
 export default class SinSebeol {
   title = Paths.SinSebeol.ko;
   color = Paths.SinSebeol.color;
+
   // 라우트 data.keyLayout 이 'yeomin' 이면 여민, 아니면 신세벌식 P2
   readonly yeomin = (inject(ActivatedRoute).snapshot.data as IRouteData).keyLayout === 'yeomin';
   private readonly layout = YEOMIN;
@@ -56,7 +57,7 @@ export default class SinSebeol {
     if (this.lessons[this.lesson()].name === '받침' && this.item().show.length === 1) {
       return '받침';
     }
-    return ''; // === , >= => 0123456789
+    return '';
   });
 
   sound = computed(() => soundOf(this.item().show, this.lessons[this.lesson()].name));
