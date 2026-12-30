@@ -1,62 +1,64 @@
 <section class="baduk">
-  @if (score(); as score) {
-  <div class="baduk-bar">
-    <span>● 흑 <strong>{{ score.black.total }}</strong> = 집 {{ score.black.territory }} + 따낸 돌 {{ score.black.prisoners }}</span>
-    <span>○ 백 <strong>{{ score.white.total }}</strong> = 집 {{ score.white.territory }} + 따낸 돌 {{ score.white.prisoners }} + 덤 {{ komi }}</span>
-  </div>
-  <p class="baduk-result" role="status">{{ result() }}</p>
-  <div class="baduk-actions">
-    <button type="button" (click)="stopScoring()">대국으로 돌아가기</button>
-  </div>
-  <p class="baduk-help">죽은 돌을 누르면 사석, 빅인 빈 곳을 누르면 집에서 뺍니다. 경계를 다 막은 뒤라야 정확합니다.</p>
-  } @else {
-  <div class="baduk-bar">
-    <strong>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</strong>
-    <span>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</span>
-  </div>
+  <!-- 상대 및 돌 선택 -->
   <div class="baduk-opponent">
-    <label>상대
-      <select #levelSelect (change)="chooseLevel(levelSelect.value)">
-        <option value="" [selected]="!level()">혼자 두기</option>
-        @for (option of levels; track option.value) {
-        <option [value]="option.value" [selected]="level() === option.value">{{ option.label }}</option>
-        }
-      </select>
-    </label>
-    @if (level()) {
-    <label>내 돌
-      <select #stoneSelect (change)="chooseStone(stoneSelect.value)">
-        <option value="black" [selected]="myStone() === 'black'">흑 (먼저)</option>
-        <option value="white" [selected]="myStone() === 'white'">백</option>
-      </select>
-    </label>
-    }
-    @if (thinking()) {
-    <span role="status">상대가 생각 중…</span>
-    } @else if (aiTurn() && !finished()) {
-    <button type="button" (click)="playAi()">상대 차례 진행</button>
-    }
-  </div>
-  <div class="baduk-actions">
-    <button type="button" (click)="passTurn()" [disabled]="aiTurn()">한 수 쉼</button>
-    <button type="button" (click)="undo()" [disabled]="game().moves.length === 0 || thinking()">무르기</button>
-    <button type="button" (click)="startScoring()" [disabled]="game().moves.length === 0">계가</button>
-    <button type="button" (click)="toggleAnalysis()" [disabled]="analyzing()"
-            [attr.aria-pressed]="!!analysis()">
-      {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
-    </button>
-    <button type="button" (click)="save()" [disabled]="game().moves.length === 0">기보 저장</button>
-    <button type="button" (click)="file.click()">불러오기</button>
-    <button type="button" (click)="reset()">새 판</button>
-    <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
-  </div>
-  }
-  @if (!scoring() && analysisText()) {
-  <p class="baduk-result" role="status">{{ analysisText() }}</p>
-  }
-  <p class="baduk-message" role="status">{{ message() }}</p>
+    <mat-form-field>
+      <mat-label>상대</mat-label>
+      <mat-select [value]="level() ?? ''"
+                  (selectionChange)="chooseLevel($event.value ?? '')">
 
-  <!-- 좌표 1 = 한 칸. 바깥 여백 1칸 -->
+        <mat-option value="">혼자 두기</mat-option>
+
+        @for (option of levels; track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>바둑판</mat-label>
+      <mat-select
+                  [value]="board()"
+                  (selectionChange)="chooseBoard($event.value)">
+
+        <mat-option value="images/baduk/baduk_maple.svg">단풍</mat-option>
+
+
+        @for (option of boards; track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+
+      </mat-select>
+    </mat-form-field>
+
+    <!-- <div>
+      <label>바둑판
+        <select #boardSelect (change)="chooseBoard(boardSelect.value)">
+          @for (b of boards; track b.value) {
+          <option [value]="b.value">{{ b.label }}</option>
+          {{b.value}}
+          }
+        </select>
+      </label>
+    </div> -->
+
+    @if (level()) {
+    <mat-form-field>
+      <mat-label>나의 돌 선택</mat-label>
+      <mat-select
+                  [value]="myStone()"
+                  (selectionChange)="chooseStone($event.value)">
+        <mat-option value="black">흑</mat-option>
+        <mat-option value="white">백</mat-option>
+      </mat-select>
+    </mat-form-field>
+    }
+  </div>
+  <!-- 상태 및 돌 선택 끝 -->
+
+
+
+  <!-- 메시지 끝 -->
+  <!-- 바둑판: 좌표 1 = 한 칸. 바깥 여백 1칸 -->
   <svg class="baduk-svg" viewBox="-1.2 -1.2 20.4 21.4" role="img" aria-label="19줄 바둑판">
     <defs>
       <radialGradient id="stone-black" cx="0.35" cy="0.3" r="0.75">
@@ -69,9 +71,16 @@
         <stop offset="0.65" stop-color="#f1ede2" />
         <stop offset="1" stop-color="#bdb6a6" />
       </radialGradient>
+      <radialGradient id="stone-shadow">
+        <stop offset="0.65" stop-color="#230f00" stop-opacity="0.45" />
+        <stop offset="1" stop-color="#230f00" stop-opacity="0" />
+      </radialGradient>
     </defs>
 
-    <image href="images/baduk/gomok.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" />
+    <!-- <image href="images/baduk/gomok.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" /> -->
+    <!-- <image href="images/baduk/baduk_mokhyang.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" /> -->
+    <!-- <image href="images/baduk/baduk_maple.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" /> -->
+    <image [attr.href]="board()" x="-1.2" y="-1.2" width="20.4" height="21.4" />
 
     @for (i of lines; track i) {
     <line class="grid" x1="0" [attr.y1]="i" [attr.x2]="size - 1" [attr.y2]="i" />
@@ -79,13 +88,16 @@
     }
 
     @for (p of stars; track $index) {
-    <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.14" />
+    <!-- <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.14" /> -->
+    <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.10" />
     }
 
     @for (p of points; track $index) {
     @if (stoneAt(p); as stone) {
     @if (!dead().has(indexOf(p))) {
-    <circle class="shadow" [attr.cx]="p.x + 0.07" [attr.cy]="p.y + 0.1" r="0.47" />
+    <!-- <circle class="shadow" [attr.cx]="p.x + 0.07" [attr.cy]="p.y + 0.1" r="0.47" /> -->
+    <circle class="shadow" fill="url(#stone-shadow)"
+            [attr.cx]="p.x + 0.07" [attr.cy]="p.y + 0.1" r="0.52" />
     }
     <circle [class]="'stone ' + stone" [class.dead]="dead().has(indexOf(p))"
             [class.markable]="scoring()"
@@ -119,4 +131,92 @@
     }
     }
   </svg>
+  <!-- 바둑판 끝 -->
+
+  <!-- 정보 -->
+  @if (score(); as score) {
+  <div class="baduk-bar">
+    <span>● 흑 <strong>{{ score.black.total }}</strong> = 집 {{ score.black.territory }} + 따낸 돌 {{ score.black.prisoners
+      }}</span>
+    <span>○ 백 <strong>{{ score.white.total }}</strong> = 집 {{ score.white.territory }} + 따낸 돌 {{ score.white.prisoners
+      }} + 덤 {{ komi }}</span>
+  </div>
+  <p class="baduk-result" role="status">{{ result() }}</p>
+  <div class="baduk-actions">
+    <button type="button" (click)="stopScoring()">대국으로 돌아가기</button>
+  </div>
+  <p class="baduk-help">죽은 돌을 누르면 사석, 빅인 빈 곳을 누르면 집에서 뺍니다. 경계를 다 막은 뒤라야 정확합니다.</p>
+  } @else {
+
+  <div class="flex justify-evenly text-white font-yethangul mt-4 text-xl bg-sky-600/75 p-4 rounded-xl">
+    <p>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</p>
+    <p>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</p>
+  </div>
+  }
+  <!-- 메시지 -->
+  <div class="flex justify-center h-8 rounded-lg bg-slate-400/10 p-2 my-4">
+    @if (thinking()) {
+    <span role="status" class="text-slate-500">상대가 생각 중…</span>
+    } @else if (aiTurn() && !finished()) {
+    <button type="button" (click)="playAi()">상대 차례 진행</button>
+    }
+  </div>
+  @if (!scoring() && analysisText()) {
+  <p class="baduk-result" role="status">{{ analysisText() }}</p>
+  }
+  <p class="baduk-message" role="status">{{ message() }}</p>
+  <!-- 정보 끝 -->
+
+
+
+
+  <!-- 버튼모음 -->
+  <div class="flex justify-evenly items-center gap-4 my-8">
+
+    <button [matButton]="buttonStyle()"
+            (click)="passTurn()"
+            [disabled]="aiTurn()">한 수 쉼</button>
+
+    <button [matButton]="buttonStyle()"
+            (click)="undo()"
+            [disabled]="game().moves.length ===0 || thinking()">무르기</button>
+
+    <button [matButton]="buttonStyle()"
+            (click)="startScoring()"
+            [disabled]="game().moves.length === 0">계가</button>
+
+    <button [matButton]="buttonStyle()"
+            (click)="toggleAnalysis()"
+            [disabled]="analyzing()" [attr.aria-pressed]="!!analysis">
+      {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
+    </button>
+    <button [matButton]="buttonStyle()"
+            (click)="save()"
+            [disabled]="game().moves.length === 0">기보 저장</button>
+
+    <button [matButton]="buttonStyle()"
+            (click)="file.click()">기보 불러오기</button>
+
+    <button [matButton]="buttonStyle()"
+            (click)="reset()"
+            [disabled]="aiTurn()">새 판</button>
+
+    <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
+  </div>
+  <!-- 버튼모음 끝 -->
 </section>
+
+
+
+<!-- <div class="baduk-actions">
+      <button type="button" (click)="passTurn()" [disabled]="aiTurn()">한 수 쉼</button>
+      <button type="button" (click)="undo()" [disabled]="game().moves.length === 0 || thinking()">무르기</button>
+      <button type="button" (click)="startScoring()" [disabled]="game().moves.length === 0">계가</button>
+      <button type="button" (click)="toggleAnalysis()" [disabled]="analyzing()"
+              [attr.aria-pressed]="!!analysis()">
+        {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
+      </button>
+      <button type="button" (click)="save()" [disabled]="game().moves.length === 0">기보 저장</button>
+      <button type="button" (click)="file.click()">불러오기</button>
+      <button type="button" (click)="reset()">새 판</button>
+    </div> -->

@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { BOARD_SIZE, KOMI, LEVELS } from '@core/constants/baduk.constants';
+import { BOARD_SIZE, BOARDS, KOMI, LEVELS, savedBoard } from '@core/constants/baduk.constants';
 import { BadukLevel } from '@core/types/baduk-level.type';
 import { Stone } from '@core/types/baduk-stone.type';
 import { MoveError } from '@core/types/baduk-move-error.type';
@@ -16,6 +16,8 @@ import { IPoint } from '@pages/baduk/interfaces/i-point';
 import { BadukAiService } from '@pages/baduk/services/baduk-ai.service';
 import { BadukAnalysisService } from '@pages/baduk/services/baduk-analysis.service';
 import { BadukCreateService } from '@pages/baduk/services/baduk-create.service';
+import { MATERIAL_COMMON } from '@modules/angular-material-modules';
+import { MatButtonAppearance } from '@angular/material/button';
 
 const ERROR_MESSAGES: Record<MoveError, string> = {
   outside: '판 밖입니다.',
@@ -32,7 +34,9 @@ const SGF_MESSAGES: Record<SgfError, string> = {
 };
 
 @Component({
-  imports: [],
+  imports: [
+    ...MATERIAL_COMMON
+  ],
   selector: 'baduk-board',
   styleUrl: './baduk-board.scss',
   templateUrl: './baduk-board.html',
@@ -42,15 +46,17 @@ export default class BadukBoard {
   private readonly analysisService = inject(BadukAnalysisService);
   readonly size = BOARD_SIZE;
   readonly komi = KOMI;
+  readonly boards = BOARDS;
+  readonly board = signal<string | null>('images/baduk/baduk_maple.svg');
 
   readonly lines = Array.from({ length: BOARD_SIZE }, (_, i) => i);
-
   readonly points: IPoint[] = this.lines.flatMap((y) => this.lines.map((x) => ({ x, y })));
   readonly stars: IPoint[] = [3, 9, 15].flatMap((y) => [3, 9, 15].map((x) => ({ x, y })));
 
   readonly game = signal(this.createService.createGame(this.size));
   readonly lastMove = computed(() => this.game().moves.at(-1));
   readonly message = signal('');
+  readonly buttonStyle = signal<MatButtonAppearance>('filled');
 
   private readonly aiService = inject(BadukAiService);
   readonly levels: readonly ILevelOption[] = LEVELS;
@@ -174,6 +180,15 @@ export default class BadukBoard {
     this.myStone.set(value === 'white' ? 'white' : 'black');
     this.cancelAi();
     void this.playAi();
+  }
+
+  chooseBoard(value: string) {
+    this.board.set(value);
+    try {
+      localStorage.setItem('baduk-board', value);
+    } catch {
+      // 저장이 막혀도 판은 바뀐다
+    }
   }
 
   place(point: IPoint) {
