@@ -20,7 +20,7 @@
                   [value]="board()"
                   (selectionChange)="chooseBoard($event.value)">
 
-        <mat-option value="images/baduk/baduk_maple.svg">단풍</mat-option>
+        <!-- <mat-option value="images/baduk/baduk_maple.svg">단풍</mat-option> -->
 
 
         @for (option of boards; track option.value) {
@@ -171,7 +171,7 @@
 
 
   <!-- 버튼모음 -->
-  <div class="flex justify-evenly items-center gap-4 my-8">
+  <div class="flex flex-wrap justify-evenly items-center gap-4 my-8">
 
     <button [matButton]="buttonStyle()"
             (click)="passTurn()"
@@ -187,7 +187,7 @@
 
     <button [matButton]="buttonStyle()"
             (click)="toggleAnalysis()"
-            [disabled]="analyzing()" [attr.aria-pressed]="!!analysis">
+            [disabled]="analyzing()" [attr.aria-pressed]="!!analysis()">
       {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
     </button>
     <button [matButton]="buttonStyle()"
@@ -205,18 +205,3 @@
   </div>
   <!-- 버튼모음 끝 -->
 </section>
-
-
-
-<!-- <div class="baduk-actions">
-      <button type="button" (click)="passTurn()" [disabled]="aiTurn()">한 수 쉼</button>
-      <button type="button" (click)="undo()" [disabled]="game().moves.length === 0 || thinking()">무르기</button>
-      <button type="button" (click)="startScoring()" [disabled]="game().moves.length === 0">계가</button>
-      <button type="button" (click)="toggleAnalysis()" [disabled]="analyzing()"
-              [attr.aria-pressed]="!!analysis()">
-        {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
-      </button>
-      <button type="button" (click)="save()" [disabled]="game().moves.length === 0">기보 저장</button>
-      <button type="button" (click)="file.click()">불러오기</button>
-      <button type="button" (click)="reset()">새 판</button>
-    </div> -->

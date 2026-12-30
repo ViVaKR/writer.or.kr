@@ -47,8 +47,8 @@ export default class BadukBoard {
   readonly size = BOARD_SIZE;
   readonly komi = KOMI;
   readonly boards = BOARDS;
-  readonly board = signal<string | null>('images/baduk/baduk_maple.svg');
-
+  // readonly board = signal<string | null>('images/baduk/baduk_maple.svg');
+  readonly board = signal(savedBoard());
   readonly lines = Array.from({ length: BOARD_SIZE }, (_, i) => i);
   readonly points: IPoint[] = this.lines.flatMap((y) => this.lines.map((x) => ({ x, y })));
   readonly stars: IPoint[] = [3, 9, 15].flatMap((y) => [3, 9, 15].map((x) => ({ x, y })));

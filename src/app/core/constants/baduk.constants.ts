@@ -22,7 +22,7 @@ export const KOMI = 6.5; // 덤 (백에게 더한다)
 
 export const BOARDS = [
   { value: 'images/baduk/baduk_mokhyang.svg', label: '묵향' },
-  // { value: 'images/baduk/baduk_maple.svg', label: '단풍' },
+  { value: 'images/baduk/baduk_maple.svg', label: '단풍' },
   { value: 'images/baduk/gomok.svg', label: '옹이결' },
 ];
 
