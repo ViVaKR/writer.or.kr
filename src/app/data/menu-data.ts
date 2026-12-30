@@ -107,4 +107,14 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '바둑',
   },
+  Guide: {
+    url: 'Guide',
+    title: 'Guide',
+    ko: 'Guide',
+    en: 'Guide',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: 'Guide',
+  },
 } as const satisfies Record<string, IMenuItem>;

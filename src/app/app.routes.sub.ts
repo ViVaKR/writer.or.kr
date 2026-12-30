@@ -22,4 +22,8 @@ export const subRoutes: Routes = [
         path: Paths.Baduk.url,
         loadChildren: () => import('@pages/baduk/baduk.routes')
     },
+    {
+        path: Paths.Guide.url,
+        loadChildren: () => import('@pages/guide/guide.routes')
+    },
 ] as Routes;
