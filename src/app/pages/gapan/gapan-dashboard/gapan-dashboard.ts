@@ -1,6 +1,7 @@
 import { Component, computed, HostListener, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { canSpeak, loadSound, saveSound, soundOf, speak } from '@core/constants/speech.constants';
+import { IRouteData } from '@core/interfaces/i-route-data';
 import { TabIndent } from '@core/directives/tab-indent.directive';
 import { Paths } from '@data/menu-data';
 import { UNICODE_REFS } from '@data/refs';
@@ -26,8 +27,8 @@ import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 export default class GapanDashboard {
   title = Paths.Gapan.ko;
   color = Paths.Gapan.color;
-  // 라우트 data.layout 이 'yeomin' 이면 여민, 아니면 신세벌식 P2
-  readonly yeomin = inject(ActivatedRoute).snapshot.data['layout'] === 'yeomin';
+  // 라우트 data.keyLayout 이 'yeomin' 이면 여민, 아니면 신세벌식 P2
+  readonly yeomin = (inject(ActivatedRoute).snapshot.data as IRouteData).keyLayout === 'yeomin';
   private readonly layout = this.yeomin ? YEOMIN : P2;
   readonly lessons = this.layout.LESSONS;
   readonly half = 8;

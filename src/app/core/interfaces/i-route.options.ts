@@ -1,5 +1,6 @@
 import { LayoutType } from "@core/types/layout.type";
 import { RoleList } from "@core/types/role.type";
+import { MenuMode } from "@core/types/menu-mode.type";
 import { RouteKey } from "@core/types/route-key.type";
 import { ThemeType } from "@core/types/theme.type";
 
@@ -55,6 +56,9 @@ export interface IRouteOptions {
 
   defaultPath?: RouteKey | (string & {});
 
-  // 기본제공 카테고리 숨김 또는 표현용
-  hideAutoGroups?: boolean;
+  /** 만들 CRUD 화면. 생략하면 전부. 빠진 화면은 라우트가 없고 기본 메뉴에서도 막힌다 */
+  pages?: RouteKey[];
+
+  /** 왼쪽 메뉴 구성 (기본 both) */
+  menu?: MenuMode;
 }

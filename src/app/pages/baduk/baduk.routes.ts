@@ -12,13 +12,6 @@ export default buildStandardRoutes(
     showHeader: true,
     showBar: true,
     showFooter: false,
-    showBarOverrides: {},
-    disabledOverrides: {
-      dashboard: false,
-      list: true,
-      create: true,
-      update: true,
-      read: true
-    }
+    pages: ['dashboard'],
   }
 );

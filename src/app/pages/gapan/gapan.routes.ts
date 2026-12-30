@@ -1,7 +1,12 @@
-import { IOutletData } from "@core/interfaces/i-outlet-data";
+import { IRouteData } from "@core/interfaces/i-route-data";
 import { getTitle, Paths } from "@data/menu-data";
 import { buildStandardRoutes } from "@pages/route.factor";
 import { Icons } from "@shared/icon.constants";
+const page = (title: string): IRouteData => ({
+  showBar: true,
+  outletData: { layout: 'default', title },
+});
+
 export default buildStandardRoutes(
 
   [Paths.Gapan.url],
@@ -24,61 +29,26 @@ export default buildStandardRoutes(
       path: Paths.Yeomin.url,
       title: Paths.Yeomin.ko,
       loadComponent: () => import('./gapan-dashboard/gapan-dashboard'),
-      data: {
-        layout: 'yeomin',
-        showBar: true,
-        menuGroupKeys: [Paths.Gapan.url],
-        outletData: {
-          layout: 'default',
-          title: '여민'
-        } satisfies IOutletData
-      }
+      data: { ...page('여민'), keyLayout: 'yeomin' } satisfies IRouteData,
     },
     {
       path: Paths.Gugung.url,
       title: Paths.Gugung.ko,
       loadComponent: () => import('@pages/gugung/gugung/gugung'),
-      data: {
-        showBar: true,
-        menuGroupKeys: [Paths.Gapan.url],
-        outletData: {
-          layout: 'default',
-          title: '구궁'
-        } satisfies IOutletData
-      }
+      data: page('구궁'),
     },
     {
       path: Paths.Dubeolsik.url,
       title: Paths.Dubeolsik.ko,
       loadComponent: () => import('@pages/dubeolsik/dubeolsik'),
-      data: {
-        showBar: true,
-        menuGroupKeys: [Paths.Gapan.url],
-        outletData: {
-          layout: 'default',
-          title: '두벌식'
-        } satisfies IOutletData
-      }
+      data: page('두벌식'),
     },
-
   ],
   {
     layout: 'default',
-    defaultPath: Paths.Yeomin.url, // 'dashboard' 에서 변경
-    hideAutoGroups: true,
-    showHeader: true,
-    showLeft: true,
+    defaultPath: Paths.Yeomin.url,
+    pages: ['dashboard'], // 신세벌식 P2
+    menu: 'custom',
     showFooter: false,
-
-    showBar: true,
-    showBarOverrides: {},
-    disabledOverrides: {
-      dashboard: false,
-      list: true,
-      create: true,
-      update: true,
-      read: true,
-
-    }
   },
 );

@@ -10,6 +10,8 @@ import { IMenuItem } from '@core/interfaces/i-menu-item';
 import { MatAccordion } from '@angular/material/expansion';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { IRouteData } from '@core/interfaces/i-route-data';
+import { RouteKey } from '@core/types/route-key.type';
 @Component({
   imports: [
     ...MATERIAL_COMMON,
@@ -121,20 +123,14 @@ export default class MainLayout implements OnInit {
   /** 1-2. 왼쪽메뉴 구성  */
   private readonly routeGroups = toSignal(
     this.route.data.pipe(
-      map((data) => {
-        const keys: string[] = data['menuGroupKeys'] ?? [];
-        const extra: (() => IMenuItem[]) | undefined = data['extraGroups'];
-        const roleOverrides = data['roleOverrides'] ?? {};
+      map((data: IRouteData) => {
+        const { menu = 'both', menuGroupKeys: keys = [], extraGroups, roleOverrides = {}, disabledOverrides = {} } = data;
 
-        // 라우트에서 전달된 disabledOverrides 맵을 가져옵니다 (없으면 빈 객체)
-        const disabledOverrides = data['disabledOverrides'] ?? {};
-
-        // 1. 기본 그룹 생성
+        // 1. 기본 그룹과 직접 만든 그룹 (menu 옵션으로 고른다)
         const autoGroups: IMenuItem[] =
-          !data['hideAutoGroups'] && keys.length > 0 ? this.base.menuService.createGroupsByKeys(keys, roleOverrides) : [];
+          menu !== 'custom' && keys.length > 0 ? this.base.menuService.createGroupsByKeys(keys, roleOverrides) : [];
 
-        const manualGroups: IMenuItem[] = extra ? extra() : [];
-        // const manualGroups: IMenuItem[] = extra ? this.menuServer.filterGroups(extra()) : [];
+        const manualGroups: IMenuItem[] = menu !== 'auto' && extraGroups ? extraGroups() : [];
 
         const combinedGroups = [...autoGroups, ...manualGroups];
 
@@ -149,7 +145,7 @@ export default class MainLayout implements OnInit {
               const children = originalChildrenFn();
               return children.map((menu) => {
                 // menu.en 이나 menu.key 등을 이용해 오버라이드 값이 true인지 확인
-                const isOverridden = !!disabledOverrides[menu.en?.toLowerCase() || ''];
+                const isOverridden = !!disabledOverrides[(menu.en?.toLowerCase() || '') as RouteKey];
                 return {
                   ...menu,
                   // 기존에 이미 disabled이거나, 오버라이드 상 true이면 비활성화

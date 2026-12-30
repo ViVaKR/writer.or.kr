@@ -5,6 +5,7 @@ writer.or.kr(일필 · 한붓): 비상업 글터 웹사이트. 한국어로 소�
 ## 구조
 
 - `src/app/pages/<도메인>/`: 도메인별 화면. `<도메인>.routes.ts`는 대개 `buildStandardRoutes`(`pages/route.factor.ts`)를 쓴다.
+- 라우트 옵션 `pages`(만들 CRUD 화면), `menu`(auto·custom·both). `route.data` 타입은 `IRouteData`.
 - 새 CRUD 도메인은 `./gen.sh <이름>`. 실행하면 `git add .` 후 커밋하므로, 먼저 작업 트리를 비운다.
 - 메뉴: `data/menu-data.ts`의 `Paths`, 상단 메뉴는 `core/services/menu/menu-data.service.ts`의 `rootGroup`.
 - 도메인 라우트 등록: `app.routes.sub.ts`.
