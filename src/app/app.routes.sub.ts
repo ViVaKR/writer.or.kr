@@ -26,4 +26,8 @@ export const subRoutes: Routes = [
         path: Paths.Guide.url,
         loadChildren: () => import('@pages/guide/guide.routes')
     },
+    {
+        path: Paths.SinSebeol.url,
+        loadChildren: () => import('@pages/sin-sebeol/sin-sebeol.routes')
+    },
 ] as Routes;

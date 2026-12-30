@@ -18,6 +18,7 @@ export interface IRouteData {
   breadcrumIcon?: string;
   reuse?: boolean;
   roles?: RoleList;
+
   /** 가판 연습 화면의 자판. 없으면 신세벌식 P2 */
   keyLayout?: 'yeomin';
 }

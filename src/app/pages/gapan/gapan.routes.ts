@@ -2,6 +2,7 @@ import { IRouteData } from "@core/interfaces/i-route-data";
 import { getTitle, Paths } from "@data/menu-data";
 import { buildStandardRoutes } from "@pages/route.factor";
 import { Icons } from "@shared/icon.constants";
+
 const page = (title: string): IRouteData => ({
   showBar: true,
   outletData: { layout: 'default', title },
@@ -10,7 +11,7 @@ const page = (title: string): IRouteData => ({
 export default buildStandardRoutes(
 
   [Paths.Gapan.url],
-  getTitle, // 제목
+  getTitle,
   () => [
     {
       id: 'gapan',
@@ -18,9 +19,11 @@ export default buildStandardRoutes(
       icon: Icons.Prayer,
       children: () => [
         { id: 0, ...Paths.Yeomin },
-        { id: 1, ...Paths.Gapan, url: 'dashboard', ko: '신세벌식', title: 'P2', en: 'P2' },
-        { id: 2, ...Paths.Gugung },
-        { id: 3, ...Paths.Dubeolsik }
+        // sample
+        { id: 1, ...Paths.Gapan, url: 'dashboard', ko: '신세벌식', title: 'P2', en: 'P2', disabled: true },
+        { id: 2, ...Paths.SinSebeol },
+        { id: 3, ...Paths.Gugung },
+        { id: 4, ...Paths.Dubeolsik }
       ],
     },
   ],
@@ -30,6 +33,12 @@ export default buildStandardRoutes(
       title: Paths.Yeomin.ko,
       loadComponent: () => import('./gapan-dashboard/gapan-dashboard'),
       data: { ...page('여민'), keyLayout: 'yeomin' } satisfies IRouteData,
+    },
+    {
+      path: Paths.SinSebeol.url,
+      title: Paths.SinSebeol.ko,
+      loadComponent: () => import('@pages/sin-sebeol/sin-sebeol/sin-sebeol'),
+      data: { ...page('P2'), keyLayout: 'yeomin' } satisfies IRouteData,
     },
     {
       path: Paths.Gugung.url,
@@ -47,7 +56,7 @@ export default buildStandardRoutes(
   {
     layout: 'default',
     defaultPath: Paths.Yeomin.url,
-    pages: ['dashboard'], // 신세벌식 P2
+    // pages: [''],
     menu: 'custom',
     showFooter: false,
   },

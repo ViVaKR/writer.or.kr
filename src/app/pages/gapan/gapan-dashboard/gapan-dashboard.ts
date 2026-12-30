@@ -8,7 +8,7 @@ import { UNICODE_REFS } from '@data/refs';
 import { BodyLayout } from '@layout/body-layout/body-layout';
 import * as YEOMIN from '@layout/gapan-layout/yeomin-layout';
 import { codeKey, Key, LEFT, readKey } from '@layout/gapan-layout/yeomin-layout';
-import * as P2 from '../../../typing/p2-layout';
+// import * as P2 from '../../../typing/p2-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 
@@ -29,7 +29,8 @@ export default class GapanDashboard {
   color = Paths.Gapan.color;
   // 라우트 data.keyLayout 이 'yeomin' 이면 여민, 아니면 신세벌식 P2
   readonly yeomin = (inject(ActivatedRoute).snapshot.data as IRouteData).keyLayout === 'yeomin';
-  private readonly layout = this.yeomin ? YEOMIN : P2;
+  private readonly layout = YEOMIN;
+  // private readonly layout = this.yeomin ? YEOMIN : P2;
   readonly lessons = this.layout.LESSONS;
   readonly half = 8;
   readonly rows = this.layout.ROWS;

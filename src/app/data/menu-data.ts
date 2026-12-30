@@ -117,4 +117,14 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: 'Guide',
   },
+  SinSebeol: {
+    url: 'SinSebeol',
+    title: '신 세벌식',
+    ko: '신세벌식',
+    en: 'SinSebeol',
+    navKey: 'dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: 'SinSebeol',
+  },
 } as const satisfies Record<string, IMenuItem>;
