@@ -7,10 +7,6 @@ export const routes: Routes = [
   { path: '', redirectTo: Paths.Home.url, pathMatch: 'full' },
   { path: Paths.Home.url, component: Home },
   {
-    path: Paths.Taja.url, loadComponent: () => import('../../backup/typing/typing-practice/typing-practice')
-      .then(m => m.TypingPractice)
-  },
-  {
     path: 'taja/rain', loadComponent: () => import('./pages/rain/rain')
       .then(m => m.Rain)
   },
