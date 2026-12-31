@@ -1,6 +1,7 @@
 <section class="baduk">
   <!-- 상대 및 돌 선택 -->
   <div class="baduk-opponent">
+
     <mat-form-field>
       <mat-label>상대</mat-label>
       <mat-select [value]="level() ?? ''"
@@ -20,26 +21,12 @@
                   [value]="board()"
                   (selectionChange)="chooseBoard($event.value)">
 
-        <!-- <mat-option value="images/baduk/baduk_maple.svg">단풍</mat-option> -->
-
-
         @for (option of boards; track option.value) {
         <mat-option [value]="option.value">{{ option.label }}</mat-option>
         }
 
       </mat-select>
     </mat-form-field>
-
-    <!-- <div>
-      <label>바둑판
-        <select #boardSelect (change)="chooseBoard(boardSelect.value)">
-          @for (b of boards; track b.value) {
-          <option [value]="b.value">{{ b.label }}</option>
-          {{b.value}}
-          }
-        </select>
-      </label>
-    </div> -->
 
     @if (level()) {
     <mat-form-field>
@@ -55,9 +42,61 @@
   </div>
   <!-- 상태 및 돌 선택 끝 -->
 
+  <!-- 정보 -->
+  @if (score(); as score) {
+  <div class="baduk-bar">
+    <span>● 흑 <strong>{{ score.black.total }}</strong> = 집 {{ score.black.territory }} + 따낸 돌 {{ score.black.prisoners
+      }}</span>
+    <span>○ 백 <strong>{{ score.white.total }}</strong> = 집 {{ score.white.territory }} + 따낸 돌 {{ score.white.prisoners
+      }} + 덤 {{ komi }}</span>
+  </div>
+  <p class="baduk-result" role="status">{{ result() }}</p>
+  <div class="baduk-actions">
+    <button type="button" (click)="stopScoring()">대국으로 돌아가기</button>
+  </div>
+  <p class="baduk-help">죽은 돌을 누르면 사석, 빅인 빈 곳을 누르면 집에서 뺍니다. 경계를 다 막은 뒤라야 정확합니다.</p>
+  } @else {
 
+  @if (game().turn === 'black') {
+  <div class="flex justify-evenly font-pyeojin bg-slate-50 text-slate-600 mb-2 text-md px-8 py-2 rounded-full">
 
+    <p>● 흑 차례 · {{ game().moves.length }}수</p>
+
+    <!-- 형세판단 -->
+    <div class="flex items-center justify-center flex-1">
+      @if (!scoring() && analysisText()) {
+      <p role="status">{{ analysisText() }}</p>
+      }
+      <p role="status">{{ message() }}</p>
+    </div>
+    <!-- 형세판단 끝 -->
+
+    <p>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</p>
+
+  </div>
+  }@else {
+  <div class="flex justify-evenly font-pyeojin bg-slate-500 text-white mb-2 text-md px-8 py-2 rounded-full">
+
+    <p>● 백 차례 · {{ game().moves.length }}수</p>
+
+    <!-- 형세판단 -->
+    <div class="flex items-center justify-center flex-1">
+      @if (!scoring() && analysisText()) {
+      <p role="status">{{ analysisText() }}</p>
+      }
+      <p role="status">{{ message() }}</p>
+    </div>
+    <!-- 형세판단 끝 -->
+
+    <p>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</p>
+
+  </div>
+  }
+  }
   <!-- 메시지 끝 -->
+
+
+
   <!-- 바둑판: 좌표 1 = 한 칸. 바깥 여백 1칸 -->
   <svg class="baduk-svg" viewBox="-1.2 -1.2 20.4 21.4" role="img" aria-label="19줄 바둑판">
     <defs>
@@ -77,9 +116,6 @@
       </radialGradient>
     </defs>
 
-    <!-- <image href="images/baduk/gomok.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" /> -->
-    <!-- <image href="images/baduk/baduk_mokhyang.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" /> -->
-    <!-- <image href="images/baduk/baduk_maple.svg" x="-1.2" y="-1.2" width="20.4" height="21.4" /> -->
     <image [attr.href]="board()" x="-1.2" y="-1.2" width="20.4" height="21.4" />
 
     @for (i of lines; track i) {
@@ -88,14 +124,12 @@
     }
 
     @for (p of stars; track $index) {
-    <!-- <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.14" /> -->
     <circle class="star" [attr.cx]="p.x" [attr.cy]="p.y" r="0.10" />
     }
 
     @for (p of points; track $index) {
     @if (stoneAt(p); as stone) {
     @if (!dead().has(indexOf(p))) {
-    <!-- <circle class="shadow" [attr.cx]="p.x + 0.07" [attr.cy]="p.y + 0.1" r="0.47" /> -->
     <circle class="shadow" fill="url(#stone-shadow)"
             [attr.cx]="p.x + 0.07" [attr.cy]="p.y + 0.1" r="0.52" />
     }
@@ -133,45 +167,11 @@
   </svg>
   <!-- 바둑판 끝 -->
 
-  <!-- 정보 -->
-  @if (score(); as score) {
-  <div class="baduk-bar">
-    <span>● 흑 <strong>{{ score.black.total }}</strong> = 집 {{ score.black.territory }} + 따낸 돌 {{ score.black.prisoners
-      }}</span>
-    <span>○ 백 <strong>{{ score.white.total }}</strong> = 집 {{ score.white.territory }} + 따낸 돌 {{ score.white.prisoners
-      }} + 덤 {{ komi }}</span>
-  </div>
-  <p class="baduk-result" role="status">{{ result() }}</p>
-  <div class="baduk-actions">
-    <button type="button" (click)="stopScoring()">대국으로 돌아가기</button>
-  </div>
-  <p class="baduk-help">죽은 돌을 누르면 사석, 빅인 빈 곳을 누르면 집에서 뺍니다. 경계를 다 막은 뒤라야 정확합니다.</p>
-  } @else {
 
-  <div class="flex justify-evenly text-white font-yethangul mt-4 text-xl bg-sky-600/75 p-4 rounded-xl">
-    <p>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</p>
-    <p>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</p>
-  </div>
-  }
-  <!-- 메시지 -->
-  <div class="flex justify-center h-8 rounded-lg bg-slate-400/10 p-2 my-4">
-    @if (thinking()) {
-    <span role="status" class="text-slate-500">상대가 생각 중…</span>
-    } @else if (aiTurn() && !finished()) {
-    <button type="button" (click)="playAi()">상대 차례 진행</button>
-    }
-  </div>
-  @if (!scoring() && analysisText()) {
-  <p class="baduk-result" role="status">{{ analysisText() }}</p>
-  }
-  <p class="baduk-message" role="status">{{ message() }}</p>
-  <!-- 정보 끝 -->
-
-
-
+  <!-- 형세판단 끝 -->
 
   <!-- 버튼모음 -->
-  <div class="flex flex-wrap justify-evenly items-center gap-4 my-8">
+  <div class="flex flex-wrap justify-evenly items-center gap-4 my-4">
 
     <button [matButton]="buttonStyle()"
             (click)="passTurn()"
@@ -204,4 +204,13 @@
     <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
   </div>
   <!-- 버튼모음 끝 -->
+  <!-- 메시지 -->
+  <div class="flex justify-center h-8 rounded-lg bg-slate-400/10 p-2 my-4">
+    @if (thinking()) {
+    <span role="status" class="text-slate-500">상대가 생각 중…</span>
+    } @else if (aiTurn() && !finished()) {
+    <button type="button" (click)="playAi()">상대 차례 진행</button>
+    }
+  </div>
+  <!-- 메시지 끝 -->
 </section>

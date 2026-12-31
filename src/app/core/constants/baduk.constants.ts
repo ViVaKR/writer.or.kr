@@ -21,8 +21,11 @@ export const LEVELS = [
 export const KOMI = 6.5; // 덤 (백에게 더한다)
 
 export const BOARDS = [
-  { value: 'images/baduk/baduk_mokhyang.svg', label: '묵향' },
+  { value: 'images/baduk/baduk_sansu.svg', label: '한붓 산수' },
+  { value: 'images/baduk/baduk_solbaram.svg', label: '솔바람' },
+  { value: 'images/baduk/baduk_dalbit.svg', label: '달빛' },
   { value: 'images/baduk/baduk_maple.svg', label: '단풍' },
+  { value: 'images/baduk/baduk_mokhyang.svg', label: '묵향' },
   { value: 'images/baduk/gomok.svg', label: '옹이결' },
 ];
 

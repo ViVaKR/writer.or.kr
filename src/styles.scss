@@ -1,25 +1,66 @@
 @use '@angular/material' as mat;
 
+:root {
+  @include mat.bottom-sheet-overrides(
+    (
+      container-background-color: rgba(248, 228, 6, 0.25),
+      container-shape: 1rem,
+    )
+  );
+
+  @include mat.tooltip-overrides(
+    (
+      container-color: rgb(32, 96, 146),
+      container-shape: 10px,
+    )
+  );
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mat-mdc-tooltip .mdc-tooltip__surface {
+  padding: 16px 24px !important;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  width: fit-content !important;
+  max-width: 100% !important;
+  line-height: 1.6;
+
+  /* 줄바꿈 \n 을 인식하게 만듦 */
+  white-space: pre-line !important;
+  margin: 0.34rem;
+  opacity: 0.75;
+  border: solid 2px white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
 
 html {
   height: 100vh;
   margin: 0;
   padding: 0;
-  @include mat.theme((color: (primary: mat.$azure-palette,
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: "'Roboto', 'PyeojinGothic', sans-serif",
+        brand-family: "'Open Sans'",
+      ),
       density: 0,
-    ));
+    )
+  );
 }
 
 body {
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
-
   margin: 0;
-  height: 100%;
 }
 
 menu-bar {
@@ -30,4 +71,17 @@ menu-bar {
 
 footer-bar {
   view-transition-name: main-footer;
+}
+.alert-bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #c62828;
+  --mdc-snackbar-supporting-text-color: white;
+  --mat-snack-bar-button-color: #ffccbc;
 }

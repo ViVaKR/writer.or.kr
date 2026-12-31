@@ -18,6 +18,7 @@ import { BadukAnalysisService } from '@pages/baduk/services/baduk-analysis.servi
 import { BadukCreateService } from '@pages/baduk/services/baduk-create.service';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 import { MatButtonAppearance } from '@angular/material/button';
+import { AlertService } from '@core/services/ui/alert.service';
 
 const ERROR_MESSAGES: Record<MoveError, string> = {
   outside: '판 밖입니다.',
@@ -44,6 +45,9 @@ const SGF_MESSAGES: Record<SgfError, string> = {
 export default class BadukBoard {
   readonly createService = inject(BadukCreateService);
   private readonly analysisService = inject(BadukAnalysisService);
+
+  private readonly alertService = inject(AlertService);
+
   readonly size = BOARD_SIZE;
   readonly komi = KOMI;
   readonly boards = BOARDS;
@@ -295,8 +299,9 @@ export default class BadukBoard {
 
   async load(input: HTMLInputElement) {
     const file = input.files?.[0];
-    input.value = ''; // 같은 파일을 다시 고를 수 있게
-    if (!file || !this.confirmDiscard()) return;
+    input.value = '';
+
+    if (!file || !(await this.confirmDiscard())) return;
 
     const { state, error } = fromSgf(await file.text(), this.createService.createGame(this.size));
     if (!error) {
@@ -306,15 +311,30 @@ export default class BadukBoard {
     this.message.set(error ? SGF_MESSAGES[error] : `${state.moves.length}수를 불러왔습니다.`);
   }
 
-  reset() {
-    if (!this.confirmDiscard()) return;
+  async reset() {
+    if (!(await this.confirmDiscard())) return;
     this.stopScoring();
     this.game.set(this.createService.createGame(this.size));
     this.message.set('');
     void this.playAi();
   }
 
-  private confirmDiscard() {
-    return this.game().moves.length === 0 || confirm('지금 두던 판이 사라집니다. 계속할까요?');
+  private async confirmDiscard() {
+    if (this.game().moves.length === 0) return true;
+    return await this.alertService.openConfirm('지금 두시던 판이 사라집니다. 계속할까요?');
+
+    // return this.game().moves.length === 0 || result;
+    // confirm('지금 두던 판이 사라집니다. 계속할까요?');
   }
+
+  // readonly dialog = inject(MatDialog);
+
+  // private openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+
+  //   this.dialog.open(BadukConfirmDialog, {
+  //     width: '250px',
+  //     enterAnimationDuration,
+  //     exitAnimationDuration,
+  //   })
+  // }
 }

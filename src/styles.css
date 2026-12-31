@@ -57,6 +57,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @theme inline {
   --color-page: var(--page);
   --color-ink: var(--ink);

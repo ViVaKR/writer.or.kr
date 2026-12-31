@@ -110,7 +110,7 @@ export const Paths = {
   Guide: {
     url: 'Guide',
     title: 'Guide',
-    ko: 'Guide',
+    ko: '안내',
     en: 'Guide',
     navKey: 'dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
