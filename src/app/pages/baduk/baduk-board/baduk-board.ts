@@ -67,7 +67,8 @@ export default class BadukBoard {
   readonly game = signal(this.createService.createGame(this.size));
   readonly lastMove = computed(() => this.game().moves.at(-1));
   readonly message = signal('');
-  readonly buttonStyle = signal<MatButtonAppearance>('filled');
+
+  readonly buttonStyle = signal<MatButtonAppearance>('elevated');
 
   private readonly aiService = inject(BadukAiService);
   readonly levels: readonly ILevelOption[] = LEVELS;
@@ -329,19 +330,5 @@ export default class BadukBoard {
   private async confirmDiscard() {
     if (this.game().moves.length === 0) return true;
     return await this.alertService.openConfirm('지금 두시던 판이 사라집니다. 계속할까요?');
-
-    // return this.game().moves.length === 0 || result;
-    // confirm('지금 두던 판이 사라집니다. 계속할까요?');
   }
-
-  // readonly dialog = inject(MatDialog);
-
-  // private openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
-
-  //   this.dialog.open(BadukConfirmDialog, {
-  //     width: '250px',
-  //     enterAnimationDuration,
-  //     exitAnimationDuration,
-  //   })
-  // }
 }
