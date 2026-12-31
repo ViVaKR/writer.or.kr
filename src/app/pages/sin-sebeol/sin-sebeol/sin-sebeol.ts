@@ -52,7 +52,7 @@ export default class SinSebeol {
   item = computed(() => this.lessons[this.lesson()].items[this.index()]);
 
   hint = computed(() => {
-    if (this.again()) return `한 번 더: ${this.item().hint}`;
+    if (this.again()) return `한 번 더: ${this.item().hint ?? ''}`;
     if (this.item().hint) return this.item().hint;
     if (this.lessons[this.lesson()].name === '받침' && this.item().show.length === 1) {
       return '받침';

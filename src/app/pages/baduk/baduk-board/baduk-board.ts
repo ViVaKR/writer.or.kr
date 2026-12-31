@@ -19,6 +19,9 @@ import { BadukCreateService } from '@pages/baduk/services/baduk-create.service';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 import { MatButtonAppearance } from '@angular/material/button';
 import { AlertService } from '@core/services/ui/alert.service';
+import { BodyLayout } from '@layout/body-layout/body-layout';
+import { TitleLayout } from '@layout/title-layout/title-layout';
+import { Paths } from '@data/menu-data';
 
 const ERROR_MESSAGES: Record<MoveError, string> = {
   outside: '판 밖입니다.',
@@ -36,6 +39,8 @@ const SGF_MESSAGES: Record<SgfError, string> = {
 
 @Component({
   imports: [
+    BodyLayout,
+    TitleLayout,
     ...MATERIAL_COMMON
   ],
   selector: 'baduk-board',
@@ -43,6 +48,8 @@ const SGF_MESSAGES: Record<SgfError, string> = {
   templateUrl: './baduk-board.html',
 })
 export default class BadukBoard {
+  title = Paths.Baduk.ko;
+  color = Paths.Baduk.color;
   readonly createService = inject(BadukCreateService);
   private readonly analysisService = inject(BadukAnalysisService);
 

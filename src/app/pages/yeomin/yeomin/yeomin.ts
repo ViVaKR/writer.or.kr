@@ -7,6 +7,7 @@ import { BodyLayout } from '@layout/body-layout/body-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 import * as YEOMIN from '@layout/gapan-layout/yeomin-layout';
+import * as P2 from '@layout/gapan-layout/p2-layout';
 import { UNICODE_REFS } from '@data/refs';
 import { canSpeak, loadSound, saveSound, soundOf, speak } from '@core/constants/speech.constants';
 import { codeKey, Key, LEFT, readKey } from '@layout/gapan-layout/yeomin-layout';
@@ -28,10 +29,9 @@ export default class Yeomin {
   title = Paths.SinSebeol.ko;
   color = Paths.SinSebeol.color;
 
-  // 라우트 data.keyLayout 이 'yeomin' 이면 여민, 아니면 신세벌식 P2
+  // 라우트 data.keyLayout 이 'yeomin' 이면 여민, P2 면 신세벌식
   readonly yeomin = (inject(ActivatedRoute).snapshot.data as IRouteData).keyLayout === 'yeomin';
-  private readonly layout = YEOMIN;
-  // private readonly layout = this.yeomin ? YEOMIN : P2;
+  private readonly layout = this.yeomin ? YEOMIN : P2;
   readonly lessons = this.layout.LESSONS;
   readonly half = 8;
   readonly rows = this.layout.ROWS;
@@ -53,12 +53,12 @@ export default class Yeomin {
   item = computed(() => this.lessons[this.lesson()].items[this.index()]);
 
   hint = computed(() => {
-    if (this.again()) return `한 번 더: ${this.item().hint}`;
+    if (this.again()) return `한 번 더: ${this.item().hint ?? ''}`;
     if (this.item().hint) return this.item().hint;
     if (this.lessons[this.lesson()].name === '받침' && this.item().show.length === 1) {
       return '받침';
     }
-    return ''; // === , >= => 0123456789
+    return '';
   });
 
   sound = computed(() => soundOf(this.item().show, this.lessons[this.lesson()].name));
