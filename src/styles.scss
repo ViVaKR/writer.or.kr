@@ -1,19 +1,13 @@
 @use '@angular/material' as mat;
 
 :root {
-  @include mat.bottom-sheet-overrides(
-    (
-      container-background-color: rgba(248, 228, 6, 0.25),
+  @include mat.bottom-sheet-overrides((container-background-color: rgba(248, 228, 6, 0.25),
       container-shape: 1rem,
-    )
-  );
+    ));
 
-  @include mat.tooltip-overrides(
-    (
-      container-color: rgb(32, 96, 146),
+  @include mat.tooltip-overrides((container-color: rgb(32, 96, 146),
       container-shape: 10px,
-    )
-  );
+    ));
 }
 
 :focus:not(:focus-visible) {
@@ -41,19 +35,14 @@ html {
   height: 100vh;
   margin: 0;
   padding: 0;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
+  @include mat.theme((color: (primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: (
-        plain-family: "'Roboto', 'PyeojinGothic', sans-serif",
+      typography: (plain-family: "'Roboto', 'PyeojinGothic', sans-serif",
         brand-family: "'Open Sans'",
       ),
       density: 0,
-    )
-  );
+    ));
 }
 
 body {
@@ -72,6 +61,7 @@ menu-bar {
 footer-bar {
   view-transition-name: main-footer;
 }
+
 .alert-bottom-sheet {
   position: fixed;
   bottom: 0;
