@@ -11,6 +11,5 @@ export const routes: Routes = [
       .then(m => m.Rain)
   },
   ...subRoutes,
-  { path: 'taja', redirectTo: Paths.Taja.url, pathMatch: 'full' },
   { path: '**', redirectTo: Paths.Home.url }
 ];

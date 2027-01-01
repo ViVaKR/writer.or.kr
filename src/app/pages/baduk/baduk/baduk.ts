@@ -10,4 +10,6 @@ import MainLayout from '@layout/main-layout/main-layout';
   changeDetection: ChangeDetectionStrategy.Eager,
   hostDirectives: [BaseDirective]
 })
-export default class Baduk { }
+export default class Baduk {
+
+}

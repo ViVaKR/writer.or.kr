@@ -96,7 +96,8 @@ export const Paths = {
     color: 'text-sky-600',
     tooltip: '두벌식 자판 배열',
   },
-  // 인공지능 바둑
+
+  // 바둑
   Baduk: {
     url: 'Baduk',
     title: 'Baduk',
@@ -107,6 +108,49 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '바둑',
   },
+  BadukRecords: {
+    url: 'BadukRecords',
+    title: 'Records',
+    ko: '기보',
+    en: 'Records',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '저장된 나의 바둑기보 다시보기',
+  },
+
+  BadukLearn: {
+    url: 'BadukLearn',
+    title: 'Learn',
+    ko: '배우기',
+    en: 'Learn',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '바둑 배우기',
+  },
+  BadukLifeAndDeath: {
+    url: 'BadukLifeAndDeath',
+    title: 'Life & Death',
+    ko: '사활',
+    en: 'LifeAndDeath',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '바둑사활',
+  },
+  BadukMatch: {
+    url: 'BadukMatch',
+    title: 'Match',
+    ko: '대국',
+    en: 'Baduk Match',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '벗과의 대국',
+  },
+
+  // 가판
   Guide: {
     url: 'Guide',
     title: 'Guide',

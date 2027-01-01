@@ -9,6 +9,6 @@ import BadukBoard from '@pages/baduk/baduk-board/baduk-board';
   templateUrl: './baduk-dashboard.html',
 })
 export default class BadukDashboard {
-  title = Paths.Baduk.ko;
+  title = Paths.Baduk.title;
   color = Paths.Baduk.color;
 }
