@@ -1,15 +1,15 @@
 <body-layout class="flex flex-col">
   <title-layout [title]="title" [color]="color" />
 
-  <section content class="flex items-start justify-center">
-    <div class="flex w-full flex-1">
+  <section content class="w-full">
+
+    <div class="baduk-layout">
 
       <!-- 왼쪽 : 대국자 정보 표시 예정 -->
-      <div class="flex flex-col max-xl:hidden w-48 min-w-37 justify-start ml-auto">
-        <!-- Left TODO : User Info -->
-      </div>
+      <aside class="max-xl:hidden"><!-- 대국자 정보 --></aside>
       <!-- 왼쪽 끝 -->
 
+      <!-- 바둑판-->
       <div class="baduk">
         <div class="flex flex-col gap-2 border-4 border-slate-400/25 rounded-2xl p-4 mb-2">
           <!-- 계가할때 -->
@@ -39,40 +39,22 @@
           } @else {
 
           <!-- (흑 차례 ) -->
-          @if (game().turn === 'black') {
-          <div class="flex justify-evenly font-pyeojin text-slate-600 text-xs rounded-full">
-            <p>● 흑 차례 · {{ game().moves.length }}수</p>
+          <div class="flex justify-between items-center gap-2 font-pyeojin text-slate-600 text-xs">
+            <!-- 흑 차례면 '● 흑', 아니면 '○ 백' -->
+            <p>{{ game().turn === 'black' ? '● 흑' : '○ 백' }} 차례 · {{ game().moves.length }}수</p>
 
-            <!-- 형세판단 -->
-            <div class="flex items-center justify-center flex-1 text-red-600">
-              @if (!scoring() && analysisText()) {
-              <p role="status">{{ analysisText() }}</p>
+            <!-- 형세 판단과 안내문 -->
+            <div class="flex-1 text-center text-red-600" role="status">
+              @if (analysisText()) {
+              <p>{{ analysisText() }}</p>
               }
-              <p role="status">{{ message() }}</p>
+              <p>{{ message() }}</p>
             </div>
-            <!-- 형세판단 끝 -->
 
             <p>따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</p>
-
           </div>
-          <!-- ( 백 차례 ) -->
-          }@else {
-          <div class="flex justify-evenly font-pyeojin text-black text-xs rounded-full">
-            <p> 백 차례 · {{ game().moves.length }}수 </p>
 
-            <!-- 형세판단 -->
-            <div class="flex items-center justify-center flex-1">
-              @if (!scoring() && analysisText()) {
-              <p role="status">{{ analysisText() }}</p>
-              }
-              <p role="status">{{ message() }}</p>
-            </div>
-            <!-- 형세판단 끝 -->
 
-            <p class="text-avocado-600">따낸 돌 · 흑 {{ game().captures.black }} · 백 {{ game().captures.white }}</p>
-
-          </div>
-          }
           }
 
         </div>
@@ -150,30 +132,23 @@
 
       </div>
 
-      <!-- 오른쪽  -->
-      <div class="flex flex-col max-xl:hidden w-48 min-w-36 justify-start mr-auto ">
-        <div class="h-20 w-full"></div>
-        <div class="flex flex-col w-full justify-around items-start gap-1">
-          <!-- 상대 및 바둑판 선택 -->
-          <mat-form-field class="w-full">
-            <mat-label>바둑판</mat-label>
-            <mat-select
-                        [value]="board()"
-                        (selectionChange)="chooseBoard($event.value)">
 
+      <!--  -->
+      <div class="baduk-panel">
+        <div class="baduk-fields">
+          <mat-form-field>
+            <mat-label>바둑판</mat-label>
+            <mat-select [value]="board()" (selectionChange)="chooseBoard($event.value)">
               @for (option of boards; track option.value) {
               <mat-option [value]="option.value">{{ option.label }}</mat-option>
               }
-
             </mat-select>
           </mat-form-field>
-          <mat-form-field class="w-full">
+
+          <mat-form-field>
             <mat-label>상대</mat-label>
-            <mat-select [value]="level() ?? ''"
-                        (selectionChange)="chooseLevel($event.value ?? '')">
-
+            <mat-select [value]="level() ?? ''" (selectionChange)="chooseLevel($event.value ?? '')">
               <mat-option value="">혼자 두기</mat-option>
-
               @for (option of levels; track option.value) {
               <mat-option [value]="option.value">{{ option.label }}</mat-option>
               }
@@ -181,161 +156,41 @@
           </mat-form-field>
 
           @if (level()) {
-          <mat-form-field class="w-full">
+          <mat-form-field>
             <mat-label>나의 돌 선택</mat-label>
-            <mat-select
-                        [value]="myStone()"
-                        (selectionChange)="chooseStone($event.value)">
+            <mat-select [value]="myStone()" (selectionChange)="chooseStone($event.value)">
               <mat-option value="black">흑</mat-option>
               <mat-option value="white">백</mat-option>
             </mat-select>
           </mat-form-field>
           }
         </div>
-        <!-- 상대 및 바둑판 선택 -->
 
-        <div class="flex-1 w-full bg-amber-50/50 rounded-full"></div>
+        <div class="baduk-actions">
+          <button [matButton]="buttonStyle()" (click)="passTurn()" [disabled]="aiTurn()">한 수 쉼</button>
 
-        <!-- 버튼모음 -->
-        <div class="flex flex-col w-full justify-start items-start gap-1 my-4">
+          @if (aiTurn() && !thinking() && !finished() && !scoring()) {
+          <button [matButton]="buttonStyle()" (click)="playAi()">상대 차례 진행</button>
+          }
 
-          <button [matButton]="buttonStyle()"
-                  (click)="passTurn()"
-                  class="w-full"
-                  [disabled]="aiTurn()">한 수 쉼</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="undo()"
-                  class="w-full"
-                  [disabled]="game().moves.length ===0 || thinking()">무르기</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="startScoring()"
-                  class="w-full"
+          <button [matButton]="buttonStyle()" (click)="undo()"
+                  [disabled]="game().moves.length === 0 || thinking()">무르기</button>
+          <button [matButton]="buttonStyle()" (click)="startScoring()"
                   [disabled]="game().moves.length === 0">계가</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="toggleAnalysis()"
-                  class="w-full"
+          <button [matButton]="buttonStyle()" (click)="toggleAnalysis()"
                   [disabled]="analyzing()" [attr.aria-pressed]="!!analysis()">
             {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
           </button>
-          <button [matButton]="buttonStyle()"
-                  (click)="save()"
-                  class="w-full"
+          <button [matButton]="buttonStyle()" (click)="save()"
                   [disabled]="game().moves.length === 0">기보 저장</button>
-
-          <button [matButton]="buttonStyle()"
-                  class="w-full"
-                  (click)="file.click()">기보 불러오기</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="reset()"
-                  class="w-full"
-                  [disabled]="aiTurn()">새 판</button>
+          <button [matButton]="buttonStyle()" (click)="file.click()">기보 불러오기</button>
+          <button [matButton]="buttonStyle()" (click)="reset()" [disabled]="aiTurn()">새 판</button>
 
           <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
         </div>
-        <!-- 버튼모음 끝 -->
-
       </div>
-      <!-- 오른쪽 끝 -->
 
     </div>
   </section>
-
-  <footer footer class="border-4 border-slate-400/25 rounded-tr-4xl h-64 rounded-bl-4xl xl:hidden mb-48">
-    <!-- 하단  -->
-    <div class="flex justify-evenly items-center w-full min-w-36">
-
-      <div class="flex flex-wrap justify-center w-1/3 items-center gap-1 p-4">
-        <!-- 상대 및 바둑판 선택 -->
-        <mat-form-field class="min-w-36">
-          <mat-label>바둑판</mat-label>
-          <mat-select
-                      [value]="board()"
-                      (selectionChange)="chooseBoard($event.value)">
-
-            @for (option of boards; track option.value) {
-            <mat-option [value]="option.value">{{ option.label }}</mat-option>
-            }
-
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field class="min-w-36">
-          <mat-label>상대</mat-label>
-          <mat-select [value]="level() ?? ''"
-                      (selectionChange)="chooseLevel($event.value ?? '')">
-
-            <mat-option value="">혼자 두기</mat-option>
-
-            @for (option of levels; track option.value) {
-            <mat-option [value]="option.value">{{ option.label }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-
-        @if (level()) {
-        <mat-form-field class="min-w-36">
-          <mat-label>나의 돌 선택</mat-label>
-          <mat-select
-                      [value]="myStone()"
-                      (selectionChange)="chooseStone($event.value)">
-            <mat-option value="black">흑</mat-option>
-            <mat-option value="white">백</mat-option>
-          </mat-select>
-        </mat-form-field>
-        }
-      </div>
-
-      <!-- 상대 및 바둑판 선택 -->
-      <div class="flex flex-col justify-between gap-2 h-52 w-full flex-1s">
-        <!-- 버튼모음 -->
-        <div class="flex justify-evenly flex-wrap w-full h-1/2 gap-1">
-
-          <button [matButton]="buttonStyle()"
-                  (click)="passTurn()"
-                  [disabled]="aiTurn()">한 수 쉼</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="undo()"
-                  [disabled]="game().moves.length ===0 || thinking()">무르기</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="startScoring()"
-                  [disabled]="game().moves.length === 0">계가</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="toggleAnalysis()"
-                  [disabled]="analyzing()" [attr.aria-pressed]="!!analysis()">
-            {{ analyzing() ? '판단 중…' : analysis() ? '형세 지우기' : '형세 판단' }}
-          </button>
-          <button [matButton]="buttonStyle()"
-                  (click)="save()"
-                  [disabled]="game().moves.length === 0">기보 저장</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="file.click()">기보 불러오기</button>
-
-          <button [matButton]="buttonStyle()"
-                  (click)="reset()"
-                  [disabled]="aiTurn()">새 판</button>
-
-          <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
-        </div>
-
-        <!-- 버튼모음 끝 -->
-        <div class="w-auto h-full">
-
-
-        </div>
-
-
-      </div>
-
-
-    </div>
-    <!-- 하단 끝 -->
-  </footer>
 
 </body-layout>
