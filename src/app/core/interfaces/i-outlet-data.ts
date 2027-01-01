@@ -2,10 +2,9 @@ import { LayoutType } from "@core/types/layout.type";
 import { ThemeType } from "@core/types/theme.type";
 
 export interface IOutletData {
-  layout: LayoutType;
+  layout?: LayoutType;
   title?: string;
   ko?: string;
-  hj?: string;
   en?: string;
   theme?: ThemeType;
   textColor?: string;

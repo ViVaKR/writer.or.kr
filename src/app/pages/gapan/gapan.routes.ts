@@ -52,8 +52,10 @@ export default buildStandardRoutes(
     menu: 'custom', // 기본 제공 카테고리 숨김, (auto, both)
     layout: 'default',
     defaultPath: Paths.Yeomin.url,
-    pages: ['dashboard'],
-    showFooter: false,
+    pages: [
+      'Dashboard'
+    ],
+    showFooter: true,
   },
 );
 

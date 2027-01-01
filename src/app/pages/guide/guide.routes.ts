@@ -5,9 +5,11 @@ export default buildStandardRoutes(
   [Paths.Guide.url],
   getTitle,
   undefined,
-  undefined, {
-  pages: [
-    'dashboard',
-    'list'
-  ],
-});
+  undefined,
+  {
+    defaultPath: 'Dashboard',
+    pages: [
+      'Dashboard',
+      'List'
+    ],
+  });

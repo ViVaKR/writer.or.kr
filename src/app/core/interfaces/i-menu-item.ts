@@ -5,7 +5,6 @@ export interface IMenuItem {
   id?: number | string;
   title: string;
   ko?: string;
-  hj?: string;
   en?: string;
   url?: string;
   icon?: string;

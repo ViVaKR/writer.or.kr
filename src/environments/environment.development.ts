@@ -7,7 +7,7 @@ export const environment: AppEnvironment = {
     name: 'writer-web-dev',
     origin: 'http://localhost:4201',
     storageLeftKey: 'ui_show_left',
-    defaultSidebarSize: 275,
+    defaultSidebarSize: 300,
     breakpoints: {
       mobile: '(max-width: 767px)',
       tablet: '(min-width: 768px) and (max-width: 1279px)',

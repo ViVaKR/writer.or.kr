@@ -13,27 +13,26 @@ export default buildStandardRoutes(
       title: '바둑',
       icon: Icons.EditNote,
       children: () => [
-        { id: 0, ...Paths.Baduk },
-        { id: 1, ...Paths.BadukRecords },
-        { id: 2, ...Paths.BadukLearn },
-        { id: 3, ...Paths.BadukLifeAndDeath },
-        { id: 4, ...Paths.BadukMatch },
+        { id: 0, ...Paths.BadukDashboard }, // 인공지능 바둑
+        { id: 1, ...Paths.BadukRecords }, // 나의 기보
+        { id: 2, ...Paths.BadukLearn }, // 바둑 배우기
+        { id: 3, ...Paths.BadukLifeAndDeath }, // 바둑 사활
+        { id: 4, ...Paths.BadukMatch }, // 벗과의 대국
       ]
     }
   ],
   [
     {
-      path: Paths.Baduk.url,
-      title: Paths.Baduk.title,
+      path: Paths.BadukDashboard.url,
+      title: Paths.BadukDashboard.title,
       loadComponent: () => import('@pages/baduk/baduk-dashboard/baduk-dashboard'),
       data: {
-        ...page('바둑'),
+        ...page('인공지능 바둑'),
         outletData: {
           layout: 'default',
-          title: Paths.Baduk.url,
-          textColor: Paths.Baduk.color,
+          title: Paths.BadukDashboard.title,
+          textColor: Paths.BadukDashboard.color,
           showLeft: true,
-          animation: 'slide',
           showHeader: true,
           showFooter: true
         } satisfies IOutletData,
@@ -111,12 +110,11 @@ export default buildStandardRoutes(
   {
     menu: 'custom',
     layout: 'default',
-
-    defaultPath: 'dashboard',
-    animation: 'default',
+    defaultPath: 'Dashboard',
     showHeader: true,
     showBar: true,
-    showFooter: false,
-    pages: ['dashboard'],
-  }
+    showFooter: true,
+    pages: ['Dashboard'],
+  },
+
 );

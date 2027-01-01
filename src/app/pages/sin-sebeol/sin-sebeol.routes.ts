@@ -4,5 +4,5 @@ import { buildStandardRoutes } from '@pages/route.factor';
 export default buildStandardRoutes([Paths.SinSebeol.url], getTitle,
   undefined,
   undefined, {
-  pages: ['dashboard'],
+  pages: ['Dashboard'],
 });

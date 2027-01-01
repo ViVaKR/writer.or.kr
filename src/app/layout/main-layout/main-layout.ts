@@ -124,7 +124,12 @@ export default class MainLayout implements OnInit {
   private readonly routeGroups = toSignal(
     this.route.data.pipe(
       map((data: IRouteData) => {
-        const { menu = 'both', menuGroupKeys: keys = [], extraGroups, roleOverrides = {}, disabledOverrides = {} } = data;
+        const {
+          menu = 'both',
+          menuGroupKeys: keys = [],
+          extraGroups,
+          roleOverrides = {},
+          disabledOverrides = {} } = data;
 
         // 1. 기본 그룹과 직접 만든 그룹 (menu 옵션으로 고른다)
         const autoGroups: IMenuItem[] =
@@ -144,8 +149,9 @@ export default class MainLayout implements OnInit {
             children: () => {
               const children = originalChildrenFn();
               return children.map((menu) => {
+
                 // menu.en 이나 menu.key 등을 이용해 오버라이드 값이 true인지 확인
-                const isOverridden = !!disabledOverrides[(menu.en?.toLowerCase() || '') as RouteKey];
+                const isOverridden = !!disabledOverrides[(menu.en || '') as RouteKey];
                 return {
                   ...menu,
                   // 기존에 이미 disabled이거나, 오버라이드 상 true이면 비활성화
@@ -162,7 +168,9 @@ export default class MainLayout implements OnInit {
 
   /** 1-1. 왼쪽 메뉴 구성  */
   readonly resolvedGroups = computed<IMenuItem[]>(() => {
+
     const groups = this.routeGroups(); // ? 그룹만
+
     // 2. 라우트 그룹이 존재한다면 필터링 후 즉시 반환
     const filtered = groups && groups.length > 0 ? groups : [];
     if (filtered.length > 0) return filtered;

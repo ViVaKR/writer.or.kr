@@ -30,4 +30,8 @@ export const subRoutes: Routes = [
         path: Paths.SinSebeol.url,
         loadChildren: () => import('@pages/sin-sebeol/sin-sebeol.routes')
     },
+    {
+        path: Paths.Account.url,
+        loadChildren: () => import('@pages/account/account.routes')
+    },
 ] as Routes;

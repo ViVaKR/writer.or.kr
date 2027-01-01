@@ -1,1 +1,1 @@
-export type RouteKey = 'dashboard' | 'list' | 'create' | 'update' | 'read';
+export type RouteKey = 'Dashboard' | 'List' | 'Create' | 'Update' | 'Read';

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
-import { IBottomSheet } from '@core/interfaces/i-buttom-sheet';
+import { IBottomSheet } from '@core/interfaces/ui/i-buttom-sheet';
 import { MATERIAL_COMMON } from '@modules/angular-material-modules';
 
 @Component({

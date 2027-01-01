@@ -4,15 +4,22 @@
 
   <p class="text-lg font-pyeojin text-slate-600
   flex items-center justify-center gap-2 tracking-tight">
-
     <span>&#10056;</span>
+    @if (title() && !base.outletTitle()?.includes(title()!)) {
+    <span [class]="color()" class="font-extrabold">{{ title() }}</span>
+    <span>&#183;</span>
+    }
+    <span class="font-extrabold tracking-tight">{{ base.outletTitle() }}</span>
+    <span>&#10056;</span>
+    <!-- <span>&#10056;</span>
     <span [class]="color()"
           class="font-extrabold">
       {{ title() }}
     </span>
     <span>&#183;</span>
     <span class="font-extrabold tracking-tight"> {{ base.outletTitle() }} </span>
-    <span>&#10056;</span>
+    <span>&#10056;</span> -->
+
   </p>
 
 </div>

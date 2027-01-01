@@ -2,11 +2,21 @@ import { Service } from '@angular/core';
 import { IMenuItem } from '@core/interfaces/i-menu-item';
 import { NavKey } from '@core/types/nav-key.type';
 import { RoleOverrides } from '@core/types/role.type';
-import { getTitle, Paths } from '@data/menu-data';
+import { customTitle, getTitle, Paths } from '@data/menu-data';
 import { Icons } from '@shared/icon.constants';
 
 @Service()
 export class MenuCreateService {
+
+  createRootMenu(rootGroups: IMenuItem[]): IMenuItem[] {
+    return rootGroups.map((menu, index) => {
+      return {
+        ...menu,
+        id: index,
+        icon: menu.icon || Icons.NaturePeople
+      }
+    });
+  }
 
   createGroupsByKeys(
     keys: string[],
@@ -21,23 +31,6 @@ export class MenuCreateService {
         expanded: index === 0,
         children: () => this.getDefaultMenuItems(p, roleOverrides)
       } as IMenuItem));
-  }
-
-  createRootMenu(rootGroups: IMenuItem[]): IMenuItem[] {
-    return rootGroups.map((menu, index) => {
-      return {
-        ...menu,
-        id: index,
-        icon: menu.icon || Icons.NaturePeople
-      }
-    });
-  }
-
-  private buildBadge(items: IMenuItem) {
-    return {
-      show: () => !!items.badge?.show(),
-      text: () => items.badge?.text?.() ?? '',
-    };
   }
 
   getDefaultMenuItems(
@@ -57,7 +50,8 @@ export class MenuCreateService {
       const roles = roleOverrides[d.key];
       return {
         id: d.id,
-        title: d.title,
+        // title: d.title,
+        title: customTitle(items.url!, d.key) ?? d.title,
         en: d.key,
         url: `/${items.url}/${d.path}`,
         icon: Icons.NaturePeople,
@@ -71,4 +65,11 @@ export class MenuCreateService {
       };
     });
   }
+  private buildBadge(items: IMenuItem) {
+    return {
+      show: () => !!items.badge?.show(),
+      text: () => items.badge?.text?.() ?? '',
+    };
+  }
+
 }

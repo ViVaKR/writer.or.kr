@@ -1,7 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { inject, NgZone, Service } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { IBottomSheet } from '@core/interfaces/i-buttom-sheet';
+import { IBottomSheet } from '@core/interfaces/ui/i-buttom-sheet';
 import { BottomSheet } from '@layout/bottom-sheet/bottom-sheet';
 @Service()
 export class AlertService {

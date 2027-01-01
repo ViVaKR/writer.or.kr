@@ -7,7 +7,7 @@ import MainLayout from '@layout/main-layout/main-layout';
   selector: 'grove',
   styleUrl: './grove.scss',
   templateUrl: './grove.html',
+  hostDirectives: [BaseDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
-  hostDirectives: [BaseDirective]
 })
 export default class Grove { }

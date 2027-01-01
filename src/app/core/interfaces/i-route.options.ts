@@ -21,37 +21,37 @@ export interface IRouteOptions {
   showBar?: boolean; // 전체 기본값
 
   showBarOverrides?: { // 라우트별 개별 오버라이
-    dashboard?: boolean;
-    list?: boolean;
-    create?: boolean;
-    update?: boolean;
-    read?: boolean;
+    Dashboard?: boolean;
+    List?: boolean;
+    Create?: boolean;
+    Update?: boolean;
+    Read?: boolean;
   };
 
   // ── 역할 오버라이드 ──────────────────────
   roleOverrides?: {
-    dashboard?: RoleList;
-    list?: RoleList;
-    create?: RoleList;
-    update?: RoleList;
-    read?: RoleList;
+    Dashboard?: RoleList;
+    List?: RoleList;
+    Create?: RoleList;
+    Update?: RoleList;
+    Read?: RoleList;
   };
 
   disabledOverrides?: {
-    dashboard?: boolean;
-    list?: boolean;
-    create?: boolean;
-    update?: boolean;
-    read?: boolean;
+    Dashboard?: boolean;
+    List?: boolean;
+    Create?: boolean;
+    Update?: boolean;
+    Read?: boolean;
   };
 
   // 라우트별 개별 오버라이
   showFooterOverrides?: {
-    dashboard?: boolean;
-    list?: boolean;
-    create?: boolean;
-    update?: boolean;
-    read?: boolean;
+    Dashboard?: boolean;
+    List?: boolean;
+    Create?: boolean;
+    Update?: boolean;
+    Read?: boolean;
   };
 
   defaultPath?: RouteKey | (string & {});
