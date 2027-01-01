@@ -48,8 +48,6 @@ const SGF_MESSAGES: Record<SgfError, string> = {
   templateUrl: './baduk-board.html',
 })
 export default class BadukBoard {
-  title = Paths.Baduk.ko;
-  color = Paths.Baduk.color;
   readonly createService = inject(BadukCreateService);
   private readonly analysisService = inject(BadukAnalysisService);
 

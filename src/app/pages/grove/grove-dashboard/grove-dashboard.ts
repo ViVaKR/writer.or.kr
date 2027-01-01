@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Paths } from '@data/menu-data';
 import { BodyLayout } from '@layout/body-layout/body-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
 
@@ -13,6 +12,4 @@ import { TitleLayout } from '@layout/title-layout/title-layout';
   templateUrl: './grove-dashboard.html',
 })
 export default class GroveDashboard {
-  title = Paths.Grove.ko;
-  color = Paths.Grove.color;
 }

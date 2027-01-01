@@ -2,7 +2,7 @@ import { Service } from '@angular/core';
 import { IMenuItem } from '@core/interfaces/i-menu-item';
 import { NavKey } from '@core/types/nav-key.type';
 import { RoleOverrides } from '@core/types/role.type';
-import { customTitle, getTitle, Paths } from '@data/menu-data';
+import { pageTitle, Paths } from '@data/menu-data';
 import { Icons } from '@shared/icon.constants';
 
 @Service()
@@ -39,19 +39,18 @@ export class MenuCreateService {
   ) {
     const badge = this.buildBadge(items);
     const defs = [
-      { id: 0, title: getTitle(NavKey.Dashboard), path: NavKey.Dashboard, exact: false, key: NavKey.Dashboard },
-      { id: 1, title: getTitle(NavKey.List), path: NavKey.List, exact: true, key: NavKey.List },
-      { id: 2, title: getTitle(NavKey.Create), path: NavKey.Create, exact: true, key: NavKey.Create },
-      { id: 3, title: getTitle(NavKey.Update), path: NavKey.Update, exact: true, key: NavKey.Update },
-      { id: 4, title: getTitle(NavKey.Read), path: NavKey.Read, exact: true, key: NavKey.Read },
+      { id: 0, path: NavKey.Dashboard, exact: false, key: NavKey.Dashboard },
+      { id: 1, path: NavKey.List, exact: true, key: NavKey.List },
+      { id: 2, path: NavKey.Create, exact: true, key: NavKey.Create },
+      { id: 3, path: NavKey.Update, exact: true, key: NavKey.Update },
+      { id: 4, path: NavKey.Read, exact: true, key: NavKey.Read },
     ];
 
     return defs.map(d => {
       const roles = roleOverrides[d.key];
       return {
         id: d.id,
-        // title: d.title,
-        title: customTitle(items.url!, d.key) ?? d.title,
+        title: pageTitle(items.url!, d.key),
         en: d.key,
         url: `/${items.url}/${d.path}`,
         icon: Icons.NaturePeople,

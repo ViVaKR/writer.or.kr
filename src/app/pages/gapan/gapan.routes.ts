@@ -1,4 +1,5 @@
-import { page } from "@core/constants/route.constants";
+import { Roles } from "@core/constants/role.constants";
+import { page, pageRoute } from "@core/constants/route.constants";
 import { IRouteData } from "@core/interfaces/i-route-data";
 import { getTitle, Paths } from "@data/menu-data";
 import { buildStandardRoutes } from "@pages/route.factor";
@@ -14,8 +15,6 @@ export default buildStandardRoutes(
       icon: Icons.Prayer,
       children: () => [
         { id: 0, ...Paths.Yeomin },
-        // sample
-        // { id: 1, ...Paths.Gapan, url: 'dashboard', ko: '신세벌식', title: 'P2', en: 'P2', disabled: true },
         { id: 1, ...Paths.SinSebeol },
         { id: 2, ...Paths.Gugung },
         { id: 3, ...Paths.Dubeolsik }
@@ -23,38 +22,30 @@ export default buildStandardRoutes(
     },
   ],
   [
+    // 여민
     {
-      path: Paths.Yeomin.url,
-      title: Paths.Yeomin.ko,
-      loadComponent: () => import('@pages/yeomin/yeomin/yeomin'),
-      data: { ...page('여민'), keyLayout: 'yeomin' } satisfies IRouteData,
+      ...pageRoute(Paths.Yeomin, () => import('@pages/yeomin/yeomin/yeomin')),
+      data: {
+        ...page(Paths.Yeomin),
+        keyLayout: 'yeomin',
+        roles: Roles.Public
+      } satisfies IRouteData,
     },
+    // 신세벌
     {
-      path: Paths.SinSebeol.url,
-      title: Paths.SinSebeol.ko,
-      loadComponent: () => import('@pages/sin-sebeol/sin-sebeol/sin-sebeol'),
-      data: { ...page('P2'), keyLayout: 'p2' } satisfies IRouteData,
+      ...pageRoute(Paths.SinSebeol, () => import('@pages/sin-sebeol/sin-sebeol/sin-sebeol')),
+      data: { ...page(Paths.SinSebeol), keyLayout: 'p2' } satisfies IRouteData,
     },
-    {
-      path: Paths.Gugung.url,
-      title: Paths.Gugung.ko,
-      loadComponent: () => import('@pages/gugung/gugung/gugung'),
-      data: page('구궁'),
-    },
-    {
-      path: Paths.Dubeolsik.url,
-      title: Paths.Dubeolsik.ko,
-      loadComponent: () => import('@pages/dubeolsik/dubeolsik'),
-      data: page('두벌식'),
-    },
+    // 구궁 (천지인 개선판)
+    pageRoute(Paths.Gugung, () => import('@pages/gugung/gugung/gugung')),
+    // 두벌식
+    pageRoute(Paths.Dubeolsik, () => import('@pages/dubeolsik/dubeolsik')),
   ],
   {
     menu: 'custom', // 기본 제공 카테고리 숨김, (auto, both)
     layout: 'default',
     defaultPath: Paths.Yeomin.url,
-    pages: [
-      'Dashboard'
-    ],
+    pages: ['Dashboard'],
     showFooter: true,
   },
 );

@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
 import { injectBaseContext } from '@core/contexts/base-context';
-import { Icons } from '@shared/icon.constants';
 
 @Component({
   imports: [
@@ -12,8 +11,5 @@ import { Icons } from '@shared/icon.constants';
   templateUrl: './title-layout.html',
 })
 export class TitleLayout {
-  title = input<string | null>(null);
-  color = input<string | null>(null);
-  icon = input<string | null>(Icons.AutoStories);
   protected base = injectBaseContext();
 }

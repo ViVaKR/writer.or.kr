@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Paths } from '@data/menu-data';
 import { BodyLayout } from '@layout/body-layout/body-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
 
@@ -13,6 +12,4 @@ import { TitleLayout } from '@layout/title-layout/title-layout';
   templateUrl: './account-dashboard.html',
 })
 export default class AccountDashboard {
-  title = Paths.Account.ko;
-  color = Paths.Account.color;
 }

@@ -9,7 +9,7 @@ import { IRouteOptions } from "@core/interfaces/i-route.options";
 import { NavKey, NavKeyType } from "@core/types/nav-key.type";
 import { RoleList } from "@core/types/role.type";
 import { RouteKey } from "@core/types/route-key.type";
-import { customTitle } from "@data/menu-data";
+import { itemOf, pageTitle } from "@data/menu-data";
 import { Icons } from "@shared/icon.constants";
 
 export const buildStandardRoutes = (
@@ -60,6 +60,7 @@ export const buildStandardRoutes = (
     theme,
     animation,
     title,
+    textColor: itemOf(names[0])?.color,
     icon,
     showLeft,
     showHeader,
@@ -67,7 +68,7 @@ export const buildStandardRoutes = (
   });
 
   const data = (routeName: RouteKey): IRouteData => {
-    const title = customTitle(names[0], routeName) ?? getTitle(routeName);
+    const title = pageTitle(names[0], routeName);
     return {
       ...sharedData,
       showBar: resolveShowBar(routeName),
@@ -78,16 +79,6 @@ export const buildStandardRoutes = (
       outletData: makeOutletData(title, routeName),
     };
   };
-
-  // const data = (routeName: RouteKey): IRouteData => ({
-  //   ...sharedData,
-  //   showBar: resolveShowBar(routeName),
-  //   breadcrumb: getTitle(routeName),
-  //   breadcrumIcon: Icons.AutoStories,
-  //   reuse: false,
-  //   roles: [...resolveRoles(routeName)],
-  //   outletData: makeOutletData(getTitle(routeName), routeName),
-  // });
 
   // 화면별 주소. read 는 id 없이도 연다
   const paths: Record<RouteKey, string[]> = {

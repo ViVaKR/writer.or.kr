@@ -12,8 +12,16 @@ export const titles: ReadonlyMap<string, string> = new Map([
   [NavKey.Read, `읽기`],
 ]);
 
-export const customTitle = (group: string, key: NavKeyType): string | undefined =>
-  (Paths as Record<string, IMenuItem>)[`${group}${key}`]?.ko;
+export const itemOf = (name: string): IMenuItem | undefined =>
+  (Paths as Record<string, IMenuItem>)[name];
+
+/** 화면 제목은 하나. Paths 에 `그룹+화면` 항목이 있으면 그 이름을 쓴다 */
+export const pageTitle = (group: string, key: NavKeyType): string => {
+  const custom = itemOf(`${group}${key}`)?.ko;
+  if (custom) return custom;
+  const name = itemOf(group)?.ko ?? group;
+  return key === NavKey.Dashboard ? name : `${name} ${getTitle(key)}`;
+};
 
 
 export const Paths = {
@@ -259,6 +267,16 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '도반 보안관리',
   },
+  AccountPassword: {
+    url: 'AccountPassword',
+    title: 'Password',
+    ko: '비밀번호 변경',
+    en: 'Security',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '도반 비밀번호 변경',
+  },
   AccountChangePassword: {
     url: 'AccountChangePassword',
     title: 'Change Password',
@@ -278,6 +296,37 @@ export const Paths = {
     icon: Icons.NaturePeople,
     color: 'text-lime-600',
     tooltip: '도반의 이메일 인가'
+  },
+  AccountRoles: {
+    url: 'AccountRoles',
+    title: 'Account Roles',
+    ko: '방편(方便) 목록',
+    en: 'Account Roles',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '계정 권한 목록 (관리자 전용)'
+
+  },
+  AccountRoleCreate: {
+    url: 'AccountRoleCreate',
+    title: 'Account Role Create',
+    ko: '방편(方便) 관리',
+    en: 'Account Role Create',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '계정 권한 만들기 (관리자 전용)'
+  },
+  AccountNirvana: {
+    url: 'AccountNirvana',
+    title: 'Account Nirvana',
+    ko: '열반',
+    en: 'Account Nirvana',
+    navKey: '' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: '회원가입 탈퇴를 통한 열반 해탈의 장'
   }
 
   //#endregion
