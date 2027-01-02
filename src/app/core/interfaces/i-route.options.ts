@@ -3,6 +3,7 @@ import { RoleList } from "@core/types/role.type";
 import { MenuMode } from "@core/types/menu-mode.type";
 import { RouteKey } from "@core/types/route-key.type";
 import { ThemeType } from "@core/types/theme.type";
+import { IOutletData } from "@core/interfaces/i-outlet-data";
 
 export interface IRouteOptions {
   layout?: LayoutType;
@@ -53,6 +54,8 @@ export interface IRouteOptions {
     Update?: boolean;
     Read?: boolean;
   };
+  // ── 라우트별 OutletData 오버라이드 ────────
+  outletOverrides?: Partial<Record<RouteKey, Partial<IOutletData>>>;
 
   defaultPath?: RouteKey | (string & {});
 

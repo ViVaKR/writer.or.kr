@@ -67,23 +67,12 @@ CSS 변수     Tailwind 클래스
 --line      border-line
 --muted     text-muted
 ==========================
-
 - 원본변수(--page) 가 :root 나 스코프에 정의돼 있어야 함
-
-
 */
 
 /*
-  @theme = 변수로 연결해서 갈아 끼우기,
+  @theme = 변수로 연결해서 갈아 끼우기
   @theme inline = 값(또는 참조식)을 클래스에 직접 박아 넣기
-*/
-
-/*
-  텍스트: text-ink, text-muted, text-page
-  배경: bg-page, bg-panel, bg-muted
-  테두리/구분선: border-line, divide-line, outline-line
-  투명도 수정자: bg-panel/80, text-ink/70, boreder-line/40
-
 */
 @theme inline {
   --color-page: var(--page);
@@ -130,7 +119,7 @@ CSS 변수     Tailwind 클래스
     @apply absolute inset-0 w-full h-screen overflow-y-scroll md:bg-linear-to-b md:from-sky-950/80 md:via-teal-700/50 md:via-50% to-transparent;
   }
 
-  /* 왼쪽메뉴 배경  */
+  /* 왼쪽메뉴 배경 */
   .bg-sidebar {
     @apply overflow-y-auto flex flex-col text-ink;
     --mat-expansion-header-text-color: var(--ink);
@@ -154,7 +143,7 @@ CSS 변수     Tailwind 클래스
   } /* 48px — 목록용 */
   .avatar-lg {
     @apply w-15 h-15;
-  } /* 60px — 폼용 ✅ */
+  } /* 60px — 폼용 */
   .avatar-xl {
     @apply w-24 h-24;
   } /* 96px — 프로필 페이지용 */
@@ -167,6 +156,7 @@ CSS 변수     Tailwind 클래스
   background-repeat: no-repeat;
   background-position: center;
 }
+
 /* 라우트별 배경색 */
 main:has(.route-text),
 main:has(.route-taja),
@@ -201,6 +191,7 @@ mat-hint {
   @apply text-2xl tracking-widest font-pyeojin
   font-semibold hover:text-white text-sky-200/90 whitespace-nowrap;
 }
+
 .menu-bar-menus-btn {
   @apply text-sm rounded-tr-md font-pyeojin text-slate-50 hover:bg-amber-400 px-6;
 }
@@ -221,7 +212,7 @@ mat-hint {
 }
 
 .breadcrumb-nav {
-  @apply flex items-center  my-auto
+  @apply flex items-center my-auto
          p-1 gap-1 w-auto h-auto text-xs
          text-slate-400/85 flex-wrap antialiased;
 }
@@ -244,49 +235,107 @@ mat-hint {
 }
 
 .dot {
-  color: #222222; /* 진한 색상 */
-  font-weight: bold; /* 더 진하게 */
-  font-size: 1.2rem; /* 살짝 크게 (기본보다 20% 업) */
-  margin: 0 8px; /* 좌우 간격 확보 */
-  vertical-align: middle; /* 중앙 정렬 유지 */
+  color: #222222;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 0 8px;
+  vertical-align: middle;
 }
 
-/* 페이지 전환 효과 */
-::view-transition-old(main-footer),
-::view-transition-new(main-footer),
+/* ==========================================================================
+   View Transitions (outletData.animation -> data-route-anim)
+   ========================================================================== */
+
+/* 헤더·푸터는 전환 스냅샷 고정 (다크/라이트/세피아 잔상 방지) */
 ::view-transition-old(main-header),
-::view-transition-new(main-header) {
+::view-transition-new(main-header),
+::view-transition-old(main-footer),
+::view-transition-new(main-footer) {
   animation: none;
-  mix-blend-mode: normal; /* 가끔 색상 섞임 방지 */
+  mix-blend-mode: normal;
 }
 
-::view-transition-old(root) {
-  animation: fade-out 0.4s ease-in-out forwards;
+/* 루트 전체는 밀지 않고 테마 스냅샷만 안정화 */
+::view-transition-group(root) {
+  animation: none;
 }
 
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: slide-down 0.4s ease-out forwards;
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-@keyframes entering-fade {
+/* 기본 / 페이드 */
+:root:not([data-route-anim]),
+:root[data-route-anim='default'],
+:root[data-route-anim='fade'] {
+  &::view-transition-old(main-stage) {
+    animation: fade-out 0.22s var(--ease-fluid) both;
+  }
+  &::view-transition-new(main-stage) {
+    animation: fade-in 0.26s var(--ease-fluid) both;
+  }
+}
+
+/* 슬라이드 (BadukRecords 등 animation: 'slide') */
+:root[data-route-anim='slide'] {
+  &::view-transition-old(main-stage) {
+    animation: stage-slide-out 0.28s var(--ease-snappy) both;
+  }
+  &::view-transition-new(main-stage) {
+    animation: stage-slide-in 0.32s var(--ease-snappy) both;
+  }
+}
+
+/* 줌 */
+:root[data-route-anim='zoom'] {
+  &::view-transition-old(main-stage) {
+    animation: fade-out 0.18s ease-out both;
+  }
+  &::view-transition-new(main-stage) {
+    animation: stage-zoom-in 0.28s var(--ease-snappy) both;
+  }
+}
+
+/* 무애니메이션 */
+:root[data-route-anim='none'] {
+  &::view-transition-old(main-stage),
+  &::view-transition-new(main-stage) {
+    animation: none;
+  }
+}
+
+@keyframes stage-slide-in {
   from {
-    opacity: 0;
-    transform: translateY(30px);
+    opacity: 0.2;
+    transform: translate3d(120px, 0, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes slide-down {
+@keyframes stage-slide-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+}
+
+@keyframes stage-zoom-in {
   from {
     opacity: 0;
-    /* transform: translateY(-5px); */
+    transform: scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0); /* 제자리로 도착 */
+    transform: scale(1);
   }
 }
 
@@ -305,5 +354,13 @@ mat-hint {
   }
   to {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

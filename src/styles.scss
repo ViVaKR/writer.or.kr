@@ -52,6 +52,11 @@ body {
   margin: 0;
 }
 
+main {
+  view-transition-name: main-stage;
+  contain: layout;
+}
+
 menu-bar {
   view-transition-name: main-header;
   z-index: 999;
@@ -60,6 +65,7 @@ menu-bar {
 
 footer-bar {
   view-transition-name: main-footer;
+  contain: layout;
 }
 
 .alert-bottom-sheet {

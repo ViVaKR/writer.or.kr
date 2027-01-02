@@ -48,19 +48,18 @@ export class App implements OnInit {
       map(() => {
         let route = this.route.snapshot;
         while (route.firstChild) route = route.firstChild;
-
         return route.data;
       }),
     ).subscribe((data) => {
 
       const outlet = (data['outletData'] as IOutletData) ?? DEFAULT_OUTLET_DATA;
+      const anim = outlet.animation ?? 'default';
 
       this.outletData.set(outlet);
+      document.documentElement.dataset['routeAnim'] = anim;
 
       this.uiuxService.setShowbar(data['showBar'] ?? false);
-
       this.uiuxService.setRouteLeft(outlet.showLeft ?? true); // 의도 저장
-
       this.uiuxService.setFooter(outlet.showFooter ?? true);
 
     });
