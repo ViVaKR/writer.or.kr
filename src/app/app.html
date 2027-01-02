@@ -1,5 +1,6 @@
 <!-- app.html -->
-<div class="flex w-full flex-col">
+<div class="flex w-full flex-col"
+     [attr.data-layout]="outletData().layout ?? 'default'">
 
   <header [hidden]="outletData().showHeader === false"
           class="w-full shrink-0 min-h-0 bg-slate-400 flex items-center">

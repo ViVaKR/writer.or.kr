@@ -4,7 +4,12 @@ import { getTitle, Paths } from "@data/menu-data";
 import { buildStandardRoutes } from "@pages/route.factor";
 
 const slide: Partial<IOutletData> = {
-  animation: 'slide', showLeft: true, showHeader: true, showFooter: true,
+  animation: 'slide',
+  showLeft: true,
+  showHeader: true,
+  showFooter: true,
+  // textColor: "text-amber-600",
+  // "title": "제목변경"
 };
 
 export default buildStandardRoutes(
@@ -25,9 +30,16 @@ export default buildStandardRoutes(
   ],
   [
     pageRoute(Paths.BadukDashboard, () => import('@pages/baduk/baduk-dashboard/baduk-dashboard')),
-    pageRoute(Paths.BadukRecords, () => import('@pages/baduk/baduk-records/baduk-records'), slide),
+
+    pageRoute(Paths.BadukRecords,
+      () => import('@pages/baduk/baduk-records/baduk-records'),
+      slide),
+
     pageRoute(Paths.BadukLearn, () => import('@pages/baduk/baduk-learn/baduk-learn')),
-    pageRoute(Paths.BadukLifeAndDeath, () => import('@pages/baduk/baduk-life-and-death/baduk-life-and-death')),
+
+    pageRoute(Paths.BadukLifeAndDeath,
+      () => import('@pages/baduk/baduk-life-and-death/baduk-life-and-death')),
+
     pageRoute(Paths.BadukMatch, () => import('@pages/baduk/baduk-match/baduk-match')),
   ],
   {

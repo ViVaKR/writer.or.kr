@@ -1,4 +1,5 @@
 <body-layout class="flex flex-col">
+
   <title-layout />
 
   <section content class="w-full">
@@ -128,12 +129,11 @@
           }
           }
         </svg>
+
         <!-- 바둑판 끝 -->
 
       </div>
 
-
-      <!--  -->
       <div class="baduk-panel">
         <div class="baduk-fields">
           <mat-form-field>
@@ -167,6 +167,7 @@
         </div>
 
         <div class="baduk-actions">
+
           <button [matButton]="buttonStyle()" (click)="passTurn()" [disabled]="aiTurn()">한 수 쉼</button>
 
           @if (aiTurn() && !thinking() && !finished() && !scoring()) {
@@ -187,7 +188,9 @@
           <button [matButton]="buttonStyle()" (click)="reset()" [disabled]="aiTurn()">새 판</button>
 
           <input #file type="file" accept=".sgf" hidden (change)="load(file)" />
+
         </div>
+
       </div>
 
     </div>

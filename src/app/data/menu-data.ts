@@ -37,19 +37,7 @@ export const Paths = {
     tooltip: '',
   },
 
-  // 가판 신세벌식 P@
-  Taja: {
-    url: 'Taja',
-    title: 'Taja',
-    ko: '가판',
-    en: 'Gapan',
-    navKey: 'Dashboard' as NavKeyType,
-    icon: Icons.NaturePeople,
-    color: 'text-fuchsia-600',
-    tooltip: '가판(신 세벌식) 타자 연습장',
-  },
-
-  // 글
+  //#region 글판
   Grove: {
     url: 'Grove',
     title: 'Grove',
@@ -60,8 +48,20 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '붓 끝에서 자라는 숲',
   },
+  //#endregion
 
-  // 가판
+  Guide: {
+    url: 'Guide',
+    title: 'Guide',
+    ko: '안내',
+    en: 'Guide',
+    navKey: 'Dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: 'Guide',
+  },
+
+  //#region 가판
   Gapan: {
     url: 'Gapan',
     title: 'Gapan',
@@ -83,6 +83,17 @@ export const Paths = {
     icon: Icons.NaturePeople,
     color: 'text-amber-600',
     tooltip: '가판 여민',
+  },
+
+  SinSebeol: {
+    url: 'SinSebeol',
+    title: '신 세벌식',
+    ko: '신세벌식',
+    en: 'SinSebeol',
+    navKey: 'Dashboard' as NavKeyType,
+    icon: Icons.NaturePeople,
+    color: 'text-lime-600',
+    tooltip: 'SinSebeol',
   },
 
   // 가판 구궁 (천지인 키보드 시험판)
@@ -108,8 +119,9 @@ export const Paths = {
     color: 'text-sky-600',
     tooltip: '두벌식 자판 배열',
   },
+  //#endregion
 
-  // 바둑
+  //#region 바둑
   Baduk: {
     url: 'Baduk',
     title: 'Baduk',
@@ -125,10 +137,10 @@ export const Paths = {
     url: 'Dashboard',
     title: 'Dashboard',
     ko: '인공지능 바둑',
-    en: 'Dashboard',
+    en: 'KataGo',
     navKey: 'Dashboard' as NavKeyType,
     icon: Icons.NaturePeople,
-    color: 'text-red-600',
+    color: 'text-sky-600',
     tooltip: '인공지능과의 바둑두기 및 혼자 두기'
   },
 
@@ -173,28 +185,9 @@ export const Paths = {
     color: 'text-lime-600',
     tooltip: '벗과의 대국',
   },
+  //#endregion
 
-  // 가판
-  Guide: {
-    url: 'Guide',
-    title: 'Guide',
-    ko: '안내',
-    en: 'Guide',
-    navKey: 'Dashboard' as NavKeyType,
-    icon: Icons.NaturePeople,
-    color: 'text-lime-600',
-    tooltip: 'Guide',
-  },
-  SinSebeol: {
-    url: 'SinSebeol',
-    title: '신 세벌식',
-    ko: '신세벌식',
-    en: 'SinSebeol',
-    navKey: 'Dashboard' as NavKeyType,
-    icon: Icons.NaturePeople,
-    color: 'text-lime-600',
-    tooltip: 'SinSebeol',
-  },
+
 
   //#region  ACCOUNT
   Account: {
@@ -330,4 +323,5 @@ export const Paths = {
   }
 
   //#endregion
+
 } as const satisfies Record<string, IMenuItem>;

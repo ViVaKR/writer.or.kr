@@ -1,10 +1,17 @@
+//#region import section
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { BOARD_SIZE, BOARDS, KOMI, LEVELS, savedBoard } from '@core/constants/baduk.constants';
+import {
+  BOARD_SIZE,
+  BOARDS,
+  ERROR_MESSAGES,
+  KOMI,
+  LEVELS,
+  savedBoard,
+  SGF_MESSAGES
+} from '@core/constants/baduk.constants';
 import { BadukLevel } from '@core/types/baduk-level.type';
 import { Stone } from '@core/types/baduk-stone.type';
-import { MoveError } from '@core/types/baduk-move-error.type';
-import { SgfError } from '@core/types/baduk-sgf-error.type';
 import { fromGtp, toAnalyzeMoves } from '@pages/baduk/engine/gtp';
 import { pass, replay, tryPlay } from '@pages/baduk/engine/rules';
 import { scoreGame, toggleDead, toggleNeutral } from '@pages/baduk/engine/score';
@@ -21,21 +28,7 @@ import { MatButtonAppearance } from '@angular/material/button';
 import { AlertService } from '@core/services/ui/alert.service';
 import { BodyLayout } from '@layout/body-layout/body-layout';
 import { TitleLayout } from '@layout/title-layout/title-layout';
-import { Paths } from '@data/menu-data';
-
-const ERROR_MESSAGES: Record<MoveError, string> = {
-  outside: '판 밖입니다.',
-  occupied: '이미 돌이 있습니다.',
-  suicide: '자살수는 둘 수 없습니다.',
-  ko: '패입니다. 다른 곳에 한 수 둔 뒤에 따낼 수 있습니다.',
-};
-
-const SGF_MESSAGES: Record<SgfError, string> = {
-  format: '기보 파일을 읽을 수 없습니다.',
-  size: '19줄 기보만 불러올 수 있습니다.',
-  setup: '접바둑 기보는 아직 불러올 수 없습니다.',
-  illegal: '둘 수 없는 수가 있는 기보입니다.',
-};
+//#endregion
 
 @Component({
   imports: [
@@ -50,24 +43,18 @@ const SGF_MESSAGES: Record<SgfError, string> = {
 export default class BadukBoard {
   readonly createService = inject(BadukCreateService);
   private readonly analysisService = inject(BadukAnalysisService);
-
   private readonly alertService = inject(AlertService);
-
   readonly size = BOARD_SIZE;
   readonly komi = KOMI;
   readonly boards = BOARDS;
-  // readonly board = signal<string | null>('images/baduk/baduk_maple.svg');
   readonly board = signal(savedBoard());
   readonly lines = Array.from({ length: BOARD_SIZE }, (_, i) => i);
   readonly points: IPoint[] = this.lines.flatMap((y) => this.lines.map((x) => ({ x, y })));
   readonly stars: IPoint[] = [3, 9, 15].flatMap((y) => [3, 9, 15].map((x) => ({ x, y })));
-
   readonly game = signal(this.createService.createGame(this.size));
   readonly lastMove = computed(() => this.game().moves.at(-1));
   readonly message = signal('');
-
   readonly buttonStyle = signal<MatButtonAppearance>('elevated');
-
   private readonly aiService = inject(BadukAiService);
   readonly levels: readonly ILevelOption[] = LEVELS;
   readonly level = signal<BadukLevel | null>(null); // null = 혼자 두기
@@ -184,6 +171,7 @@ export default class BadukBoard {
     this.level.set(this.levels.find((l) => l.value === value)?.value ?? null);
     this.cancelAi(); // 앞선 요청의 답은 버리고 다시 묻는다
     void this.playAi();
+
   }
 
   chooseStone(value: string) {
